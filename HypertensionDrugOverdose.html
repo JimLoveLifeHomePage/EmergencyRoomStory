@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>當壓力壓垮了理智：談降壓藥過量與情緒急救</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Traditional Chinese + Vitals pair) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-numeric: 'Figtree', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+
+    .wrap * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: 0;
+      line-height: 1.24;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.72;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .num {
+      font-family: var(--font-numeric);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    /* Vitals Status Accent Cards & Chips */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--data-3); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 11%, var(--background));
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background: color-mix(in srgb, var(--data-3) 14%, var(--background));
+      color: var(--on-surface);
+    }
+
+    /* Hero / Masthead */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .tldr-banner {
+      margin-top: var(--space-lg);
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      max-width: 72ch;
+    }
+
+    .tldr-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-numeric);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.95rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .kpi-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+    .kpi-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+
+    /* Sections */
+    .band-wash {
+      background: var(--surface-container-low);
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .band-white {
+      background: var(--background);
+      padding: var(--space-2xl) 0;
+    }
+
+    /* Section 1: Story Grid */
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .pull-quote {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0 0 0;
+    }
+    .pull-quote p {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+    .pull-quote footer {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .cascade-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .cascade-list {
+      list-style: none;
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .cascade-item {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .cascade-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-numeric);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      display: grid;
+      place-items: center;
+    }
+    .step-badge[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--error);
+    }
+
+    /* Section 2: Sticky Scrollytelling PIN CORE + Monitor */
+    .scrolly-intro {
+      padding-bottom: var(--space-lg);
+    }
+
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+
+    .steps {
+      padding: 12vh 0 24vh;
+    }
+
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.55;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-left-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--background);
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .step-card[data-status="alert"] { border-left-color: var(--outline-variant); }
+    .step.is-active .step-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .step-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--on-surface-variant);
+    }
+
+    /* Telemetry Monitor Panel */
+    .monitor-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .monitor-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .monitor-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .vitals-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .vital-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--status-bar-width) solid var(--primary);
+    }
+    .vital-box[data-status="ok"] { border-left-color: var(--tertiary); }
+    .vital-box[data-status="alert"] { border-left-color: var(--error); }
+    .vital-box[data-status="watch"] { border-left-color: var(--data-3); }
+
+    .vital-box .v-lbl {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .vital-box .v-val {
+      font-family: var(--font-numeric);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .vital-box .v-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .chart-box {
+      min-height: 220px;
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.12;
+      stroke: none;
+    }
+
+    .monitor-foot {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .meta-note {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .meta-note strong {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 3: Comparison Table & Pharmacokinetics */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.975rem;
+    }
+
+    thead th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .pk-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+
+    .pk-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .pk-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .pk-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pk-btn:hover { background: var(--surface-container-low); }
+    .pk-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .pk-svg-box {
+      min-height: 230px;
+      margin-top: var(--space-md);
+    }
+
+    /* Section 4: ER Care Pathway & Myth Buster */
+    .er-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .pathway-tabs {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .pathway-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-left-color var(--dur-micro) var(--ease-out);
+    }
+    .pathway-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .pathway-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-left-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .pathway-btn .p-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+    .pathway-btn .p-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .pathway-detail {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Section 5: Emotional First Aid & Safety */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .pacer-box {
+      margin-top: var(--space-xl);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .breath-stage {
+      display: grid;
+      place-items: center;
+      min-height: 200px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      position: relative;
+    }
+
+    .breath-ring {
+      width: 128px;
+      height: 128px;
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--primary) 16%, var(--background));
+      border: 3px solid var(--primary);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      transition: transform 4s var(--ease-in-out), background-color 1s var(--ease-out);
+      transform: scale(0.86);
+    }
+    .breath-ring[data-phase="inhale"] {
+      transform: scale(1.16);
+      background: color-mix(in srgb, var(--tertiary) 18%, var(--background));
+      border-color: var(--tertiary);
+    }
+    .breath-ring[data-phase="hold"] {
+      transform: scale(1.16);
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .breath-ring[data-phase="exhale"] {
+      transform: scale(0.86);
+      background: color-mix(in srgb, var(--primary) 12%, var(--background));
+      border-color: var(--primary);
+    }
+
+    .breath-text {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .breath-sub {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .safety-checklist {
+      list-style: none;
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-btn:hover { background: var(--surface-container-low); }
+    .check-btn[aria-checked="true"] {
+      background: color-mix(in srgb, var(--tertiary) 10%, var(--background));
+      border-color: var(--tertiary);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: var(--space-xs);
+      border: 2px solid var(--outline);
+      display: grid;
+      place-items: center;
+      background: var(--background);
+      color: var(--on-primary);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .check-btn[aria-checked="true"] .check-box {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Collapsible References */
+    details.refs-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.refs-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ref-list {
+      margin: var(--space-md) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Fade-in observer scenes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .story-layout,
+      .scrolly,
+      .pk-grid,
+      .er-grid,
+      .pacer-box {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: relative;
+        min-height: auto;
+        top: auto;
+      }
+      .steps { padding: var(--space-lg) 0; }
+      .step { min-height: auto; margin-bottom: var(--space-md); }
+      .step-card { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero { padding: var(--space-xl) 0 var(--space-lg); }
+      .band-wash, .band-white { padding: var(--space-xl) 0; }
+      .vitals-readout, .monitor-foot { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER / MASTHEAD -->
+    <header class="hero">
+      <div class="wrap">
+        <span class="kicker">急診毒理觀察 × 情緒急救與用藥安全指南</span>
+        <h1 class="title">當壓力壓垮了理智：談降壓藥過量與情緒急救</h1>
+        <p class="lede">
+          職場挫折與難以言說的委屈，有時會讓人只想讓一切暫停。然而，一次衝動吞下過量降血壓藥，身體承受的代價卻可能是致命的低血壓、心搏過緩與延遲性休克。
+        </p>
+
+        <div class="tldr-banner" role="note" aria-label="核心摘要">
+          <span class="tldr-label">核心臨床提醒（TL;DR）</span>
+          <strong>降壓藥過量可能造成致命低血壓與心跳過慢</strong>，必須立即送醫評估；當情緒超載時，請先讓自己離開藥物、向身邊的人或專業資源求助，切勿衝動用藥。
+        </div>
+
+        <div class="kpi-grid">
+          <article class="status-card" data-status="alert">
+            <div class="kpi-label">延遲發作觀察窗</div>
+            <div class="kpi-value">最長 24 小時</div>
+            <div class="kpi-caption" data-status="alert">長效劑型或大量攝入，無症狀也須留院觀察</div>
+          </article>
+          <article class="status-card">
+            <div class="kpi-label">最長半衰期範例</div>
+            <div class="kpi-value">35–50 小時</div>
+            <div class="kpi-caption">Amlodipine（雙氫吡啶類 CCB）於體內滯留極久</div>
+          </article>
+          <article class="status-card" data-status="ok">
+            <div class="kpi-label">正確應對原則</div>
+            <div class="kpi-value">立即急診評估</div>
+            <div class="kpi-caption" data-status="ok">「多喝水」無法解毒，須由急診監測與治療</div>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 1: 采采的故事 -->
+      <section class="band-wash" aria-labelledby="story-heading">
+        <div class="wrap story-layout">
+          <div class="reveal">
+            <span class="kicker">真實處境的縮影</span>
+            <h2 class="section-title" id="story-heading">「她不是真的想結束什麼，只是太想讓一切停下來。」</h2>
+            <p class="prose">
+              采采最近過得很辛苦。她負責的專案進度一再落後，會議上與同事的摩擦更讓她覺得自己被誤解、被針對。那些說不出口的委屈，她習慣往心裡吞；白天撐著笑臉，晚上卻翻來覆去睡不著。
+            </p>
+            <p class="prose">
+              那天傍晚，主管的一句責備成了最後一根稻草。她看著桌上那排每天都要吃的降血壓藥，腦中一片空白，衝動之下把整整一個月份的藥全吞了下去。沒過多久，家人發現她臉色蒼白、說話有氣無力，趕緊將她送醫。急診室裡，醫護人員立刻為她接上監測儀器，密切追蹤血壓與心跳。
+            </p>
+            <blockquote class="pull-quote">
+              <p>「那一刻她其實不是真的想結束什麼，只是太累、太想讓一切停下來。這樣的心情很多人都懂——但身體承受的代價，卻遠比想像中沉重。」</p>
+              <footer>急診臨床觀察與病患回顧</footer>
+            </blockquote>
+          </div>
+
+          <aside class="cascade-panel reveal" aria-label="從情緒超載到急診監測的變化過程">
+            <div class="monitor-head">
+              <h3 class="subhead" style="margin:0;">身心負荷的連鎖反應</h3>
+              <span class="chip" data-status="alert">警訊流程</span>
+            </div>
+            <ol class="cascade-list">
+              <li class="cascade-item">
+                <span class="step-badge" aria-hidden="true">1</span>
+                <div>
+                  <strong>慢性壓力與情緒孤立</strong>
+                  <div class="kpi-caption">專案壓力、人際衝突、睡眠中斷，情緒長期被壓抑而缺少出口。</div>
+                </div>
+              </li>
+              <li class="cascade-item">
+                <span class="step-badge" data-status="alert" aria-hidden="true">2</span>
+                <div>
+                  <strong>觸發點與衝動吞服大量藥物</strong>
+                  <div class="kpi-caption">高張力瞬間使理智斷線，一次吞下一個月份的降血壓藥物。</div>
+                </div>
+              </li>
+              <li class="cascade-item">
+                <span class="step-badge" data-status="alert" aria-hidden="true">3</span>
+                <div>
+                  <strong>初期低灌流表徵浮現</strong>
+                  <div class="kpi-caption">臉色蒼白、說話有氣無力、極度虛弱，顯示血壓與心輸出已開始下滑。</div>
+                </div>
+              </li>
+              <li class="cascade-item">
+                <span class="step-badge" aria-hidden="true">4</span>
+                <div>
+                  <strong>急診連續生理監測與支持處置</strong>
+                  <div class="kpi-caption">立即接上心電圖與血壓監視器，評估藥物種類並啟動輸液與解毒療程。</div>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION 2: STICKY SCROLLYTELLING — 藥物進入身體後，發生了什麼事？ -->
+      <section class="band-white" aria-labelledby="pharma-heading">
+        <div class="wrap scrolly-intro">
+          <span class="kicker">臨床毒理與生理機轉</span>
+          <h2 class="section-title" id="pharma-heading">藥物進入身體後，不同降壓藥如何改寫心跳與血壓？</h2>
+          <p class="lede">
+            鈣離子通道阻斷劑（CCB）與乙型阻斷劑（BB）過量時，最常造成心跳過慢與血壓過低，嚴重時可進展為休克、心臟停止甚至死亡。往下捲動或直接切換下方情境，觀察生理監測儀上的關鍵差異。
+          </p>
+        </div>
+
+        <div class="wrap scrolly">
+          <!-- PINNED GRAPHIC -->
+          <figure class="scrolly-graphic" aria-label="降壓藥過量生理監測互動圖表">
+            <div class="monitor-card" id="telemetry-monitor">
+              <div class="monitor-head">
+                <div>
+                  <span class="chip" id="mon-chip" data-status="ok">正常參考基準</span>
+                  <h3 class="subhead" id="mon-title" style="margin: var(--space-xs) 0 0 0;">正常循環狀態（對照基準）</h3>
+                </div>
+              </div>
+
+              <div class="monitor-pills" role="group" aria-label="選擇藥物過量情境">
+                <button type="button" class="pill-btn" data-scen="0" aria-pressed="true" onclick="selectScenario(0)">基準狀態</button>
+                <button type="button" class="pill-btn" data-scen="1" aria-pressed="false" onclick="selectScenario(1)">非雙氫吡啶 CCB</button>
+                <button type="button" class="pill-btn" data-scen="2" aria-pressed="false" onclick="selectScenario(2)">雙氫吡啶 CCB</button>
+                <button type="button" class="pill-btn" data-scen="3" aria-pressed="false" onclick="selectScenario(3)">乙型阻斷劑 BB</button>
+                <button type="button" class="pill-btn" data-scen="4" aria-pressed="false" onclick="selectScenario(4)">CCB 合併 ARB/ACEI</button>
+              </div>
+
+              <div class="vitals-readout">
+                <div class="vital-box" id="vbox-bp" data-status="ok">
+                  <div class="v-lbl">血壓變化趨勢</div>
+                  <div class="v-val" id="val-bp">118 / 76</div>
+                  <div class="v-sub" id="sub-bp">mmHg（正常範圍）</div>
+                </div>
+                <div class="vital-box" id="vbox-hr" data-status="ok">
+                  <div class="v-lbl">心率與節律</div>
+                  <div class="v-val" id="val-hr">72 bpm</div>
+                  <div class="v-sub" id="sub-hr">竇性節律穩定</div>
+                </div>
+                <div class="vital-box" id="vbox-risk" data-status="ok">
+                  <div class="v-lbl">主要威脅層面</div>
+                  <div class="v-val" id="val-risk">正常灌流</div>
+                  <div class="v-sub" id="sub-risk">器官供血充足</div>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <svg id="telemetry-svg" viewBox="0 0 540 235" role="img" aria-labelledby="svg-title-desc">
+                  <title id="svg-title-desc">血壓與心率隨藥物過量演變的參考區間對照圖</title>
+                  <!-- Target Reference Range Bands -->
+                  <text x="12" y="18" font-size="11" font-weight="700" fill="var(--on-surface-variant)">收縮壓軌跡（mmHg）— 淺綠帶為正常目標區間 90–130</text>
+                  <line x1="42" y1="30" x2="520" y2="30" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="42" y1="65" x2="520" y2="65" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="42" y1="100" x2="520" y2="100" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                  <!-- Normal BP Band (y=36 to y=68) -->
+                  <rect class="range-band" x="42" y="36" width="478" height="32" rx="3"/>
+                  <!-- Hypotension Threshold 90 mmHg (y=68) -->
+                  <line x1="42" y1="68" x2="520" y2="68" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <text x="46" y="64" font-size="10" font-weight="700" fill="var(--on-surface-variant)">90 mmHg 警戒線</text>
+                  <text x="8" y="42" font-size="10" fill="var(--on-surface-variant)">130</text>
+                  <text x="14" y="72" font-size="10" fill="var(--on-surface-variant)">90</text>
+                  <text x="14" y="102" font-size="10" fill="var(--on-surface-variant)">50</text>
+
+                  <!-- Context Baseline BP -->
+                  <path d="M 42 48 L 510 48" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <!-- Dynamic BP Curve -->
+                  <path id="bp-path" d="M 42 48 C 160 48, 320 48, 505 48" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle id="bp-dot" cx="505" cy="48" r="5" fill="var(--data-1)"/>
+                  <text id="bp-anno" x="390" y="42" font-size="11" font-weight="700" fill="var(--data-1)">正常血壓維持</text>
+
+                  <!-- Heart Rate Section -->
+                  <text x="12" y="132" font-size="11" font-weight="700" fill="var(--on-surface-variant)">心率演變（bpm）— 淺綠帶為正常靜息心率 60–100</text>
+                  <line x1="42" y1="145" x2="520" y2="145" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="42" y1="180" x2="520" y2="180" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="42" y1="215" x2="520" y2="215" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                  <!-- Normal HR Band (y=152 to y=184) -->
+                  <rect class="range-band" x="42" y="152" width="478" height="32" rx="3"/>
+                  <text x="8" y="155" font-size="10" fill="var(--on-surface-variant)">100</text>
+                  <text x="14" y="184" font-size="10" fill="var(--on-surface-variant)">60</text>
+                  <text x="14" y="216" font-size="10" fill="var(--on-surface-variant)">30</text>
+
+                  <!-- Context Baseline HR -->
+                  <path d="M 42 172 L 510 172" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <!-- Dynamic HR Curve -->
+                  <path id="hr-path" d="M 42 172 C 160 172, 320 172, 505 172" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle id="hr-dot" cx="505" cy="172" r="5" fill="var(--data-2)"/>
+                  <text id="hr-anno" x="382" y="166" font-size="11" font-weight="700" fill="var(--data-2)">穩定竇性心率</text>
+                </svg>
+              </div>
+
+              <div class="monitor-foot">
+                <div class="meta-note">
+                  <strong>代謝途徑與特定風險</strong>
+                  <span id="mon-clearance">正常肝腎代謝平衡，未有藥物過量蓄積。</span>
+                </div>
+                <div class="meta-note">
+                  <strong>急診對應治療重點</strong>
+                  <span id="mon-tx">維持日常醫囑用藥與安全存放習慣。</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <!-- SCROLL STEPS -->
+          <div class="steps" id="scrolly-steps"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 比較表與藥物動力學 -->
+      <section class="band-wash" aria-labelledby="compare-heading">
+        <div class="wrap">
+          <div class="reveal">
+            <span class="kicker">三大降壓藥過量差異比較</span>
+            <h2 class="section-title" id="compare-heading">藥理分類不同，過量表現與急診處置各有重點</h2>
+            <p class="prose">
+              並非所有降血壓藥過量都會呈現相同的病程。急診醫師會根據藥物是否偏向心臟抑制、周邊血管擴張，或是合併神經系統與心電圖異常，擬定精準的支持與解毒策略。
+            </p>
+          </div>
+
+          <div class="table-wrap reveal">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">藥物類別與代表藥物</th>
+                  <th scope="col">過量主要臨床表現</th>
+                  <th scope="col">急診處置重點</th>
+                  <th scope="col">臨床警訊標籤</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>非雙氫吡啶 CCB</strong><br>
+                    <span class="kpi-caption">verapamil、diltiazem</span>
+                  </td>
+                  <td>心跳過慢、低血壓、各類房室傳導阻滯，整體心臟毒性較高。</td>
+                  <td>靜脈鈣鹽、升壓劑、高劑量胰島素（HIET）。</td>
+                  <td><span class="chip" data-status="alert">心臟選擇性・高毒性</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>雙氫吡啶 CCB</strong><br>
+                    <span class="kpi-caption">amlodipine 等</span>
+                  </td>
+                  <td>以周邊血管擴張性休克為主；初期可能先出現反射性心跳加快，之後轉為心跳過慢。</td>
+                  <td>以升壓劑維持血壓為主；使用高劑量胰島素須謹慎評估。</td>
+                  <td><span class="chip" data-status="watch">超長半衰期 35–50h</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>乙型阻斷劑（BB）</strong><br>
+                    <span class="kpi-caption">propranolol、sotalol、atenolol</span>
+                  </td>
+                  <td>心跳過慢、低血壓；propranolol 可能引發抽搐，sotalol 可能出現 QT 間期延長。</td>
+                  <td>升壓劑、高劑量胰島素（HIET）、glucagon（升糖素）。</td>
+                  <td><span class="chip" data-status="info">須防抽搐與 QT 延長</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pk-grid">
+            <div class="pk-card reveal">
+              <span class="kicker">代謝途徑與毒性持續時間</span>
+              <h3 class="subhead">肝腎功能決定藥物在體內停留多久</h3>
+              <p class="prose">
+                多數乙型阻斷劑半衰期約 2 至 4 小時，atenolol 則為 6 至 15 小時；CCB 半衰期普遍較短，但 amlodipine 可長達 35 至 50 小時。切換下方情境，了解不同清除路徑如何影響毒性時間。
+              </p>
+
+              <div class="pk-controls" role="group" aria-label="器官功能情境切換">
+                <button type="button" class="pk-btn" data-pk="normal" aria-pressed="true" onclick="setPkMode('normal')">一般肝腎功能基準</button>
+                <button type="button" class="pk-btn" data-pk="liver" aria-pressed="false" onclick="setPkMode('liver')">肝功能受損影響（脂溶性）</button>
+                <button type="button" class="pk-btn" data-pk="kidney" aria-pressed="false" onclick="setPkMode('kidney')">腎功能異常影響（水溶性）</button>
+              </div>
+
+              <div class="pk-svg-box">
+                <svg id="pk-svg" viewBox="0 0 560 220" role="img" aria-label="降壓藥半衰期與 24 小時觀察門檻比較圖">
+                  <line x1="160" y1="24" x2="160" y2="180" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="256" y1="24" x2="256" y2="180" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="352" y1="24" x2="352" y2="180" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="448" y1="24" x2="448" y2="180" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="544" y1="24" x2="544" y2="180" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                  <text x="156" y="198" font-size="10" fill="var(--on-surface-variant)">0h</text>
+                  <text x="248" y="198" font-size="10" fill="var(--on-surface-variant)">12h</text>
+                  <text x="344" y="198" font-size="10" fill="var(--on-surface-variant)">24h</text>
+                  <text x="440" y="198" font-size="10" fill="var(--on-surface-variant)">36h</text>
+                  <text x="528" y="198" font-size="10" fill="var(--on-surface-variant)">50h</text>
+
+                  <!-- 24h Observation Threshold -->
+                  <line x1="352" y1="20" x2="352" y2="184" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <text x="358" y="30" font-size="10" font-weight="700" fill="var(--error)">24 小時延遲發作警戒線</text>
+
+                  <!-- Row 1: General BB (2-4h) -->
+                  <text x="8" y="64" font-size="12" font-weight="700" fill="var(--on-surface)">多數乙型阻斷劑</text>
+                  <text x="8" y="79" font-size="10" fill="var(--on-surface-variant)">如 Propranolol（肝臟代謝）</text>
+                  <rect id="bar-bb" x="176" y="54" width="20" height="16" rx="3" fill="var(--data-1)"/>
+                  <text id="lbl-bb" x="204" y="67" font-size="11" font-weight="700" fill="var(--on-surface)">2–4 小時</text>
+
+                  <!-- Row 2: Atenolol (6-15h) -->
+                  <text x="8" y="110" font-size="12" font-weight="700" fill="var(--on-surface)">Atenolol（水溶性 BB）</text>
+                  <text x="8" y="125" font-size="10" fill="var(--on-surface-variant)">主要由腎臟排出</text>
+                  <rect id="bar-aten" x="208" y="100" width="72" height="16" rx="3" fill="var(--data-4)"/>
+                  <text id="lbl-aten" x="288" y="113" font-size="11" font-weight="700" fill="var(--on-surface)">6–15 小時</text>
+
+                  <!-- Row 3: Amlodipine (35-50h) -->
+                  <text x="8" y="156" font-size="12" font-weight="700" fill="var(--on-surface)">Amlodipine（長效 CCB）</text>
+                  <text x="8" y="171" font-size="10" fill="var(--on-surface-variant)">血管擴張休克・延遲風險高</text>
+                  <rect id="bar-amlo" x="440" y="146" width="104" height="16" rx="3" fill="var(--data-3)"/>
+                  <text id="lbl-amlo" x="372" y="159" font-size="11" font-weight="700" fill="var(--on-surface)">35–50 小時</text>
+                </svg>
+              </div>
+            </div>
+
+            <aside class="status-card reveal" id="pk-note-card" data-status="info">
+              <span class="chip" id="pk-chip" data-status="info">代謝路徑解析</span>
+              <h3 class="subhead" id="pk-note-title" style="margin-top: var(--space-sm);">脂溶性與水溶性決定藥物去向</h3>
+              <p class="prose" id="pk-note-body">
+                脂溶性較高的藥物（如 propranolol）主要經肝臟代謝；水溶性較高者（如 atenolol）則由腎臟排出。同時若吞服多種降壓藥（例如 CCB 合併 ARB 或 ACEI），低血壓會更明顯、往往需要更多升壓藥物支持。
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: 急診室裡做的事 -->
+      <section class="band-white" aria-labelledby="er-heading">
+        <div class="wrap">
+          <div class="reveal">
+            <span class="kicker">急診臨床處置解析</span>
+            <h2 class="section-title" id="er-heading">醫師在急診室裡做的事，遠比「多喝水」複雜</h2>
+          </div>
+
+          <div class="status-card reveal" data-status="alert" style="margin-top: var(--space-md);">
+            <span class="chip" data-status="alert">危險迷思警訊</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">「多喝水」不能取代急診評估，無症狀也須留院觀察</h3>
+            <p class="prose">
+              降壓藥過量後的毒性症狀可能延遲出現，特別是長效劑型或一次大量攝入時，發作時間甚至可<strong>延後至 24 小時</strong>。即使當下看起來清醒、沒有不適，也必須留院嚴密觀察。若延誤就醫，低血壓會造成器官灌流不足，進一步引發<strong>急性腎損傷</strong>等嚴重併發症。
+            </p>
+          </div>
+
+          <div class="er-grid">
+            <div class="pathway-tabs reveal" role="group" aria-label="急診治療步驟瀏覽">
+              <button type="button" class="pathway-btn" data-er="0" aria-pressed="true" onclick="selectErStep(0)">
+                <div>
+                  <span class="p-title">1. 支持性照護與嚴密生理監測</span>
+                  <span class="p-sub">連續追蹤血壓心跳、給予靜脈輸液</span>
+                </div>
+                <span class="chip" data-status="info">核心基礎</span>
+              </button>
+              <button type="button" class="pathway-btn" data-er="1" aria-pressed="false" onclick="selectErStep(1)">
+                <div>
+                  <span class="p-title">2. 靜脈鈣鹽（IV Calcium）</span>
+                  <span class="p-sub">主要針對鈣離子通道阻斷劑過量</span>
+                </div>
+                <span class="chip" data-status="info">第一線輔助</span>
+              </button>
+              <button type="button" class="pathway-btn" data-er="2" aria-pressed="false" onclick="selectErStep(2)">
+                <div>
+                  <span class="p-title">3. 升壓劑（Vasopressors）</span>
+                  <span class="p-sub">維持血壓與重要器官血液灌流</span>
+                </div>
+                <span class="chip" data-status="watch">休克主力</span>
+              </button>
+              <button type="button" class="pathway-btn" data-er="3" aria-pressed="false" onclick="selectErStep(3)">
+                <div>
+                  <span class="p-title">4. 高劑量胰島素—葡萄糖治療（HIET）與 Glucagon</span>
+                  <span class="p-sub">改善心肌收縮力・須防低血糖與低血鉀</span>
+                </div>
+                <span class="chip" data-status="watch">須密集抽血監測</span>
+              </button>
+              <button type="button" class="pathway-btn" data-er="4" aria-pressed="false" onclick="selectErStep(4)">
+                <div>
+                  <span class="p-title">5. 體外膜氧合（ECMO）</span>
+                  <span class="p-sub">頑固性休克的最後進階循環支持</span>
+                </div>
+                <span class="chip" data-status="alert">極重度救援</span>
+              </button>
+            </div>
+
+            <article class="pathway-detail reveal" id="er-detail" aria-live="polite">
+              <span class="chip" id="er-chip" data-status="info">步驟 1 / 5 · 核心基礎</span>
+              <h3 class="subhead" id="er-title" style="margin-top: var(--space-sm);">支持性照護與嚴密生理監測</h3>
+              <p class="prose" id="er-desc">
+                急診醫療處置的核心是穩定生命徵象：持續追蹤血壓與心電圖節律，建立靜脈通路給予輸液補充循環容積，並依據患者攝入的藥物類別、劑量與時間點，決定是否留院觀察至少 24 小時及啟動針對性解毒治療。
+              </p>
+              <div class="meta-note" style="margin-top: var(--space-md);">
+                <strong>臨床照護重點與注意事項</strong>
+                <span id="er-watch">所有疑似降壓藥過量者皆應立即就醫，切勿在家自行觀察等待。</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: 給正在撐著的你 — 情緒急救與安全用藥 -->
+      <section class="band-wash" aria-labelledby="care-heading">
+        <div class="wrap">
+          <div class="reveal">
+            <span class="kicker">情緒急救與安全防護</span>
+            <h2 class="section-title" id="care-heading">給正在撐著的你：先照顧情緒，再談其他</h2>
+            <p class="prose">
+              壓力爆表時，衝動往往來得又快又猛。你不需要一個人撐住所有事，願意開口求助，本身就是一種勇敢。在最緊繃的時刻，請為自己保留這三道安全防線：
+            </p>
+          </div>
+
+          <div class="care-grid">
+            <article class="status-card reveal" data-status="ok">
+              <span class="chip">情緒急救第一步</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">先離開藥物與危險物品</h3>
+              <p class="prose">
+                在情緒最緊繃、腦袋一片空白的那一刻，先起身離開放著藥盒的桌面或房間，拉開物理距離，讓衝動有冷卻下來的空間。
+              </p>
+            </article>
+
+            <article class="status-card reveal">
+              <span class="chip" data-status="info">情緒急救第二步</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">立即聯繫信任的人或專業協助</h3>
+              <p class="prose">
+                打一通電話給信任的朋友、家人，或尋求心理專業人員協助。說出「我現在撐不住了」，不是軟弱，而是保護自己的開始。
+              </p>
+            </article>
+
+            <article class="status-card reveal" data-status="alert">
+              <span class="chip" data-status="alert">緊急送醫紅旗警訊</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">出現異常症狀立即送急診</h3>
+              <p class="prose">
+                若身邊的人懷疑過量用藥，且出現<strong>意識改變</strong>、<strong>心跳異常</strong>或<strong>極度虛弱</strong>（如臉色蒼白、說話無力），請不要猶豫，立即送急診。
+              </p>
+            </article>
+          </div>
+
+          <!-- Interactive Grounding Pacer & Medication Safety Checklist -->
+          <div class="pacer-box reveal">
+            <div>
+              <span class="kicker">60 秒情緒緩衝練習</span>
+              <h3 class="subhead">如果此刻覺得喘不過氣，先陪自己做三次慢呼吸</h3>
+              <p class="prose">
+                這個簡單節律不會解決所有問題，但能替大腦爭取幾十秒的緩衝時間——先離開藥物，跟著圓圈吸氣 4 秒、停留 4 秒、慢吐 6 秒。
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+                <button type="button" class="btn-primary" id="breath-toggle" onclick="toggleBreathing()">開始引導呼吸</button>
+                <button type="button" class="btn-secondary" onclick="resetBreathing()">重設練習</button>
+              </div>
+            </div>
+
+            <div class="breath-stage">
+              <div class="breath-ring" id="breath-ring" data-phase="idle">
+                <div class="breath-text" id="breath-label">準備開始<span class="breath-sub">4–4–6 緩衝節律</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pk-card reveal" style="margin-top: var(--space-xl);">
+            <span class="kicker">日常安全用藥防護網</span>
+            <h3 class="subhead">降低衝動誤食與過量風險的三個日常習慣</h3>
+            <p class="prose">
+              當慢性病需要長期服藥，事前建立環境防護能大幅降低高壓時刻的風險。點選下方項目確認家中可調整的細節：
+            </p>
+            <ul class="safety-checklist">
+              <li>
+                <button type="button" class="check-btn" role="checkbox" aria-checked="false" onclick="toggleSafetyCheck(this)">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span><strong>使用固定分裝藥盒：</strong>只取出當週或當日所需劑量，避免整排或整瓶大量藥物直接留在日常隨手可及的桌面上。</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="check-btn" role="checkbox" aria-checked="false" onclick="toggleSafetyCheck(this)">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span><strong>請家人協助管理大量存藥：</strong>當近期壓力明顯升高、失眠或情緒低落時，主動請信任的家人暫時保管多餘藥量。</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="check-btn" role="checkbox" aria-checked="false" onclick="toggleSafetyCheck(this)">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span><strong>備妥緊急聯絡與就醫清單：</strong>把急診就醫時需要告知醫師的「目前服用降壓藥名稱」與緊急聯絡人存於手機顯眼處。</span>
+                </button>
+              </li>
+            </ul>
+            <p id="safety-status" class="kpi-caption" style="margin-top: var(--space-md); margin-bottom: 0;">目前尚未勾選防護項目，可依自身或家人狀況逐步建立。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFERENCES -->
+      <section class="band-white" aria-labelledby="refs-heading">
+        <div class="wrap">
+          <details class="refs-box">
+            <summary id="refs-heading">
+              <span>醫學文獻依據與資料來源（10 篇同行評審臨床文獻）</span>
+              <span class="chip" data-status="info">展開閱讀</span>
+            </summary>
+            <ol class="ref-list">
+              <li>Alshaya, O. A., Alhamed, A. A., Althewaibi, S., et al. (2022). Calcium Channel Blocker Toxicity: A Practical Approach. <em>Journal of Multidisciplinary Healthcare</em>, 15, 1851–1862. DOI: 10.2147/jmdh.s374887</li>
+              <li>Engebretsen, K. M., Kaczmarek, K. M., Morgan, J., &amp; Holger, J. S. (2011). High-dose insulin therapy in beta-blocker and calcium channel-blocker poisoning. <em>Clinical Toxicology</em>, 49, 277–283. DOI: 10.3109/15563650.2011.582471</li>
+              <li>Goldfine, C. E., Troger, A., Erickson, T. B., &amp; Chai, P. R. (2023). Beta-blocker and calcium-channel blocker toxicity: current evidence on evaluation and management. <em>European Heart Journal: Acute Cardiovascular Care</em>, 13, 247–253. DOI: 10.1093/ehjacc/zuad138</li>
+              <li>Huang, J. J. M., Buckley, N. A., Isoardi, K., et al. (2020). Angiotensin axis antagonists increase the incidence of haemodynamic instability in dihydropyridine calcium channel blocker poisoning. <em>Clinical Toxicology</em>, 59, 464–471. DOI: 10.1080/15563650.2020.1826504</li>
+              <li>Isbister, G. K., Jenkins, S., Harris, K., Downes, M. A., &amp; Isoardi, K. (2024). Calcium channel blocker overdose: Not all the same toxicity. <em>British Journal of Clinical Pharmacology</em>, 91, 740–747. DOI: 10.1111/bcp.16258</li>
+              <li>Jawed, S., Ring, S., Benny, K., &amp; Vadamalai, K. (2025). A Case of Beta Blocker and Calcium Blocker Overdose Managed With Veno-arterial Extracorporeal Circulation. <em>American Journal of Respiratory and Critical Care Medicine</em>, 211, A1667. DOI: 10.1164/ajrccm.2025.211.abstracts.a1667</li>
+              <li>Lau, H. K., Tan, K. B. K., &amp; Ponampalam, R. (2020). Severe Calcium Channel Blocker Overdose and Successful Management: a Case Report and Literature Review. <em>Asia Pacific Journal of Medical Toxicology</em>, 9, 25–28. DOI: 10.22038/apjmt.2020.15317</li>
+              <li>Rietjens, S. J., Van Riemsdijk, T. E., Sikma, M. A., &amp; De Lange, D. W. (2023). High-dose insulin should NOT be used without vasopressors in calcium channel blocker toxicity. <em>British Journal of Clinical Pharmacology</em>, 89, 1275–1278. DOI: 10.1111/bcp.15642</li>
+              <li>Rotella, J., Greene, S. L., Koutsogiannis, Z., et al. (2020). Treatment for beta-blocker poisoning: a systematic review. <em>Clinical Toxicology</em>, 58, 943–983. DOI: 10.1080/15563650.2020.1752918</li>
+              <li>Suarez, F., Koyfman, A., &amp; Long, B. (2026). Pearls and Pitfalls for the Emergency Clinician: Beta Blocker and Calcium Channel Blocker Toxicity. <em>Journal of Emergency Medicine</em>, 84, 1–11. DOI: 10.1016/j.jemermed.2026.01.021</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = [
+      {
+        chip: `正常參考基準`,
+        chipStatus: `ok`,
+        title: `正常循環狀態（對照基準）`,
+        stepTitle: `建立生理基準：正常血壓與竇性心率`,
+        stepBody: `在藥物未過量的正常情況下，成人靜息收縮壓多維持在 90–130 mmHg，心率維持在 60–100 bpm 的安全參考區間內，器官灌流穩定。`,
+        bp: `118 / 76`,
+        bpSub: `mmHg（正常範圍）`,
+        bpStatus: `ok`,
+        hr: `72 bpm`,
+        hrSub: `竇性節律穩定`,
+        hrStatus: `ok`,
+        risk: `正常灌流`,
+        riskSub: `器官供血充足`,
+        riskStatus: `ok`,
+        bpPath: `M 42 48 C 160 48, 320 48, 505 48`,
+        bpDotX: 505, bpDotY: 48, bpColor: `var(--data-2)`, bpAnno: `正常血壓維持`, bpAnnoX: 396, bpAnnoY: 42,
+        hrPath: `M 42 172 C 160 172, 320 172, 505 172`,
+        hrDotX: 505, hrDotY: 172, hrColor: `var(--data-2)`, hrAnno: `穩定竇性心率`, hrAnnoX: 396, hrAnnoY: 165,
+        clearance: `肝臟與腎臟依日常生理節律代謝常規劑量。`,
+        tx: `遵循醫囑規律服藥，並保持安全存放習慣。`
+      },
+      {
+        chip: `高度心臟毒性`,
+        chipStatus: `alert`,
+        title: `非雙氫吡啶類 CCB（Verapamil、Diltiazem）`,
+        stepTitle: `心臟選擇性強：嚴重心搏過緩與傳導阻滯`,
+        stepBody: `非雙氫吡啶類 CCB（如 verapamil、diltiazem）對心臟節律與心肌收縮具高度抑制作用，過量時毒性較高，常引發嚴重心跳過慢、低血壓與各類傳導異常，嚴重時可導致休克或心臟停止。`,
+        bp: `70 / 42`,
+        bpSub: `mmHg（嚴重低血壓）`,
+        bpStatus: `alert`,
+        hr: `36 bpm`,
+        hrSub: `嚴重心搏過緩・傳導阻滯`,
+        hrStatus: `alert`,
+        risk: `心搏與傳導抑制`,
+        riskSub: `休克與心臟停止風險高`,
+        riskStatus: `alert`,
+        bpPath: `M 42 48 C 150 52, 260 88, 505 96`,
+        bpDotX: 505, bpDotY: 96, bpColor: `var(--error)`, bpAnno: `血壓快速跌破警戒線`, bpAnnoX: 356, bpAnnoY: 88,
+        hrPath: `M 42 172 C 145 176, 265 206, 505 212`,
+        hrDotX: 505, hrDotY: 212, hrColor: `var(--error)`, hrAnno: `心率驟降・傳導阻滯`, hrAnnoX: 364, hrAnnoY: 204,
+        clearance: `急性大量攝入使心臟電生理與收縮力同步受阻，毒性較高。`,
+        tx: `靜脈鈣鹽、升壓劑與高劑量胰島素（HIET）。`
+      },
+      {
+        chip: `長效延遲風險`,
+        chipStatus: `alert`,
+        title: `雙氫吡啶類 CCB（Amlodipine 等）`,
+        stepTitle: `血管擴張休克：先快後慢的心率陷阱`,
+        stepBody: `以 amlodipine 為代表的雙氫吡啶類 CCB 主要引起周邊血管劇烈擴張性休克。初期心跳可能出現「反射性加快」代償，容易讓人誤以為尚無大礙，之後才轉為心跳過慢；且半衰期可長達 35 至 50 小時。`,
+        bp: `74 / 40`,
+        bpSub: `mmHg（血管擴張性休克）`,
+        bpStatus: `alert`,
+        hr: `112 → 46`,
+        hrSub: `初期反射性加快後轉慢`,
+        hrStatus: `watch`,
+        risk: `持久血管擴張`,
+        riskSub: `半衰期長達 35–50 小時`,
+        riskStatus: `alert`,
+        bpPath: `M 42 48 C 140 50, 290 86, 505 94`,
+        bpDotX: 505, bpDotY: 94, bpColor: `var(--error)`, bpAnno: `周邊血管擴張休克`, bpAnnoX: 368, bpAnnoY: 86,
+        hrPath: `M 42 172 C 130 144, 210 138, 300 156 C 375 174, 435 198, 505 204`,
+        hrDotX: 505, hrDotY: 204, hrColor: `var(--data-3)`, hrAnno: `先反射性加快，後轉過慢`, hrAnnoX: 324, hrAnnoY: 146,
+        clearance: `Amlodipine 半衰期 35–50 小時，症狀可延後至 24 小時出現。`,
+        tx: `以升壓劑為主，高劑量胰島素（HIET）使用須謹慎。`
+      },
+      {
+        chip: `神經與節律警訊`,
+        chipStatus: `alert`,
+        title: `乙型阻斷劑（Propranolol、Sotalol、Atenolol）`,
+        stepTitle: `雙重抑制與特殊毒性：抽搐與 QT 延長`,
+        stepBody: `乙型阻斷劑過量同樣表現為心跳過慢與低血壓。多數半衰期約 2 至 4 小時，atenolol 為 6 至 15 小時；脂溶性高者（如 propranolol）經肝代謝並可能導致抽搐，水溶性高者（atenolol）由腎排出，sotalol 則可能引發 QT 延長。`,
+        bp: `78 / 46`,
+        bpSub: `mmHg（低血壓）`,
+        bpStatus: `alert`,
+        hr: `42 bpm`,
+        hrSub: `心搏過緩・警覺 QT 延長`,
+        hrStatus: `alert`,
+        risk: `代謝差異與抽搐`,
+        riskSub: `肝代謝 vs 腎排出`,
+        riskStatus: `watch`,
+        bpPath: `M 42 48 C 145 55, 280 82, 505 90`,
+        bpDotX: 505, bpDotY: 90, bpColor: `var(--error)`, bpAnno: `心輸出降低致低血壓`, bpAnnoX: 364, bpAnnoY: 82,
+        hrPath: `M 42 172 C 150 178, 280 202, 505 206`,
+        hrDotX: 505, hrDotY: 206, hrColor: `var(--error)`, hrAnno: `心跳過慢（Sotalol 防 QT 延長）`, hrAnnoX: 306, hrAnnoY: 198,
+        clearance: `Propranolol 肝臟代謝（防抽搐）；Atenolol 腎臟排出（6–15h）。`,
+        tx: `升壓劑、高劑量胰島素（HIET）與 glucagon（升糖素）。`
+      },
+      {
+        chip: `多重藥物加乘`,
+        chipStatus: `alert`,
+        title: `混合過量（CCB 合併 ARB 或 ACEI）`,
+        stepTitle: `雙重阻斷效應：休克加劇與升壓需求暴增`,
+        stepBody: `若一次同時吞下多種不同機轉的降壓藥——例如 CCB 合併 ARB 或 ACEI——血管張力失去多重代償機制，低血壓會變得更加明顯且頑固，急診端往往需要更多種類與更高劑量的升壓支持。`,
+        bp: `62 / 36`,
+        bpSub: `mmHg（頑固性嚴重休克）`,
+        bpStatus: `alert`,
+        hr: `40 bpm`,
+        hrSub: `嚴重心搏過緩合併休克`,
+        hrStatus: `alert`,
+        risk: `多重系統失代償`,
+        riskSub: `急性腎損傷與灌流不足`,
+        riskStatus: `alert`,
+        bpPath: `M 42 48 C 130 62, 240 94, 505 104`,
+        bpDotX: 505, bpDotY: 104, bpColor: `var(--error)`, bpAnno: `低血壓顯著惡化`, bpAnnoX: 382, bpAnnoY: 96,
+        hrPath: `M 42 172 C 145 182, 270 204, 505 208`,
+        hrDotX: 505, hrDotY: 208, hrColor: `var(--error)`, hrAnno: `心率低迷・器官灌流不足`, hrAnnoX: 344, hrAnnoY: 200,
+        clearance: `低灌流進一步傷及腎臟（急性腎損傷），反過來延長水溶性藥物排出。`,
+        tx: `積極輸液、多重升壓劑支持；頑固性休克可評估 ECMO。`
+      }
+    ];
+
+    const PK_MODES = {
+      normal: {
+        chip: `一般肝腎功能基準`,
+        chipStatus: `info`,
+        title: `脂溶性與水溶性決定藥物去向`,
+        body: `脂溶性較高的藥物（如 propranolol）主要經肝臟代謝；水溶性較高者（如 atenolol）則由腎臟排出。同時若吞服多種降壓藥（例如 CCB 合併 ARB 或 ACEI），低血壓會更明顯、往往需要更多升壓藥物支持。`,
+        bbW: 20, bbLbl: `2–4 小時`, bbX: 204,
+        atenW: 72, atenLbl: `6–15 小時`, atenX: 288,
+        amloW: 104, amloX: 440, amloLbl: `35–50 小時`, amloLblX: 372
+      },
+      liver: {
+        chip: `肝臟代謝負擔增加`,
+        chipStatus: `watch`,
+        title: `肝功能會左右脂溶性降壓藥的毒性時間`,
+        body: `脂溶性較高的藥物（如 propranolol）與部分 CCB 主要依賴肝臟代謝。當肝臟代謝能力受限或血流量因低血壓下降時，藥物清除速度變慢，中樞抽搐與心血管抑制的持續時間也會拉長。`,
+        bbW: 68, bbLbl: `清除延長（肝代謝）`, bbX: 250,
+        atenW: 72, atenLbl: `6–15 小時（影響較小）`, atenX: 288,
+        amloW: 112, amloX: 432, amloLbl: `35–50+ 小時`, amloLblX: 356
+      },
+      kidney: {
+        chip: `腎臟排出受阻風險`,
+        chipStatus: `alert`,
+        title: `水溶性藥物（Atenolol）與急性腎損傷的惡性循環`,
+        body: `水溶性較高的乙型阻斷劑（如 atenolol）主要經由腎臟排出。一旦延誤就醫造成低血壓與器官灌流不足，引發急性腎損傷，原本半衰期 6–15 小時的 atenolol 將滯留體內更久，使低血壓與心跳過慢難以緩解。`,
+        bbW: 24, bbLbl: `2–4 小時（影響較小）`, bbX: 208,
+        atenW: 164, atenLbl: `排泄顯著延遲（腎損傷風險）`, atenX: 380,
+        amloW: 104, amloX: 440, amloLbl: `35–50 小時`, amloLblX: 372
+      }
+    };
+
+    const ER_STEPS = [
+      {
+        chip: `步驟 1 / 5 · 核心基礎`,
+        chipStatus: `info`,
+        title: `支持性照護與嚴密生理監測`,
+        desc: `急診醫療處置的核心是穩定生命徵象：持續追蹤血壓與心電圖節律，建立靜脈通路給予輸液補充循環容積，並依據患者攝入的藥物類別、劑量與時間點，決定是否留院觀察至少 24 小時及啟動針對性解毒治療。`,
+        watch: `所有疑似降壓藥過量者皆應立即就醫，即使初期無症狀也不可在家自行觀察。`
+      },
+      {
+        chip: `步驟 2 / 5 · 第一線輔助`,
+        chipStatus: `info`,
+        title: `靜脈鈣鹽（IV Calcium）`,
+        desc: `針對鈣離子通道阻斷劑（CCB）——特別是非雙氫吡啶類（verapamil、diltiazem）造成的房室傳導阻滯與低血壓——靜脈給予鈣鹽可提高細胞外鈣離子濃度梯度，協助恢復部分心肌收縮力與傳導功能。`,
+        watch: `單靠鈣鹽通常不足以逆轉重度過量，臨床上須配合升壓劑等支持療法。`
+      },
+      {
+        chip: `步驟 3 / 5 · 休克主力`,
+        chipStatus: `watch`,
+        title: `升壓劑（Vasopressors）`,
+        desc: `當患者發生血管擴張性休克或嚴重低血壓時，醫師會立即使用升壓劑來維持平均動脈壓與重要器官灌流。對於雙氫吡啶類 CCB（如 amlodipine）或 CCB 合併 ARB／ACEI 的混合過量，升壓劑更是支撐血壓的核心主力。`,
+        watch: `合併多種降壓藥過量時，所需升壓支持強度明顯更高。`
+      },
+      {
+        chip: `步驟 4 / 5 · 須密集監測`,
+        chipStatus: `watch`,
+        title: `高劑量胰島素—葡萄糖治療（HIET）與 Glucagon`,
+        desc: `高劑量胰島素—葡萄糖治療（HIET）能改善心肌對葡萄糖的利用並增強心肌收縮力，是重度 CCB（特別是非雙氫吡啶類）與乙型阻斷劑中毒的重要療法；乙型阻斷劑過量另可使用 glucagon（升糖素）。不過在雙氫吡啶類 CCB 中毒時，使用高劑量胰島素須格外謹慎。`,
+        watch: `HIET 可能造成「低血糖」與「低血鉀」，急診團隊必須頻繁抽血並同步補充葡萄糖與鉀離子。`
+      },
+      {
+        chip: `步驟 5 / 5 · 極重度救援`,
+        chipStatus: `alert`,
+        title: `體外膜氧合（ECMO）`,
+        desc: `若患者在充分輸液、靜脈鈣鹽、多種升壓劑與高劑量胰島素治療後仍處於頑固性休克，代表自身心肺已無法維持全身灌流，此時可啟動體外膜氧合（ECMO）作為最後的進階循環支持手段，爭取身體將藥物代謝排除的時間。`,
+        watch: `正因重症可能需要如此高階的維生系統，早期送醫才能大幅降低演變至頑固性休克的風險。`
+      }
+    ];
+
+    let activeScenario = 0;
+
+    function renderScenario(i) {
+      const s = SCENARIOS[i];
+      if (!s) return;
+      activeScenario = i;
+
+      const chip = document.getElementById('mon-chip');
+      const title = document.getElementById('mon-title');
+      if (chip) {
+        chip.textContent = s.chip;
+        chip.setAttribute('data-status', s.chipStatus);
+      }
+      if (title) title.textContent = s.title;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setAttr = (id, attr, val) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, val);
+      };
+
+      setText('val-bp', s.bp);
+      setText('sub-bp', s.bpSub);
+      setAttr('vbox-bp', 'data-status', s.bpStatus);
+
+      setText('val-hr', s.hr);
+      setText('sub-hr', s.hrSub);
+      setAttr('vbox-hr', 'data-status', s.hrStatus);
+
+      setText('val-risk', s.risk);
+      setText('sub-risk', s.riskSub);
+      setAttr('vbox-risk', 'data-status', s.riskStatus);
+
+      setText('mon-clearance', s.clearance);
+      setText('mon-tx', s.tx);
+
+      const bpPath = document.getElementById('bp-path');
+      const bpDot = document.getElementById('bp-dot');
+      const bpAnno = document.getElementById('bp-anno');
+      if (bpPath) {
+        bpPath.setAttribute('d', s.bpPath);
+        bpPath.setAttribute('stroke', s.bpColor);
+      }
+      if (bpDot) {
+        bpDot.setAttribute('cx', s.bpDotX);
+        bpDot.setAttribute('cy', s.bpDotY);
+        bpDot.setAttribute('fill', s.bpColor);
+      }
+      if (bpAnno) {
+        bpAnno.textContent = s.bpAnno;
+        bpAnno.setAttribute('x', s.bpAnnoX);
+        bpAnno.setAttribute('y', s.bpAnnoY);
+        bpAnno.setAttribute('fill', s.bpColor);
+      }
+
+      const hrPath = document.getElementById('hr-path');
+      const hrDot = document.getElementById('hr-dot');
+      const hrAnno = document.getElementById('hr-anno');
+      if (hrPath) {
+        hrPath.setAttribute('d', s.hrPath);
+        hrPath.setAttribute('stroke', s.hrColor);
+      }
+      if (hrDot) {
+        hrDot.setAttribute('cx', s.hrDotX);
+        hrDot.setAttribute('cy', s.hrDotY);
+        hrDot.setAttribute('fill', s.hrColor);
+      }
+      if (hrAnno) {
+        hrAnno.textContent = s.hrAnno;
+        hrAnno.setAttribute('x', s.hrAnnoX);
+        hrAnno.setAttribute('y', s.hrAnnoY);
+        hrAnno.setAttribute('fill', s.hrColor);
+      }
+
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-scen'));
+        btn.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.scrolly .step').forEach((node, idx) => {
+        if (idx === i) node.classList.add('is-active');
+        else node.classList.remove('is-active');
+      });
+    }
+
+    function selectScenario(i) {
+      renderScenario(i);
+    }
+
+    function setPkMode(mode) {
+      const data = PK_MODES[mode];
+      if (!data) return;
+
+      document.querySelectorAll('.pk-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-pk') === mode ? 'true' : 'false');
+      });
+
+      const chip = document.getElementById('pk-chip');
+      const title = document.getElementById('pk-note-title');
+      const body = document.getElementById('pk-note-body');
+      const card = document.getElementById('pk-note-card');
+
+      if (chip) {
+        chip.textContent = data.chip;
+        chip.setAttribute('data-status', data.chipStatus);
+      }
+      if (card) card.setAttribute('data-status', data.chipStatus === 'alert' ? 'alert' : data.chipStatus === 'watch' ? 'watch' : 'info');
+      if (title) title.textContent = data.title;
+      if (body) body.textContent = data.body;
+
+      const barBb = document.getElementById('bar-bb');
+      const lblBb = document.getElementById('lbl-bb');
+      if (barBb) barBb.setAttribute('width', data.bbW);
+      if (lblBb) {
+        lblBb.textContent = data.bbLbl;
+        lblBb.setAttribute('x', data.bbX);
+      }
+
+      const barAten = document.getElementById('bar-aten');
+      const lblAten = document.getElementById('lbl-aten');
+      if (barAten) barAten.setAttribute('width', data.atenW);
+      if (lblAten) {
+        lblAten.textContent = data.atenLbl;
+        lblAten.setAttribute('x', data.atenX);
+      }
+
+      const barAmlo = document.getElementById('bar-amlo');
+      const lblAmlo = document.getElementById('lbl-amlo');
+      if (barAmlo) {
+        barAmlo.setAttribute('width', data.amloW);
+        barAmlo.setAttribute('x', data.amloX);
+      }
+      if (lblAmlo) {
+        lblAmlo.textContent = data.amloLbl;
+        lblAmlo.setAttribute('x', data.amloLblX);
+      }
+    }
+
+    function selectErStep(idx) {
+      const step = ER_STEPS[idx];
+      if (!step) return;
+
+      document.querySelectorAll('.pathway-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-er')) === idx ? 'true' : 'false');
+      });
+
+      const chip = document.getElementById('er-chip');
+      const title = document.getElementById('er-title');
+      const desc = document.getElementById('er-desc');
+      const watch = document.getElementById('er-watch');
+      const panel = document.getElementById('er-detail');
+
+      if (chip) {
+        chip.textContent = step.chip;
+        chip.setAttribute('data-status', step.chipStatus);
+      }
+      if (panel) panel.setAttribute('data-status', step.chipStatus === 'alert' ? 'alert' : 'info');
+      if (title) title.textContent = step.title;
+      if (desc) desc.textContent = step.desc;
+      if (watch) watch.textContent = step.watch;
+    }
+
+    /* Breathing Pacer (4-4-6 grounding) */
+    let breathTimer = null;
+    let breathActive = false;
+    let breathStepIndex = 0;
+    const BREATH_PHASES = [
+      { phase: `inhale`, label: `慢慢吸氣`, sub: `持續 4 秒`, ms: 4000 },
+      { phase: `hold`, label: `輕輕停留`, sub: `感受雙腳踩地 4 秒`, ms: 4000 },
+      { phase: `exhale`, label: `緩緩吐氣`, sub: `放下緊繃 6 秒`, ms: 6000 }
+    ];
+
+    function runBreathCycle() {
+      if (!breathActive) return;
+      const current = BREATH_PHASES[breathStepIndex];
+      const ring = document.getElementById('breath-ring');
+      const label = document.getElementById('breath-label');
+      if (ring) ring.setAttribute('data-phase', current.phase);
+      if (label) {
+        label.innerHTML = `${current.label}<span class="breath-sub">${current.sub}</span>`;
+      }
+      breathStepIndex = (breathStepIndex + 1) % BREATH_PHASES.length;
+      breathTimer = setTimeout(runBreathCycle, current.ms);
+    }
+
+    function toggleBreathing() {
+      const btn = document.getElementById('breath-toggle');
+      if (!breathActive) {
+        breathActive = true;
+        breathStepIndex = 0;
+        if (btn) btn.textContent = `暫停節律`;
+        runBreathCycle();
+      } else {
+        breathActive = false;
+        clearTimeout(breathTimer);
+        if (btn) btn.textContent = `繼續引導呼吸`;
+      }
+    }
+
+    function resetBreathing() {
+      breathActive = false;
+      clearTimeout(breathTimer);
+      breathStepIndex = 0;
+      const btn = document.getElementById('breath-toggle');
+      const ring = document.getElementById('breath-ring');
+      const label = document.getElementById('breath-label');
+      if (btn) btn.textContent = `開始引導呼吸`;
+      if (ring) ring.setAttribute('data-phase', 'idle');
+      if (label) {
+        label.innerHTML = `準備開始<span class="breath-sub">4–4–6 緩衝節律</span>`;
+      }
+    }
+
+    function toggleSafetyCheck(btn) {
+      if (!btn) return;
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', next ? 'true' : 'false');
+      const box = btn.querySelector('.check-box');
+      if (box) box.textContent = next ? `✓` : ``;
+
+      const allBtns = document.querySelectorAll('.safety-checklist .check-btn');
+      const doneCount = Array.from(allBtns).filter((b) => b.getAttribute('aria-checked') === 'true').length;
+      const statusEl = document.getElementById('safety-status');
+      if (statusEl) {
+        if (doneCount === 0) {
+          statusEl.textContent = `目前尚未勾選防護項目，可依自身或家人狀況逐步建立。`;
+          statusEl.removeAttribute('data-status');
+        } else if (doneCount < allBtns.length) {
+          statusEl.textContent = `已建立 ${doneCount} / ${allBtns.length} 項安全用藥防護習慣。`;
+          statusEl.removeAttribute('data-status');
+        } else {
+          statusEl.textContent = `已完整確認 3 項日常安全用藥防護習慣，大幅降低高壓時刻誤食風險。`;
+          statusEl.setAttribute('data-status', 'ok');
+        }
+      }
+    }
+
+    /* Build scrollytelling steps and initialize */
+    const stepsContainer = document.getElementById('scrolly-steps');
+    if (stepsContainer) {
+      SCENARIOS.forEach((s, i) => {
+        const statusAttr = i === 0 ? `` : ` data-status="alert"`;
+        stepsContainer.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}">` +
+            `<div class="step-card"${statusAttr} onclick="selectScenario(${i})">` +
+              `<div class="step-idx">情境 ${i + 1} / ${SCENARIOS.length} · ${s.chip}</div>` +
+              `<h3>${s.stepTitle}</h3>` +
+              `<p>${s.stepBody}</p>` +
+            `</div>` +
+          `</div>`
+        );
+      });
+    }
+
+    renderScenario(0);
+
+    const stepNodes = document.querySelectorAll('.scrolly .step');
+    if (window.scrollama && stepNodes.length > 0) {
+      const scroller = scrollama();
+      scroller.setup({
+        step: '.scrolly .step',
+        offset: 0.55
+      }).onStepEnter(({ index }) => renderScenario(index));
+      window.addEventListener('resize', scroller.resize);
+    } else if (stepNodes.length > 0) {
+      const stepIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            renderScenario(Number(entry.target.dataset.step));
+          }
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      stepNodes.forEach((n) => stepIo.observe(n));
+    }
+
+    /* One-shot reveal observer */
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length > 0) {
+      const revealIo = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => revealIo.observe(el));
+    }
+  </script>
+</body>
+</html>
