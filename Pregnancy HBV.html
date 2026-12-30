@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>妊娠31週孕婦合併急性肝炎與疑似B型肝炎急性發作 — 去識別化臨床病歷互動解析</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals Style Tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* 2. Non-Latin CJK Typography Override (design_foundation.md) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape & Effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --on-warning: #6b3f00;
+      --warning-container: #fdf4e4;
+      --error-container: #fceceb;
+      --ok-container: #eaf5ee;
+      --focus: #0f7c8a;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.5vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Frame (Vitals Teal Top Bar) */
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Banding */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .surface-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--card-border);
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero / Header */
+    .case-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Reassurance & Status Chips */
+    .chip {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      line-height: 1.4;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-warning);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Status Accent Bar Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .card-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .card-figure {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .card-caption {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+    .card-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+    .card-caption[data-status="warn"] { color: var(--on-warning); font-weight: 700; }
+    .card-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      border-radius: var(--rounded-lg);
+      border-left: var(--status-bar-width) solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout[data-status="warn"] {
+      background: var(--warning-container);
+      border-left-color: var(--warning);
+      color: var(--on-warning);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Quick Section Anchor Nav */
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .anchor-link {
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .anchor-link:hover {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Interactive Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Two-column Comparison Layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Physical Exam Table */
+    .clinical-table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .clinical-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .clinical-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .clinical-table tr:last-child td {
+      border-bottom: none;
+    }
+    .clinical-table tr.row-highlight {
+      background: var(--warning-container);
+    }
+
+    /* Symptom List */
+    .symptom-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .symptom-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Timeline & Monitoring Schedule */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .timeline-cards {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .timeline-event {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .timeline-event[data-dept="ob"] { border-left-color: var(--tertiary); }
+    .timeline-event[data-dept="gi"] { border-left-color: var(--primary); }
+    .timeline-event[data-dept="ed"] { border-left-color: var(--data-4); }
+    .timeline-event[data-dept="caveat"] { border-left-color: var(--warning); }
+
+    .event-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* SVG Schedule Track */
+    .chart-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-scroll {
+      overflow-x: auto;
+    }
+    svg.schedule-svg {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+    }
+
+    /* Diagnostic Workup Explorer */
+    .workup-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .domain-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .domain-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .domain-btn[aria-selected="true"] {
+      background: var(--primary-container);
+      border-left-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .domain-detail-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .test-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .test-pill {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .test-pill[data-available="true"] {
+      background: var(--ok-container);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+
+    /* Evidence Completeness Bar */
+    .evidence-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 210px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill-ok {
+      background: var(--tertiary);
+      height: 100%;
+    }
+    .bar-fill-pending {
+      background: var(--warning);
+      height: 100%;
+      opacity: 0.72;
+    }
+
+    /* Clinical Reasoning Workbench (4 Questions) */
+    .question-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .q-tab {
+      min-height: 56px;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-tab:hover {
+      background: var(--surface-container-low);
+    }
+    .q-tab[aria-selected="true"] {
+      background: var(--background);
+      border-color: var(--primary);
+      border-bottom-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .q-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .evidence-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .evidence-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--card-border);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .evidence-box[data-kind="known"] {
+      background: var(--ok-container);
+      border-color: var(--tertiary);
+    }
+    .evidence-box[data-kind="missing"] {
+      background: var(--warning-container);
+      border-color: var(--warning);
+    }
+    .evidence-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* 3rd-Trimester Differential Matrix */
+    .diff-matrix-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    .diff-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .diff-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+    }
+    .diff-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .diff-table tr:last-child td { border-bottom: none; }
+    .diff-table tr.is-active {
+      background: var(--primary-container);
+    }
+
+    /* Abstract Copy Box */
+    .abstract-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .abstract-prose {
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .copy-feedback {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal Animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .split-grid,
+      .asymmetric-grid,
+      .workup-layout,
+      .evidence-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .surface-band {
+        padding: var(--space-md);
+      }
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- 1. Opening Header & Key Status Snapshot -->
+      <header class="case-header">
+        <div class="meta-row">
+          <span class="kicker">
+            <i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i>
+            去識別化臨床病歷摘要・病例討論與教學整理
+          </span>
+          <span class="chip" data-status="info">急診留觀病例・就診第1天至第2天</span>
+          <span class="chip" data-status="warn">原始紀錄缺檢驗數值與後續預後</span>
+        </div>
+
+        <h1 class="title">妊娠31週孕婦合併急性肝炎，疑似B型肝炎急性發作</h1>
+
+        <p class="lede">
+          一名具B型肝炎與高血壓病史的第三孕期孕婦，因持續兩天黃疸與深茶色尿液自基層診所轉診急診。胃腸肝膽科懷疑HBV急性發作合併可能肝功能失代償並開立TDF抗病毒治療；婦產科確認胎兒非壓力試驗呈反應型，暫無緊急生產適應症。由於原始病歷缺乏實際檢驗數據與影像報告，所有嚴重度判讀均須明確區分「已記錄發現」與「待確認缺口」。
+        </p>
+
+        <nav class="anchor-nav" aria-label="章節導覽">
+          <a class="anchor-link" href="#sec-exam">主訴與理學檢查落差</a>
+          <a class="anchor-link" href="#sec-timeline">兩日急診病程與處置</a>
+          <a class="anchor-link" href="#sec-workup">診斷醫囑與證據缺口</a>
+          <a class="anchor-link" href="#sec-reasoning">四大核心臨床思辨</a>
+          <a class="anchor-link" href="#sec-abstract">去識別化摘要與監測指引</a>
+        </nav>
+
+        <div class="card-grid" aria-label="關鍵臨床狀態總覽">
+          <div class="status-card" data-status="info">
+            <span class="card-label">妊娠週數與產科狀態</span>
+            <span class="card-figure tabular">31 週</span>
+            <span class="card-caption" data-status="ok">NST 呈反應型・暫無緊急剖腹產適應症</span>
+          </div>
+
+          <div class="status-card" data-status="ok">
+            <span class="card-label">意識狀態（GCS）</span>
+            <span class="card-figure tabular">15 分（E4V5M6）</span>
+            <span class="card-caption" data-status="ok">意識清醒・未記載肝性腦病變</span>
+          </div>
+
+          <div class="status-card" data-status="info">
+            <span class="card-label">抗病毒治療醫囑</span>
+            <span class="card-figure tabular">TDF 300 mg</span>
+            <span class="card-caption">第1、2天開立口服醫囑・實際給藥待確認</span>
+          </div>
+
+          <div class="status-card" data-status="warn">
+            <span class="card-label">實驗室與影像證據完整度</span>
+            <span class="card-figure tabular">缺實際數值</span>
+            <span class="card-caption" data-status="warn">已開立42項相關檢驗與檢查・待回報</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. Chief Complaint vs Physical Examination -->
+      <section id="sec-exam" class="section-block reveal-item">
+        <div>
+          <span class="kicker">主訴、現在病史與初始理學檢查</span>
+          <h2 class="section-heading">病人主訴兩天黃疸與腸胃症狀，但初始理學檢查未見明顯鞏膜黃染或肝性腦病變</h2>
+        </div>
+
+        <div class="split-grid">
+          <div class="section-block">
+            <h3 class="subhead">主訴與現在病史紀錄</h3>
+            <p>
+              病人先前產前檢查已檢出<strong>B型肝炎表面抗原（HBsAg）陽性</strong>，並有<strong>高血壓</strong>病史、無已知藥物過敏。本次因基層診所懷疑急性肝炎而轉診至醫院急診。
+            </p>
+            <ul class="symptom-list">
+              <li class="symptom-item">
+                <span><strong>黃疸</strong>（主訴核心症狀）</span>
+                <span class="chip" data-status="warn">持續 2 天</span>
+              </li>
+              <li class="symptom-item">
+                <span><strong>尿液呈深茶色</strong></span>
+                <span class="chip" data-status="warn">膽紅素代謝異常警訊</span>
+              </li>
+              <li class="symptom-item">
+                <span><strong>嘔吐與腹瀉</strong>（無吐血或咖啡渣樣嘔吐物）</span>
+                <span class="chip" data-status="info">存在腸胃道症狀</span>
+              </li>
+              <li class="symptom-item">
+                <span><strong>上腹部不適</strong></span>
+                <span class="chip" data-status="ok">就診時已改善</span>
+              </li>
+              <li class="symptom-item">
+                <span><strong>發燒</strong></span>
+                <span class="chip" data-status="ok">無發燒</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h3 class="subhead">急診初始身體檢查發現</h3>
+            <div class="clinical-table-wrap">
+              <table class="clinical-table">
+                <thead>
+                  <tr>
+                    <th scope="col">檢查項目</th>
+                    <th scope="col">臨床發現與紀錄</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>意識狀態</strong></td>
+                    <td>清醒，GCS E4V5M6（總分 15 分），無肝性腦病變表現</td>
+                  </tr>
+                  <tr>
+                    <td><strong>瞳孔</strong></td>
+                    <td>雙側約 3 mm</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>頭頸部</strong></td>
+                    <td><strong>無明顯貧血或鞏膜黃染的紀錄</strong>（與主訴存在紀錄差異）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>頸部</strong></td>
+                    <td>柔軟，無頸靜脈怒張</td>
+                  </tr>
+                  <tr>
+                    <td><strong>呼吸與心臟</strong></td>
+                    <td>雙側呼吸音清晰；心律規則</td>
+                  </tr>
+                  <tr>
+                    <td><strong>腹部</strong></td>
+                    <td>柔軟、平坦，無壓痛或反彈痛</td>
+                  </tr>
+                  <tr>
+                    <td><strong>四肢</strong></td>
+                    <td>活動正常，無水腫</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" data-status="warn">
+          <div class="callout-title">
+            <i data-lucide="alert-triangle" width="18" height="18" aria-hidden="true"></i>
+            臨床紀錄判讀提醒：主訴黃疸 vs. 初始鞏膜未見黃染
+          </div>
+          <p>
+            雖然病人主訴黃疸兩天且尿液呈深茶色，但急診初始理學檢查未記載明顯鞏膜黃染；同時病人意識清楚、無肝性腦病變表現。這說明臨床判讀必須仰賴後續總膽紅素與直接膽紅素實際數值，不能單憑文字紀錄逕自推定黃疸程度或肝衰竭狀態。
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Two-Day ED Timeline & Care Coordination -->
+      <section id="sec-timeline" class="section-block surface-band reveal-item">
+        <div>
+          <span class="kicker">急診兩日病程與跨科會診處置</span>
+          <h2 class="section-heading">第1天啟動跨科會診與TDF治療，因無病床暫留急診觀察至第2天</h2>
+          <p class="lede">
+            切換病程天數或篩選專科視角，檢視急診、胃腸肝膽科與婦產科在兩天內的評估、藥物醫囑與母胎監測節奏。
+          </p>
+        </div>
+
+        <div class="timeline-controls">
+          <div class="btn-row" role="group" aria-label="篩選就診天數">
+            <button type="button" class="filter-pill" id="day-all" aria-pressed="true" onclick="setTimelineFilter('day', 'all')">全部病程（第1–2天）</button>
+            <button type="button" class="filter-pill" id="day-1" aria-pressed="false" onclick="setTimelineFilter('day', '1')">就診第 1 天</button>
+            <button type="button" class="filter-pill" id="day-2" aria-pressed="false" onclick="setTimelineFilter('day', '2')">就診第 2 天</button>
+          </div>
+          <div class="btn-row" role="group" aria-label="篩選專科類別">
+            <button type="button" class="filter-pill" id="dept-all" aria-pressed="true" onclick="setTimelineFilter('dept', 'all')">全部專科</button>
+            <button type="button" class="filter-pill" id="dept-ed" aria-pressed="false" onclick="setTimelineFilter('dept', 'ed')">急診與支持治療</button>
+            <button type="button" class="filter-pill" id="dept-gi" aria-pressed="false" onclick="setTimelineFilter('dept', 'gi')">胃腸肝膽科</button>
+            <button type="button" class="filter-pill" id="dept-ob" aria-pressed="false" onclick="setTimelineFilter('dept', 'ob')">婦產科</button>
+          </div>
+        </div>
+
+        <div id="timeline-list" class="timeline-cards" aria-live="polite"></div>
+
+        <!-- Monitoring & Dosing Cadence Schematic -->
+        <div class="chart-box">
+          <div>
+            <h3 class="subhead">兩日急診留觀期間之母胎監測與給藥醫囑節奏圖</h3>
+            <p class="card-caption">依據胃腸肝膽科、婦產科與急診醫囑所繪製之排程頻率示意（實際給藥與檢驗結果尚待病歷確認）。</p>
+          </div>
+          <div class="svg-scroll">
+            <svg class="schedule-svg" viewBox="0 0 760 235" role="img" aria-label="急診第1天與第2天母胎監測與TDF醫囑節奏示意圖">
+              <!-- Background Day Bands -->
+              <rect x="175" y="28" width="285" height="175" fill="var(--surface-container-low)" rx="6"></rect>
+              <rect x="468" y="28" width="280" height="175" fill="var(--primary-container)" fill-opacity="0.45" rx="6"></rect>
+
+              <!-- Day Headers -->
+              <text x="317" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">就診第 1 天（急診評估與留觀）</text>
+              <text x="608" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">就診第 2 天（持續監測與用藥確認）</text>
+
+              <!-- Horizontal Gridlines -->
+              <line x1="175" y1="68" x2="748" y2="68" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="175" y1="112" x2="748" y2="112" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="175" y1="156" x2="748" y2="156" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="175" y1="200" x2="748" y2="200" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+              <!-- Row Labels -->
+              <text x="8" y="52" font-size="12" font-weight="700" fill="var(--on-surface)">TDF 300 mg 口服</text>
+              <text x="8" y="95" font-size="12" font-weight="700" fill="var(--on-surface)">NST 胎兒非壓力試驗</text>
+              <text x="8" y="139" font-size="12" font-weight="700" fill="var(--on-surface)">生命徵象 / 意識 / 胎心音</text>
+              <text x="8" y="183" font-size="12" font-weight="700" fill="var(--on-surface)">肝功能與凝血追蹤建議</text>
+
+              <!-- Row 1: TDF -->
+              <rect x="230" y="37" width="120" height="22" rx="4" fill="var(--data-1)"></rect>
+              <text x="290" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">Day 1 立即一次</text>
+              <rect x="485" y="37" width="120" height="22" rx="4" fill="var(--data-1)"></rect>
+              <text x="545" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">Day 2 立即一次</text>
+              <rect x="615" y="37" width="120" height="22" rx="4" fill="var(--data-1)" fill-opacity="0.22" stroke="var(--data-1)" stroke-dasharray="4 3"></rect>
+              <text x="675" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">QD × 5天醫囑</text>
+
+              <!-- Row 2: NST (BID) -->
+              <rect x="210" y="81" width="95" height="22" rx="11" fill="var(--data-2)"></rect>
+              <text x="257" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">NST 反應型</text>
+              <rect x="335" y="81" width="95" height="22" rx="11" fill="var(--data-2)" fill-opacity="0.18" stroke="var(--data-2)"></rect>
+              <text x="382" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">每日兩次</text>
+              <rect x="495" y="81" width="105" height="22" rx="11" fill="var(--data-2)" fill-opacity="0.18" stroke="var(--data-2)"></rect>
+              <text x="547" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">NST 持續追蹤</text>
+              <rect x="620" y="81" width="105" height="22" rx="11" fill="var(--data-2)" fill-opacity="0.18" stroke="var(--data-2)"></rect>
+              <text x="672" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">NST 每日兩次</text>
+
+              <!-- Row 3: q8h monitoring -->
+              <circle cx="215" cy="134" r="6" fill="var(--data-4)"></circle>
+              <circle cx="310" cy="134" r="6" fill="var(--data-4)"></circle>
+              <circle cx="405" cy="134" r="6" fill="var(--data-4)"></circle>
+              <circle cx="505" cy="134" r="6" fill="var(--data-4)"></circle>
+              <circle cx="600" cy="134" r="6" fill="var(--data-4)"></circle>
+              <circle cx="695" cy="134" r="6" fill="var(--data-4)"></circle>
+              <line x1="215" y1="134" x2="695" y2="134" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="3 3"></line>
+              <text x="455" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface-variant)">每 8 小時監測：生命徵象、意識狀態與胎心音</text>
+
+              <!-- Row 4: Labs 3x/wk -->
+              <rect x="195" y="167" width="180" height="22" rx="4" fill="var(--data-3)" fill-opacity="0.2" stroke="var(--data-3)"></rect>
+              <text x="285" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-warning)">開立全套急診檢查</text>
+              <rect x="495" y="167" width="235" height="22" rx="4" fill="var(--data-3)" fill-opacity="0.12" stroke="var(--data-3)" stroke-dasharray="4 3"></rect>
+              <text x="612" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-warning)">建議每週三次追蹤 PT/AST/ALT/Bil/Alb/NH3</text>
+
+              <!-- Footer Note -->
+              <text x="175" y="224" font-size="11" fill="var(--on-surface-variant)">附註：另開立生理食鹽水 500 mL（60 mL/hr IV）、Acetaminophen 500 mg 單次口服、Famotidine 20 mg 單次口服，並避免不必要藥物。</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Diagnostic Investigations & Evidence Gap Explorer -->
+      <section id="sec-workup" class="section-block reveal-item">
+        <div>
+          <span class="kicker">診斷檢查醫囑與證據限制</span>
+          <h2 class="section-heading">醫療團隊已開立五大類完整鑑別檢查，但原始紀錄缺乏實際檢驗數值</h2>
+          <p class="lede">
+            點選左側檢查類別，檢視醫師開立的具體項目與評估目的。目前僅「胎兒非壓力試驗（NST）」有反應型結果紀錄，其餘血液檢驗與腹部超音波報告皆未附於病歷摘要中。
+          </p>
+        </div>
+
+        <!-- Evidence Completeness Overview -->
+        <div class="status-card" data-status="warn">
+          <span class="card-label">五大類診斷檢查「已開立醫囑 vs. 已有實際結果」對照</span>
+          <div class="evidence-bars" style="margin-top: var(--space-sm);">
+            <div class="bar-row">
+              <span class="card-caption">1. 肝功能及凝血（9項）</span>
+              <div class="bar-track" aria-label="9項已開立，0項有結果"><div class="bar-fill-pending" style="width:100%;"></div></div>
+              <span class="chip" data-status="warn">0 / 9 結果缺漏</span>
+            </div>
+            <div class="bar-row">
+              <span class="card-caption">2. B型肝炎病毒檢查（7項）</span>
+              <div class="bar-track" aria-label="7項已開立，先前產檢僅知HBsAg陽性"><div class="bar-fill-ok" style="width:14%;"></div><div class="bar-fill-pending" style="width:86%;"></div></div>
+              <span class="chip" data-status="warn">僅既往 HBsAg(+)</span>
+            </div>
+            <div class="bar-row">
+              <span class="card-caption">3. 其他感染性疾病（9項）</span>
+              <div class="bar-track" aria-label="9項已開立，0項有結果"><div class="bar-fill-pending" style="width:100%;"></div></div>
+              <span class="chip" data-status="warn">0 / 9 結果缺漏</span>
+            </div>
+            <div class="bar-row">
+              <span class="card-caption">4. 自體免疫及代謝（14項）</span>
+              <div class="bar-track" aria-label="14項已開立，0項有結果"><div class="bar-fill-pending" style="width:100%;"></div></div>
+              <span class="chip" data-status="warn">0 / 14 結果缺漏</span>
+            </div>
+            <div class="bar-row">
+              <span class="card-caption">5. 影像及產科檢查（3項）</span>
+              <div class="bar-track" aria-label="3項已開立，NST反應型已有紀錄"><div class="bar-fill-ok" style="width:33%;"></div><div class="bar-fill-pending" style="width:67%;"></div></div>
+              <span class="chip" data-status="info">NST 已知反應型</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Workup Explorer -->
+        <div class="workup-layout">
+          <div class="domain-list" role="tablist" aria-label="診斷檢查類別">
+            <button type="button" class="domain-btn" role="tab" id="tab-workup-0" aria-selected="true" onclick="selectWorkup(0)">
+              <span><strong>1. 肝功能及凝血功能</strong><br><span class="card-caption">評估肝細胞損傷與合成功能</span></span>
+              <span class="chip" data-status="info">9 項</span>
+            </button>
+            <button type="button" class="domain-btn" role="tab" id="tab-workup-1" aria-selected="false" onclick="selectWorkup(1)">
+              <span><strong>2. B型肝炎病毒檢查</strong><br><span class="card-caption">評估感染狀態與複製活性</span></span>
+              <span class="chip" data-status="info">7 項</span>
+            </button>
+            <button type="button" class="domain-btn" role="tab" id="tab-workup-2" aria-selected="false" onclick="selectWorkup(2)">
+              <span><strong>3. 其他感染性疾病檢查</strong><br><span class="card-caption">排除共感染或其他病毒性肝炎</span></span>
+              <span class="chip" data-status="info">9 項</span>
+            </button>
+            <button type="button" class="domain-btn" role="tab" id="tab-workup-3" aria-selected="false" onclick="selectWorkup(3)">
+              <span><strong>4. 自體免疫及代謝性疾病</strong><br><span class="card-caption">鑑別非病毒性肝臟病因</span></span>
+              <span class="chip" data-status="info">14 項</span>
+            </button>
+            <button type="button" class="domain-btn" role="tab" id="tab-workup-4" aria-selected="false" onclick="selectWorkup(4)">
+              <span><strong>5. 影像及產科檢查</strong><br><span class="card-caption">肝膽結構與胎兒安全評估</span></span>
+              <span class="chip" data-status="ok">3 項</span>
+            </button>
+          </div>
+
+          <div id="workup-detail" class="domain-detail-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 5. Four Core Clinical Reasoning Questions -->
+      <section id="sec-reasoning" class="section-block surface-band reveal-item">
+        <div>
+          <span class="kicker">重要臨床問題與鑑別思辨</span>
+          <h2 class="section-heading">在檢驗數據缺位下，臨床判讀必須審慎釐清四項關鍵診斷問題</h2>
+          <p class="lede">
+            選擇下方任一臨床問題，對照病歷中「已具備的支持線索」與「尚待補齊的關鍵缺口」，並特別檢視第三孕期妊娠相關肝臟疾病的鑑別重點。
+          </p>
+        </div>
+
+        <div class="question-tabs" role="tablist" aria-label="四大臨床問題">
+          <button type="button" class="q-tab" role="tab" id="qtab-0" aria-selected="true" onclick="selectQuestion(0)">
+            <span class="card-label">臨床問題 1</span>
+            <strong>是否為 B 型肝炎急性發作？</strong>
+            <span class="chip" data-status="warn">高度懷疑・待血清學確認</span>
+          </button>
+          <button type="button" class="q-tab" role="tab" id="qtab-1" aria-selected="false" onclick="selectQuestion(1)">
+            <span class="card-label">臨床問題 2</span>
+            <strong>是否已發生肝功能失代償？</strong>
+            <span class="chip" data-status="warn">臨床懷疑・缺數值驗證</span>
+          </button>
+          <button type="button" class="q-tab" role="tab" id="qtab-2" aria-selected="false" onclick="selectQuestion(2)">
+            <span class="card-label">臨床問題 3</span>
+            <strong>是否符合急性肝衰竭（ALF）？</strong>
+            <span class="chip" data-status="info">目前無法確認</span>
+          </button>
+          <button type="button" class="q-tab" role="tab" id="qtab-3" aria-selected="false" onclick="selectQuestion(3)">
+            <span class="card-label">臨床問題 4</span>
+            <strong>妊娠相關肝病是否需納入鑑別？</strong>
+            <span class="chip" data-status="alert">必須併同排除</span>
+          </button>
+        </div>
+
+        <div id="question-panel" class="q-panel" role="tabpanel" aria-live="polite"></div>
+
+        <!-- 3rd-Trimester Pregnancy Liver Disease Differential Matrix -->
+        <div class="section-block" style="margin-top: var(--space-sm);">
+          <div>
+            <h3 class="subhead">第三孕期急性肝炎核心鑑別矩陣（為何不能因 HBsAg 陽性即排除產科肝病）</h3>
+            <p class="card-caption">點選病患現有表現特徵，在表格中高亮與本案重疊的鑑別診斷方向。</p>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="高亮病患現有特徵">
+            <button type="button" class="filter-pill" id="feat-all" aria-pressed="true" onclick="highlightDifferential('all')">顯示全部鑑別診斷</button>
+            <button type="button" class="filter-pill" id="feat-htn" aria-pressed="false" onclick="highlightDifferential('htn')">高血壓病史相關</button>
+            <button type="button" class="filter-pill" id="feat-gi" aria-pressed="false" onclick="highlightDifferential('gi')">噁心嘔吐 / 上腹不適</button>
+            <button type="button" class="filter-pill" id="feat-jaundice" aria-pressed="false" onclick="highlightDifferential('jaundice')">黃疸與深茶色尿</button>
+          </div>
+
+          <div class="diff-matrix-wrap">
+            <table class="diff-table">
+              <thead>
+                <tr>
+                  <th scope="col">鑑別診斷</th>
+                  <th scope="col">與本案重疊線索</th>
+                  <th scope="col">關鍵區辨檢查與臨床重點</th>
+                </tr>
+              </thead>
+              <tbody id="diff-tbody">
+                <tr data-tags="gi jaundice">
+                  <td><strong>B型肝炎急性發作（HBV flare）</strong></td>
+                  <td>既往 HBsAg 陽性、兩天黃疸、深茶色尿、腸胃不適</td>
+                  <td>需結合 HBV DNA、HBeAg、Anti-HBc IgM、AST/ALT 上升幅度，並排除其他病因。</td>
+                </tr>
+                <tr data-tags="htn gi">
+                  <td><strong>HELLP syndrome</strong><br><span class="card-caption">溶血、肝酵素升高及血小板低下症候群</span></td>
+                  <td>妊娠第三孕期（31週）、高血壓病史、曾有上腹不適與嘔吐</td>
+                  <td>需評估血小板計數、溶血指標與肝酵素，直接關乎母體與胎兒安全，必要時影響生產決策。</td>
+                </tr>
+                <tr data-tags="gi jaundice">
+                  <td><strong>妊娠急性脂肪肝（AFLP）</strong></td>
+                  <td>妊娠第三孕期（31週）、黃疸、嘔吐、腹瀉、上腹不適</td>
+                  <td>可能迅速進展為肝功能異常與凝血障礙，須急測肝功能、凝血與腹部影像評估。</td>
+                </tr>
+                <tr data-tags="htn gi">
+                  <td><strong>子癇前症相關肝功能異常</strong></td>
+                  <td>妊娠 31 週合併高血壓病史、上腹不適</td>
+                  <td>高血壓背景與上腹不適均為重要警訊，須併同血壓、蛋白尿與全身器官功能監測。</td>
+                </tr>
+                <tr data-tags="jaundice">
+                  <td><strong>妊娠肝內膽汁鬱積症（ICP）</strong></td>
+                  <td>妊娠第三孕期、黃疸、深茶色尿</td>
+                  <td>第三孕期膽汁鬱積表現之一，可影響胎兒安全，不能僅因 HBsAg(+) 而忽略。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Monitoring Directives, Case Report Abstract & Methodological Notes -->
+      <section id="sec-abstract" class="section-block reveal-item">
+        <div>
+          <span class="kicker">持續監測指引與去識別化研究摘要</span>
+          <h2 class="section-heading">母胎安全警示條件與可用於病例討論的去識別化摘要</h2>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div class="abstract-card">
+            <div class="event-header">
+              <h3 class="subhead">去識別化病例摘要（研究與教學適用）</h3>
+              <button type="button" class="btn btn-secondary" onclick="copyAbstract()">
+                <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
+                複製摘要全文
+              </button>
+            </div>
+            <div id="abstract-text" class="abstract-prose">
+              <p>
+                一名妊娠31週、具有B型肝炎及高血壓病史的孕婦，因持續兩天黃疸至急診就醫，伴隨深茶色尿液、嘔吐、腹瀉及逐漸緩解的上腹部不適。病人先前產前檢查曾顯示B型肝炎表面抗原（HBsAg）陽性。
+              </p>
+              <p>
+                急診評估時，病人意識清楚，格拉斯哥昏迷指數（GCS）為15分，腹部柔軟且無明顯壓痛，未記載肝性腦病變表現。胃腸肝膽科會診認為病人有急性肝炎合併疑似肝功能失代償，主要懷疑B型肝炎急性發作。醫療團隊安排肝功能、凝血功能、HBV血清學、HBV DNA及其他感染性、自體免疫性與代謝性肝臟疾病相關檢查。
+              </p>
+              <p>
+                治療方面，開立 Tenofovir disoproxil fumarate（TDF）300 mg 口服，並建議定期追蹤肝功能及凝血指標。婦產科會診確認妊娠31週，胎兒非壓力試驗呈反應型，當時沒有緊急剖腹產適應症，建議持續進行胎兒監測。醫療團隊原計畫安排胃腸肝膽科住院治療，但因病床不足，病人暫留急診觀察。
+              </p>
+              <p>
+                由於原始紀錄未提供實際肝功能檢驗數值、HBV DNA結果及後續病程，因此無法確認肝損傷嚴重程度、抗病毒治療反應及最終母胎預後。
+              </p>
+            </div>
+            <div id="copy-status" class="copy-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="status-card" data-status="alert">
+              <span class="card-label">婦產科緊急通報條件</span>
+              <span class="subhead">出現以下任一症狀應立即通知婦產科</span>
+              <ul style="margin: var(--space-xs) 0 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+                <li>下腹痛</li>
+                <li>胎動減少</li>
+                <li>陰道流水（破水疑慮）</li>
+                <li>陰道出血</li>
+              </ul>
+            </div>
+
+            <div class="status-card" data-status="info">
+              <span class="card-label">後續臨床追蹤建議</span>
+              <span class="subhead">肝功能與產科密集監測</span>
+              <ul style="margin: var(--space-xs) 0 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+                <li><strong>肝功能每週三次追蹤</strong>：PT、AST、ALT、Total bilirubin、Albumin、Ammonia。</li>
+                <li><strong>胎兒監測</strong>：NST 每日兩次、胎心音每 8 小時監測一次。</li>
+                <li><strong>用藥安全</strong>：避免使用不必要藥物；持續確認 TDF 實際給藥紀錄。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <p><strong>資料來源與去識別化說明：</strong>內容完全依據「采采 去識別化病歷摘要（妊娠31週孕婦合併急性肝炎，疑似B型肝炎急性發作；就診期間 2026年12月29日至30日）」整理。已移除醫師、護理師、醫療機構及其他直接身分識別資訊，並以「就診第1天、第2天」保留臨床時間順序。</p>
+          <p><strong>研究與發表提醒：</strong>本頁面僅供臨床病例討論、教學與資料整理參考；正式對外發表前，仍應評估特殊臨床組合所造成的再識別風險。本頁未推論或補填任何原始病歷未載之檢驗數值或預後結果。</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* Timeline Dataset (strictly from source) */
+    const timelineEvents = [
+      {
+        day: `1`,
+        dept: `ed`,
+        deptLabel: `急診初評與支持治療`,
+        title: `因黃疸兩天與腸胃症狀自基層診所轉診至急診`,
+        detail: `初步評估為急性肝炎，GCS 15 分（E4V5M6）、腹部柔軟無壓痛、未記載鞏膜黃染或肝性腦病變。開立完整肝功能、病毒性肝炎、自體免疫及代謝相關檢查醫囑。支持性處置包含生理食鹽水 500 mL（60 mL/hr IV）、Acetaminophen 500 mg 單次口服醫囑、Famotidine 20 mg 單次口服醫囑，並叮囑避免不必要藥物及每 8 小時監測生命徵象與意識狀態。`,
+        badge: `已執行初步評估`
+      },
+      {
+        day: `1`,
+        dept: `ob`,
+        deptLabel: `婦產科會診`,
+        title: `確認妊娠31週，胎兒 NST 呈反應型（Reactive）`,
+        detail: `評估當時沒有緊急剖腹產適應症，建議持續胎兒監測：NST 每日兩次、胎心音每 8 小時監測一次；若出現下腹痛、胎動減少、陰道流水或出血，應立即通知婦產科。`,
+        badge: `胎兒狀態穩定`
+      },
+      {
+        day: `1`,
+        dept: `gi`,
+        deptLabel: `胃腸肝膽科會診`,
+        title: `評估為急性肝炎合併疑似肝功能失代償，開立 TDF 300 mg`,
+        detail: `主要懷疑 B 型肝炎急性發作（HBV flare），並同時考量其他病毒性肝炎、自體免疫性肝炎、代謝性肝臟疾病及其他感染性肝炎。開立 Tenofovir disoproxil fumarate（TDF）300 mg 立即口服一次之醫囑，並建議近期每週三次追蹤 PT、AST、ALT、Total bilirubin、Albumin 及 Ammonia。`,
+        badge: `啟動抗病毒醫囑`
+      },
+      {
+        day: `1`,
+        dept: `caveat`,
+        deptLabel: `住院協調與病床限制`,
+        title: `原計畫收治胃腸肝膽科病房，因無病床暫留急診觀察區`,
+        detail: `受限於當時病房滿床，病人留置急診觀察區持續接受母胎及生命徵象監測。`,
+        badge: `暫留急診觀察`
+      },
+      {
+        day: `2`,
+        dept: `ob`,
+        deptLabel: `婦產科與持續監測`,
+        title: `第2天持續進行胎兒監測`,
+        detail: `依婦產科建議持續執行 NST 追蹤與每 8 小時胎心音監測，維持母胎異常警訊監控。`,
+        badge: `持續追蹤中`
+      },
+      {
+        day: `2`,
+        dept: `gi`,
+        deptLabel: `胃腸肝膽科確認用藥`,
+        title: `確認抗病毒治療並續開 TDF 300 mg 每日一次（共5天）`,
+        detail: `第2天開立 TDF 300 mg 立即給予一次之醫囑，並另開立每日一次、共 5 天之口服醫囑。須注意病歷顯示的是藥物開立紀錄，無法確認所有劑量均已實際給藥。`,
+        badge: `開立5天療程醫囑`
+      },
+      {
+        day: `2`,
+        dept: `caveat`,
+        deptLabel: `病歷紀錄終點限制`,
+        title: `截至最後紀錄尚無後續住院病程、出院診斷或最終預後`,
+        detail: `原始病歷僅止於第2天急診留觀紀錄，缺乏實際檢驗數據、腹部超音波報告及最終母胎結果。`,
+        badge: `後續資料待補`
+      }
+    ];
+
+    /* Diagnostic Workup Dataset */
+    const workupDomains = [
+      {
+        title: `1. 肝功能及凝血功能（9 項）`,
+        purpose: `評估肝細胞損傷程度、膽紅素代謝狀態以及肝臟合成與凝血功能（是否確實進展為肝功能失代償或凝血異常）。`,
+        statusNote: `已開立急診檢驗醫囑，且胃腸肝膽科建議近期每週追蹤三次（PT、AST、ALT、Total bilirubin、Albumin、Ammonia）。原始病歷未附實際數值。`,
+        items: [
+          { name: `AST`, available: false },
+          { name: `ALT`, available: false },
+          { name: `總膽紅素（Total bilirubin）`, available: false },
+          { name: `直接膽紅素（Direct bilirubin）`, available: false },
+          { name: `ALP`, available: false },
+          { name: `GGT`, available: false },
+          { name: `Albumin`, available: false },
+          { name: `PT`, available: false },
+          { name: `Ammonia`, available: false }
+        ]
+      },
+      {
+        title: `2. B型肝炎病毒檢查（7 項）`,
+        purpose: `評估 HBV 目前感染狀態、病毒複製活性（HBV DNA 與 HBeAg）及是否符合 B 型肝炎急性發作（Anti-HBc IgM 等）。`,
+        statusNote: `先前產前檢查紀錄曾顯示 HBsAg 陽性；本次開立完整 7 項血清學與病毒量檢查，但原始紀錄無檢驗結果。`,
+        items: [
+          { name: `HBsAg（既往產檢曾呈陽性）`, available: true },
+          { name: `Anti-HBs`, available: false },
+          { name: `Anti-HBc`, available: false },
+          { name: `Anti-HBc IgM`, available: false },
+          { name: `HBeAg`, available: false },
+          { name: `Anti-HBe`, available: false },
+          { name: `HBV DNA`, available: false }
+        ]
+      },
+      {
+        title: `3. 其他感染性疾病檢查（9 項）`,
+        purpose: `排除其他嗜肝病毒（A、C、D型肝炎）或系統性病毒與感染性肝炎造成本次急性肝損傷的可能。`,
+        statusNote: `9 項檢查均已開立醫囑，原始病歷尚未包含檢查結果。`,
+        items: [
+          { name: `HAV IgM`, available: false },
+          { name: `Anti-HCV`, available: false },
+          { name: `Anti-HDV`, available: false },
+          { name: `HSV`, available: false },
+          { name: `EBV`, available: false },
+          { name: `CMV`, available: false },
+          { name: `VZV`, available: false },
+          { name: `HIV`, available: false },
+          { name: `RPR / VDRL`, available: false }
+        ]
+      },
+      {
+        title: `4. 自體免疫及代謝性疾病檢查（14 項）`,
+        purpose: `在妊娠期急性肝炎鑑別中，排除自體免疫性肝炎、原發性膽汁性膽管炎、鐵／銅代謝異常及甲狀腺功能異常等非病毒性病因。`,
+        statusNote: `醫療團隊一次開立完整自體免疫抗體、補體與代謝／內分泌篩檢，尚待檢驗結果回報。`,
+        items: [
+          { name: `ANA`, available: false },
+          { name: `Anti-smooth muscle antibody`, available: false },
+          { name: `Antimitochondrial antibody`, available: false },
+          { name: `IgG4`, available: false },
+          { name: `C3`, available: false },
+          { name: `C4`, available: false },
+          { name: `Ferritin`, available: false },
+          { name: `Serum iron`, available: false },
+          { name: `TIBC`, available: false },
+          { name: `Copper`, available: false },
+          { name: `Ceruloplasmin`, available: false },
+          { name: `Alpha-1 antitrypsin`, available: false },
+          { name: `TSH`, available: false },
+          { name: `Free T4`, available: false }
+        ]
+      },
+      {
+        title: `5. 影像及產科檢查（3 項）`,
+        purpose: `評估肝膽實質與膽道結構（排除阻塞性黃疸或肝臟病變），並即時確認 31 週胎兒宮內安危與是否需緊急生產。`,
+        statusNote: `胎兒非壓力試驗（NST）於就診第1天已有「反應型（Reactive）」之明確紀錄；腹部超音波報告尚未見於病歷。`,
+        items: [
+          { name: `胎兒非壓力試驗（NST：第1天反應型）`, available: true },
+          { name: `胎心音監測（醫囑每8小時一次）`, available: false },
+          { name: `腹部超音波（缺實際影像報告）`, available: false }
+        ]
+      }
+    ];
+
+    /* Four Core Clinical Questions Dataset */
+    const clinicalQuestions = [
+      {
+        title: `1. 是否確定為 B 型肝炎急性發作（HBV flare）？`,
+        verdict: `屬於高度懷疑的首要鑑別診斷，但目前僅靠既往病史尚無法最終確診。`,
+        known: [
+          `病人先前產前檢查已有 HBsAg 陽性紀錄，確認具備慢性或既往 HBV 感染背景。`,
+          `臨床呈現兩天黃疸、深茶色尿、噁心嘔吐及腹瀉，胃腸肝膽科評估高度懷疑 HBV flare。`,
+          `團隊已啟動抗病毒藥物 TDF 300 mg 口服醫囑作為積極處置。`
+        ],
+        missing: [
+          `缺乏本次發作之 HBV DNA 病毒量、HBeAg 及 Anti-HBc IgM 檢驗結果。`,
+          `缺乏 AST、ALT 實際數值與動態變化幅度。`,
+          `尚未取得 HAV IgM、Anti-HCV、Anti-HDV 及自體免疫／代謝檢驗結果以排除其他病因。`
+        ]
+      },
+      {
+        title: `2. 是否已發生肝功能失代償（Hepatic Decompensation）？`,
+        verdict: `胃腸肝膽科紀錄提及「疑似肝功能失代償」，但目前缺乏客觀指標確認嚴重程度。`,
+        known: [
+          `專科會診主動警示可能有肝功能失代償風險，並據此安排每週三次密集追蹤肝功能與凝血指標。`,
+          `理學檢查顯示腹部柔軟平坦無明顯腹水壓痛，四肢無水腫。`
+        ],
+        missing: [
+          `缺乏 INR 或 PT 實際數值以評估肝臟合成與凝血機能。`,
+          `缺乏總膽紅素與直接膽紅素實際數值（且初始理學檢查未記載明顯鞏膜黃染）。`,
+          `缺乏 Albumin 實際數值與其他客觀肝功能失代償臨床證據。`
+        ]
+      },
+      {
+        title: `3. 是否符合急性肝衰竭（Acute Liver Failure, ALF）？`,
+        verdict: `依現有病歷紀錄「目前無法確認」是否符合急性肝衰竭診斷。`,
+        known: [
+          `就診時病人意識清楚，格拉斯哥昏迷指數（GCS）為滿分 15 分（E4V5M6）。`,
+          `病歷未記載任何肝性腦病變（Hepatic encephalopathy）的臨床表現。`
+        ],
+        missing: [
+          `缺乏 INR 實際數值，無法判讀是否存在急性且嚴重的凝血功能異常。`,
+          `因缺乏後續住院病程，無法得知意識狀態與凝血指標是否於留觀後惡化。`
+        ]
+      },
+      {
+        title: `4. 是否需要考慮妊娠相關肝臟疾病？`,
+        verdict: `必須高度警覺並納入鑑別，不可僅因 HBsAg 陽性即排除產科相關肝病。`,
+        known: [
+          `病人處於妊娠第三孕期（31 週），且過去病史明確記載患有「高血壓」。`,
+          `就診伴隨嘔吐與曾有上腹部不適，這些症狀亦常見於第三孕期產科肝病警訊。`,
+          `相關疾病（HELLP、AFLP、子癇前症相關肝異常、ICP）直接關係母體與胎兒安全。`
+        ],
+        missing: [
+          `原始病歷未附血小板計數、溶血指標、尿蛋白或血壓動態紀錄。`,
+          `需透過下方「第三孕期急性肝炎鑑別矩陣」配合完整實驗室與產科檢查交叉排除。`
+        ]
+      }
+    ];
+
+    let currentDayFilter = `all`;
+    let currentDeptFilter = `all`;
+
+    function setTimelineFilter(kind, value) {
+      if (kind === `day`) {
+        currentDayFilter = value;
+        const dayIds = [`day-all`, `day-1`, `day-2`];
+        dayIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute(`aria-pressed`, id === `day-` + value ? `true` : `false`);
+        });
+      } else if (kind === `dept`) {
+        currentDeptFilter = value;
+        const deptIds = [`dept-all`, `dept-ed`, `dept-gi`, `dept-ob`];
+        deptIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute(`aria-pressed`, id === `dept-` + value ? `true` : `false`);
+        });
+      }
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById(`timeline-list`);
+      if (!container) return;
+
+      const filtered = timelineEvents.filter(function (ev) {
+        const dayMatch = currentDayFilter === `all` || ev.day === currentDayFilter;
+        const deptMatch = currentDeptFilter === `all` || ev.dept === currentDeptFilter || (currentDeptFilter === `ed` && ev.dept === `caveat`);
+        return dayMatch && deptMatch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="callout"><div class="callout-title">目前篩選條件下無對應紀錄</div><p>請點選「全部病程」或「全部專科」以檢視完整急診兩日紀錄。</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (ev) {
+        const chipStatus = ev.dept === `ob` ? `` : (ev.dept === `caveat` ? `warn` : `info`);
+        return `
+          <article class="timeline-event" data-dept="${ev.dept}">
+            <div class="event-header">
+              <span class="kicker">就診第 ${ev.day} 天・${ev.deptLabel}</span>
+              <span class="chip" data-status="${chipStatus}">${ev.badge}</span>
+            </div>
+            <h3 class="subhead">${ev.title}</h3>
+            <p>${ev.detail}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function selectWorkup(index) {
+      for (let i = 0; i < workupDomains.length; i++) {
+        const tab = document.getElementById(`tab-workup-` + i);
+        if (tab) tab.setAttribute(`aria-selected`, i === index ? `true` : `false`);
+      }
+
+      const panel = document.getElementById(`workup-detail`);
+      const domain = workupDomains[index];
+      if (!panel || !domain) return;
+
+      const pillsHtml = domain.items.map(function (item) {
+        const statusLabel = item.available ? `已有結果` : `待檢驗結果`;
+        return `<span class="test-pill" data-available="${item.available ? `true` : `false`}">${item.name}<span class="card-label">（${statusLabel}）</span></span>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="event-header">
+          <h3 class="subhead">${domain.title}</h3>
+          <span class="chip" data-status="warn">病歷主要記錄醫囑開立</span>
+        </div>
+        <p><strong>臨床評估目的：</strong>${domain.purpose}</p>
+        <div class="callout" data-status="info">
+          <div class="callout-title">證據狀態說明</div>
+          <p>${domain.statusNote}</p>
+        </div>
+        <div>
+          <span class="card-label" style="display:block; margin-bottom: var(--space-sm);">已開立項目清單：</span>
+          <div class="test-chip-grid">${pillsHtml}</div>
+        </div>
+      `;
+    }
+
+    function selectQuestion(index) {
+      for (let i = 0; i < clinicalQuestions.length; i++) {
+        const tab = document.getElementById(`qtab-` + i);
+        if (tab) tab.setAttribute(`aria-selected`, i === index ? `true` : `false`);
+      }
+
+      const panel = document.getElementById(`question-panel`);
+      const q = clinicalQuestions[index];
+      if (!panel || !q) return;
+
+      const knownList = q.known.map(function (item) { return `<li>${item}</li>`; }).join(``);
+      const missingList = q.missing.map(function (item) { return `<li>${item}</li>`; }).join(``);
+
+      panel.innerHTML = `
+        <div>
+          <h3 class="subhead">${q.title}</h3>
+          <p class="lede" style="margin-top: var(--space-xs);">${q.verdict}</p>
+        </div>
+        <div class="evidence-pair">
+          <div class="evidence-box" data-kind="known">
+            <span class="card-label" style="color: var(--secondary);">病歷已記載之支持線索</span>
+            <ul>${knownList}</ul>
+          </div>
+          <div class="evidence-box" data-kind="missing">
+            <span class="card-label" style="color: var(--on-warning);">尚待補齊之關鍵證據缺口</span>
+            <ul>${missingList}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function highlightDifferential(feature) {
+      const ids = [`feat-all`, `feat-htn`, `feat-gi`, `feat-jaundice`];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(`aria-pressed`, id === `feat-` + feature ? `true` : `false`);
+      });
+
+      const tbody = document.getElementById(`diff-tbody`);
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll(`tr`);
+      rows.forEach(function (row) {
+        const tags = row.getAttribute(`data-tags`) || ``;
+        if (feature === `all`) {
+          row.classList.remove(`is-active`);
+        } else if (tags.indexOf(feature) !== -1) {
+          row.classList.add(`is-active`);
+        } else {
+          row.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function copyAbstract() {
+      const abstractEl = document.getElementById(`abstract-text`);
+      const statusEl = document.getElementById(`copy-status`);
+      if (!abstractEl || !statusEl) return;
+
+      const text = (abstractEl.innerText || abstractEl.textContent || ``).trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          statusEl.textContent = `已複製去識別化病例摘要全文至剪貼簿。`;
+        }).catch(function () {
+          fallbackCopy(text, statusEl);
+        });
+      } else {
+        fallbackCopy(text, statusEl);
+      }
+    }
+
+    function fallbackCopy(text, statusEl) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        statusEl.textContent = `已複製去識別化病例摘要全文至剪貼簿。`;
+      } catch (err) {
+        statusEl.textContent = `瀏覽器限制自動複製，請直接選取上方摘要文字複製。`;
+      }
+      document.body.removeChild(ta);
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (item) { item.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (item) { observer.observe(item); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderTimeline();
+      selectWorkup(0);
+      selectQuestion(0);
+      initScrollReveal();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
