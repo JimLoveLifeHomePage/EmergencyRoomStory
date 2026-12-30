@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>老楊的「喝水嗆到」：一場差點被忽略的後循環中風</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0a5560;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Tints */
+      --ok-tint: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --alert-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+      --warning-tint: color-mix(in srgb, var(--warning) 12%, var(--background));
+
+      /* Fonts (Noto Sans TC first for CJK) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .lede {
+      font-size: 1.125em;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      letter-spacing: 0;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tabular-num {
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    /* Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-tint);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--alert-tint);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-tint);
+      color: var(--on-surface);
+    }
+
+    /* Hero section */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Status cards (Treatment 1) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .figure-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .figure-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+    .figure-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+
+    /* Narrative bands & sections */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding: var(--space-lg) 0;
+    }
+    .wash-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Two-column asymmetric layout for prose + visual */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout.reverse {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    /* Interactive panels & buttons */
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-low);
+    }
+    .btn.active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.active:hover,
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: var(--on-primary);
+    }
+
+    /* Story timeline strip */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-md);
+    }
+    .timeline-step {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .timeline-step[data-tone="alert"] {
+      border-left: var(--status-bar-width) solid var(--error);
+    }
+    .timeline-step[data-tone="deceptive"] {
+      border-left: var(--status-bar-width) solid var(--warning);
+    }
+    .timeline-time {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Containers */
+    .viz-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .viz-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Callout box */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .callout strong {
+      color: var(--on-surface);
+    }
+
+    /* Factor cards */
+    .factor-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .factor-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .factor-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .factor-btn.active {
+      background: var(--surface-container);
+      box-shadow: inset var(--status-bar-width) 0 0 var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Checklist & Triage */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--error);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Quiz cards */
+    .quiz-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+    }
+    .quiz-opt[data-picked="correct"] {
+      background: var(--ok-tint);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt[data-picked="wrong"] {
+      background: var(--alert-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Container query wrapper */
+    .card-wrapper { container-type: inline-size; }
+    .dual-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    @container (max-width: 540px) {
+      .dual-compare { grid-template-columns: 1fr; }
+    }
+
+    /* Table */
+    .data-table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Details / progressive disclosure */
+    details {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--on-primary-container);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* References footer */
+    .ref-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 760px) {
+      .split-layout,
+      .split-layout.reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-lg);
+      }
+      .wash-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Opening Header -->
+      <header class="hero-block">
+        <div class="chip-row">
+          <span class="chip" data-status="info">
+            <i data-lucide="activity" aria-hidden="true" width="16" height="16"></i>
+            臨床衛教案例解析
+          </span>
+          <span class="chip" data-status="alert">手腳有力 ≠ 沒有中風</span>
+          <span class="chip">後循環腦中風</span>
+        </div>
+
+        <h1 class="title">老楊的「喝水嗆到」：一場差點被忽略的後循環中風</h1>
+
+        <p class="lede">
+          五十出頭的老楊平常不抽菸、不喝酒、不嚼檳榔，家中也沒有中風病史。某天午餐後喝了一口水卻嗆個不停，左手開始發麻，但手腳力氣完全正常——這份「我還很強壯」的錯覺，差點讓他錯過最關鍵的急診搶救時刻。
+        </p>
+
+        <!-- 4 Key Figures Summary -->
+        <div class="card-grid" aria-label="案例關鍵臨床指標">
+          <article class="status-card" data-status="ok">
+            <span class="figure-label">發病當下肌力</span>
+            <span class="figure-value tabular-num">手腳有力</span>
+            <span class="figure-caption" data-status="ok">能走路、抬手、握拳，極易誤判沒事</span>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <span class="figure-label">核心身體警訊</span>
+            <span class="figure-value">喝水嗆咳＋左手麻</span>
+            <span class="figure-caption" data-status="alert">伴隨突發頭痛，大腦發出求救訊號</span>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <span class="figure-label">急診隨機血糖</span>
+            <span class="figure-value tabular-num">260 mg/dL</span>
+            <span class="figure-caption" data-status="alert">顯著高於正常範圍，加劇內皮發炎</span>
+          </article>
+
+          <article class="status-card">
+            <span class="figure-label">雙側椎動脈檢查</span>
+            <span class="figure-value">一條全塞、一條 &gt;50% 狹窄</span>
+            <span class="figure-caption">後循環備用車道幾乎耗盡</span>
+          </article>
+        </div>
+      </header>
+
+      <!-- Section 1: Story & Anterior vs Posterior Circulation -->
+      <section class="section-block reveal" aria-labelledby="sec1-heading">
+        <div>
+          <span class="kicker">關鍵轉折一：非典型症狀的陷阱</span>
+          <h2 id="sec1-heading" class="section-title">為什麼「手腳力氣還在」，反而更要立刻警覺？</h2>
+        </div>
+
+        <div class="split-layout">
+          <div class="prose-stack">
+            <p>
+              多數人對腦中風的印象是「半邊癱瘓、嘴歪眼斜」。然而大腦靠兩大血管系統供血：前面的<strong>前循環</strong>，與後面的<strong>後循環</strong>。老楊發生的，正是容易被誤認成感冒或疲勞的後循環中風。
+            </p>
+
+            <div class="timeline-list" aria-label="老楊發病當天的經過">
+              <div class="timeline-step">
+                <span class="timeline-time">步驟一：午餐後突發頭痛</span>
+                <span>開始覺得頭隱隱作痛，老楊以為只是前一晚沒睡好。</span>
+              </div>
+              <div class="timeline-step" data-tone="alert">
+                <span class="timeline-time">步驟二：喝水嗆咳、左手發麻</span>
+                <span>端起水杯喝一口卻咳個不停，喉嚨彷彿不聽使喚；左手觸覺像隔了一層棉被。</span>
+              </div>
+              <div class="timeline-step" data-tone="deceptive">
+                <span class="timeline-time">步驟三：自我測試「握拳走路正常」</span>
+                <span>手腳肌力完全沒掉，差點誤以為自己很強壯，幸好最後選擇不硬撐、立刻就醫。</span>
+              </div>
+            </div>
+
+            <p>
+              後循環主要由左右兩條<strong>椎動脈</strong>匯流成<strong>基底動脈</strong>供血，供應<strong>腦幹</strong>與<strong>小腦</strong>這兩個「指揮中心與平衡站」。這些區域掌管吞嚥、說話、平衡與感覺傳導，卻不一定會在第一時間影響四肢肌力。醫學病例報告也曾指出，像延髓外側梗塞等後循環病灶，有時甚至只以單純的「吞嚥困難」表現，沒有明顯肢體無力或聲音沙啞。
+            </p>
+          </div>
+
+          <!-- Interactive Brain Circulation Panel -->
+          <div class="panel" aria-live="polite">
+            <div class="panel-header">
+              <h3 class="subhead">互動圖解：比較大腦「前循環」與「後循環」</h3>
+              <div class="btn-group" role="group" aria-label="切換腦血管循環比較">
+                <button type="button" id="btn-circ-post" class="btn active" onclick="setCirculationView('posterior')">
+                  後循環（老楊的狀況）
+                </button>
+                <button type="button" id="btn-circ-ant" class="btn" onclick="setCirculationView('anterior')">
+                  前循環（常見典型認知）
+                </button>
+              </div>
+            </div>
+
+            <div class="viz-frame">
+              <svg id="brain-svg" viewBox="0 0 560 320" role="img" aria-label="大腦前循環與後循環供血示意圖">
+                <!-- Background sagittal brain silhouette -->
+                <path d="M 110 215 C 85 190 85 130 115 95 C 155 45 245 32 330 48 C 405 62 455 112 455 168 C 455 210 425 232 382 232 C 365 232 340 222 325 215 L 295 215 C 282 238 265 255 262 292 L 222 292 C 224 252 215 232 195 224 C 160 224 132 228 110 215 Z"
+                      fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" />
+
+                <!-- Anterior territory highlight -->
+                <path id="svg-ant-zone" d="M 120 198 C 96 172 98 125 125 96 C 162 56 235 45 305 56 C 325 60 335 90 325 135 C 312 175 262 192 205 198 C 165 202 135 208 120 198 Z"
+                      fill="var(--data-context)" fill-opacity="0.22" stroke="none" />
+
+                <!-- Cerebellum (Posterior) -->
+                <path id="svg-cerebellum" d="M 326 168 C 362 152 418 164 432 194 C 438 214 415 230 375 228 C 345 226 322 208 320 186 Z"
+                      fill="var(--error)" fill-opacity="0.2" stroke="var(--error)" stroke-width="2" />
+
+                <!-- Brainstem (Posterior) -->
+                <path id="svg-brainstem" d="M 248 158 C 275 152 302 162 306 188 C 308 216 286 245 280 288 L 242 288 C 246 245 238 210 238 182 C 238 168 242 160 248 158 Z"
+                      fill="var(--error)" fill-opacity="0.26" stroke="var(--error)" stroke-width="2.5" />
+
+                <!-- Anterior arterial supply (Carotid -> MCA/ACA) -->
+                <path id="svg-ant-artery" d="M 192 292 C 194 245 196 198 190 155 C 185 122 212 95 256 85 M 190 155 C 160 135 140 128 128 135"
+                      fill="none" stroke="var(--data-context)" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Posterior arterial supply (Vertebral -> Basilar) -->
+                <path id="svg-post-artery" d="M 272 292 C 272 255 270 225 266 195 C 263 175 268 152 285 138 M 268 190 C 296 186 328 188 358 195"
+                      fill="none" stroke="var(--error)" stroke-width="5" stroke-linecap="round" />
+
+                <!-- Direct Annotations -->
+                <g id="svg-labels-post">
+                  <circle cx="270" cy="200" r="6" fill="var(--error)" />
+                  <line x1="276" y1="200" x2="318" y2="120" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <rect x="318" y="84" width="218" height="58" rx="8" fill="var(--background)" stroke="var(--error)" stroke-width="1.5" />
+                  <text x="330" y="108" font-size="14" font-weight="700" fill="var(--error)" font-family="var(--font-headline)">腦幹與小腦（後循環）</text>
+                  <text x="330" y="129" font-size="12.5" fill="var(--on-surface)" font-family="var(--font-body)">掌管：吞嚥、感覺、平衡、說話</text>
+
+                  <rect x="28" y="232" width="188" height="54" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                  <text x="40" y="255" font-size="13.5" font-weight="700" fill="var(--on-surface)" font-family="var(--font-headline)">椎動脈 → 基底動脈</text>
+                  <text x="40" y="275" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">受損時四肢肌力仍可能正常</text>
+                </g>
+
+                <g id="svg-labels-ant" style="display:none;">
+                  <circle cx="192" cy="140" r="6" fill="var(--primary)" />
+                  <line x1="186" y1="140" x2="152" y2="75" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <rect x="20" y="34" width="218" height="58" rx="8" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="32" y="58" font-size="14" font-weight="700" fill="var(--primary)" font-family="var(--font-headline)">大腦皮質運動區（前循環）</text>
+                  <text x="32" y="79" font-size="12.5" fill="var(--on-surface)" font-family="var(--font-body)">受損常見：半邊癱瘓、嘴歪眼斜</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="circ-detail" class="status-card" data-status="alert">
+              <span class="figure-label">後循環中風特徵</span>
+              <p class="figure-caption" style="color: var(--on-surface);">
+                <strong>主要表現：</strong>突然吞嚥困難或喝水嗆咳、半邊臉或身體麻木、頭暈、走路不穩、噁心或視力模糊／複視，但<strong>手腳肌力可能完全正常</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Bilateral Vertebral Artery Highway Analogy -->
+      <section class="wash-band reveal" aria-labelledby="sec2-heading">
+        <div>
+          <span class="kicker">關鍵轉折二：影像檢查揭露的隱藏危機</span>
+          <h2 id="sec2-heading" class="section-title">雙側椎動脈異常：兩條供血高速公路，一條全塞、一條只剩小巷</h2>
+          <p class="lede">
+            醫師用城市高速公路來比喻老楊的檢查結果：負責供給後循環的兩條椎動脈都出了狀況，意味著大腦後半部的「備用車道」已所剩無幾。
+          </p>
+        </div>
+
+        <div class="split-layout reverse">
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="subhead">點擊模擬椎動脈供血狀態</h3>
+              <div class="btn-group" role="group" aria-label="椎動脈狀態模擬">
+                <button type="button" id="btn-art-healthy" class="btn" onclick="setArteryState('healthy')">健康雙側暢通</button>
+                <button type="button" id="btn-art-yang" class="btn active" onclick="setArteryState('yang')">老楊的現況</button>
+                <button type="button" id="btn-art-trigger" class="btn" onclick="setArteryState('trigger')">遇到波動或血栓</button>
+              </div>
+            </div>
+
+            <div class="viz-frame">
+              <svg id="artery-svg" viewBox="0 0 560 250" role="img" aria-label="雙側椎動脈匯流至基底動脈血流狀態示意圖">
+                <!-- Destination city box (Brainstem & Cerebellum) -->
+                <rect x="130" y="16" width="300" height="46" rx="10" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="280" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary-container)" font-family="var(--font-headline)">大腦後半部城市（腦幹・小腦）</text>
+
+                <!-- Basilar trunk -->
+                <path d="M 280 62 L 280 105" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" />
+                <text x="300" y="88" font-size="12.5" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">基底動脈匯流處</text>
+
+                <!-- Left Vertebral Artery (Fully occluded in Yang's state) -->
+                <path d="M 170 218 Q 170 140 274 105" fill="none" stroke="var(--outline-variant)" stroke-width="18" stroke-linecap="round" />
+                <path id="svg-left-flow" d="M 170 218 Q 170 140 274 105" fill="none" stroke="var(--error)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" />
+                <g id="svg-left-clot">
+                  <rect x="166" y="156" width="28" height="22" rx="6" fill="var(--error)" />
+                  <text x="180" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error)" font-family="var(--font-label)">全塞</text>
+                </g>
+
+                <!-- Right Vertebral Artery (>50% stenosis in Yang's state) -->
+                <path d="M 390 218 Q 390 140 286 105" fill="none" stroke="var(--outline-variant)" stroke-width="18" stroke-linecap="round" />
+                <path id="svg-right-flow" d="M 390 218 Q 390 140 286 105" fill="none" stroke="var(--warning)" stroke-width="6" stroke-linecap="round" />
+                <g id="svg-right-stenosis">
+                  <rect x="336" y="138" width="94" height="24" rx="6" fill="var(--background)" stroke="var(--warning)" stroke-width="1.5" />
+                  <text x="383" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">狹窄超過 50%</text>
+                </g>
+
+                <!-- Labels at bottom -->
+                <text x="170" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">一側椎動脈</text>
+                <text x="390" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">另一側椎動脈</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="prose-stack" aria-live="polite">
+            <div id="artery-status-card" class="status-card" data-status="alert">
+              <span class="figure-label" id="artery-badge">老楊的實際檢查狀態</span>
+              <h3 class="subhead" id="artery-title">一側完全阻塞，另一側狹窄超過一半</h3>
+              <p id="artery-desc">
+                一側高速公路已經完全塞死，車子無法通行，導致該區域腦神經缺血受影響；另一側雖然還開著，但路寬只剩一半不到的小巷。這代表後循環的「備用車道」極少，風險不只存在於發病當下，也可能在接下來幾天再次發生。
+              </p>
+            </div>
+
+            <div class="card-wrapper">
+              <div class="dual-compare">
+                <div class="status-card" data-status="alert">
+                  <span class="figure-label">道路一：完全阻塞</span>
+                  <p class="figure-caption">血流中斷，腦幹／小腦局部缺血，立即引發吞嚥嗆咳與肢體麻木。</p>
+                </div>
+                <div class="status-card" data-status="warn">
+                  <span class="figure-label">道路二：狹窄 &gt;50%</span>
+                  <p class="figure-caption">一旦血壓劇烈波動、血栓掉落或血流變慢，小巷極易瞬間堵死。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Why did it happen? The 3-Factor Puzzle & Reference Range -->
+      <section class="section-block reveal" aria-labelledby="sec3-heading">
+        <div>
+          <span class="kicker">關鍵轉折三：看不見的數字比習慣更誠實</span>
+          <h2 id="sec3-heading" class="section-title">不抽菸、不喝酒也會中風？三個常被忽略的風險拼圖</h2>
+          <p class="lede">
+            老楊沒有菸酒檳榔習慣，也沒有家族病史，原本以為自己屬於「安全組」。然而風險拼圖往往由日常沒感覺的生理數值悄悄拼湊而成。
+          </p>
+        </div>
+
+        <!-- Reference-range band visualization (Treatment 5) -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="subhead">急診血糖數值與正常參考區間對照（目標參考範圍帶）</h3>
+            <span class="chip" data-status="alert">高出一般隨機血糖正常上限近一倍</span>
+          </div>
+
+          <div class="viz-frame">
+            <svg viewBox="0 0 560 175" role="img" aria-label="老楊急診血糖 260 mg/dL 與正常參考區間帶對照圖">
+              <!-- Horizontal axis baseline -->
+              <line x1="40" y1="125" x2="520" y2="125" stroke="var(--outline)" stroke-width="1.5" />
+
+              <!-- Target/Reference-range band: 70 to 140 mg/dL on a 0..300 scale (40 + val/300 * 480) -->
+              <!-- 70 -> 40 + 112 = 152; 140 -> 40 + 224 = 264 -->
+              <rect x="152" y="34" width="112" height="91" fill="var(--tertiary)" fill-opacity="0.14" />
+              <line x1="264" y1="30" x2="264" y2="125" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="208" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">一般隨機血糖正常範圍（&lt;140）</text>
+
+              <!-- Reference bar for normal vs Yang -->
+              <!-- 200 threshold line: 40 + 200/300*480 = 360 -->
+              <line x1="360" y1="45" x2="360" y2="125" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="360" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--on-surface-variant)" font-family="var(--font-label)">200（糖尿病診斷門檻參考）</text>
+
+              <!-- Yang's reading bar: 260 mg/dL -> width = 260/300 * 480 = 416 -> end x = 456 -->
+              <rect x="40" y="68" width="416" height="28" rx="4" fill="var(--error)" fill-opacity="0.18" />
+              <line x1="40" y1="82" x2="456" y2="82" stroke="var(--error)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="456" cy="82" r="7" fill="var(--error)" />
+              <text x="456" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="var(--error)" font-family="var(--font-headline)">260 mg/dL（老楊急診實測）</text>
+
+              <!-- Ticks -->
+              <text x="40" y="146" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">0</text>
+              <text x="152" y="146" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">70</text>
+              <text x="264" y="146" text-anchor="middle" font-size="12" fill="var(--secondary)" font-weight="700" font-family="var(--font-label)">140</text>
+              <text x="360" y="146" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">200</text>
+              <text x="456" y="146" text-anchor="middle" font-size="12" fill="var(--error)" font-weight="700" font-family="var(--font-label)">260</text>
+              <text x="520" y="146" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">300 mg/dL</text>
+            </svg>
+          </div>
+
+          <p class="figure-caption">
+            點擊下方三個拼圖卡片，查看它們如何像「施工路障＋塞車＋惡劣天氣」般同時引爆血管危機：
+          </p>
+
+          <div class="factor-selector-grid" role="group" aria-label="三個中風風險因子解析">
+            <button type="button" id="btn-fac-bp" class="factor-btn active" onclick="selectFactor('bp')">
+              <span class="chip" data-status="warn">因子一・施工路障</span>
+              <strong>長期高血壓</strong>
+            </button>
+            <button type="button" id="btn-fac-bg" class="factor-btn" onclick="selectFactor('bg')">
+              <span class="chip" data-status="alert">因子二・嚴重塞車</span>
+              <strong>急診高血糖（260 mg/dL）</strong>
+            </button>
+            <button type="button" id="btn-fac-wbc" class="factor-btn" onclick="selectFactor('wbc')">
+              <span class="chip" data-status="info">因子三・惡劣天氣</span>
+              <strong>白血球與嗜中性球上升</strong>
+            </button>
+            <button type="button" id="btn-fac-all" class="factor-btn" onclick="selectFactor('all')">
+              <span class="chip" data-status="alert">疊加效應</span>
+              <strong>三者同時存在</strong>
+            </button>
+          </div>
+
+          <div id="factor-detail" class="callout" aria-live="polite">
+            <strong>長期高血壓：慢慢磨損血管壁</strong>
+            <p>
+              老楊平常一直有高血壓。長期偏高的血壓會不斷衝擊並磨損血管內壁，使動脈硬化斑塊更容易形成，也讓血管壁變得脆弱，是狹窄與阻塞的底層結構問題。
+            </p>
+          </div>
+        </div>
+
+        <details>
+          <summary>
+            <span>臨床檢驗補充說明：其他未納入主文的檢驗數據如何看待？</span>
+            <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+          </summary>
+          <p>
+            在去識別化的原始臨床紀錄中，尚包含體溫 35.4°C、陰離子間隙 20 mmol/L、肝功能 ALT 48 U/L 等數據。這些數值與後循環中風主軸的關聯需由臨床醫療團隊結合完整病史判讀，不宜在衛教文章中自行推論，若有疑問應於回診時請教主治醫師。
+          </p>
+        </details>
+      </section>
+
+      <!-- Section 4: Acute Treatment (DAPT & CHANCE Trial) -->
+      <section class="wash-band reveal" aria-labelledby="sec4-heading">
+        <div>
+          <span class="kicker">關鍵轉折四：急診與住院的科學處置</span>
+          <h2 id="sec4-heading" class="section-title">為什麼醫師要開「兩種」抗血小板藥物？</h2>
+          <p class="lede">
+            在急性期，醫師為老楊使用了雙重抗血小板藥物：阿斯匹靈（Aspirin）加上保栓通（clopidogrel），目的在於避免血栓繼續擴大或再次形成。
+          </p>
+        </div>
+
+        <div class="data-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">治療面向</th>
+                <th scope="col">具體做法與臨床證據</th>
+                <th scope="col">對老楊的意義與注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>雙重抗血小板治療</strong></td>
+                <td>同時使用阿斯匹靈（Aspirin）與保栓通（clopidogrel），降低血小板互相黏附凝集。</td>
+                <td><span class="chip" data-status="info">預防血栓擴大</span> 保護僅存狹窄中的另一條椎動脈暢通。</td>
+              </tr>
+              <tr>
+                <td><strong>CHANCE 大型臨床試驗</strong></td>
+                <td>針對「非致殘性」短暫性腦缺血發作（TIA）或輕微中風患者，早期短期合併兩種抗血小板藥物，可顯著降低 <strong>90 天內再次中風</strong> 機率，且嚴重出血比例未見增加。</td>
+                <td><span class="chip">實證依據</span> 具體用藥對象與時機仍須由醫師依個人病況判斷，切勿自行照網路經驗服藥。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid">
+          <article class="status-card" data-status="ok">
+            <span class="figure-label">服藥守則一</span>
+            <strong>不因「感覺好了」就停藥</strong>
+            <p class="figure-caption">血栓形成往往悄無聲息，沒有症狀不代表血管危險已經過去，務必按時服藥。</p>
+          </article>
+          <article class="status-card">
+            <span class="figure-label">服藥守則二</span>
+            <strong>副作用先問醫師或藥師</strong>
+            <p class="figure-caption">抗血小板藥物可能增加瘀青或出血風險，有疑問切勿自行增減劑量。</p>
+          </article>
+          <article class="status-card">
+            <span class="figure-label">服藥守則三</span>
+            <strong>回診帶上數字紀錄</strong>
+            <p class="figure-caption">將每日血壓、血糖紀錄帶給醫師，把「沒感覺」變成「有數字」的完整評估。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Interactive Triage Checklist & Quick Judgement Quiz -->
+      <section class="section-block reveal" aria-labelledby="sec5-heading">
+        <div>
+          <span class="kicker">把知識變成行動：辨識警訊不硬撐</span>
+          <h2 id="sec5-heading" class="section-title">中風最怕「等一下再說」：急診警訊即時檢核與判斷練習</h2>
+          <p class="lede">
+            如果你或身邊親友突然出現以下任何一項症狀，請勾選確認——即使手腳力氣完全正常，也別等它自己好。
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <!-- Interactive Symptom Checklist -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="subhead">突發警訊自我檢核表</h3>
+              <button type="button" class="btn" onclick="resetTriage()">清除勾選</button>
+            </div>
+
+            <div class="check-grid" role="group" aria-label="中風緊急警訊檢核">
+              <label class="check-item">
+                <input type="checkbox" id="chk-swallow" onchange="updateTriage()">
+                <span><strong>突然喝水嗆咳、吞嚥困難</strong>（喉嚨像突然不聽使喚）</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-numb" onchange="updateTriage()">
+                <span><strong>突然單側手腳或臉部麻木</strong>（觸覺像隔了一層棉被）</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-dizzy" onchange="updateTriage()">
+                <span><strong>突然頭痛、頭暈、走路不穩或說話不清</strong></span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-vision" onchange="updateTriage()">
+                <span><strong>突然看東西模糊或複視</strong>（一個東西看成兩個）</span>
+              </label>
+            </div>
+
+            <div id="triage-result" class="status-card" data-status="ok" aria-live="polite">
+              <span class="figure-label">目前未勾選突發警訊</span>
+              <p class="figure-caption" style="color: var(--on-surface);">
+                平時請定期量測血壓與血糖、保持規律運動、減少鹽分與高油飲食，讓血管少一點「施工」，多一點順暢。
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Situational Judgement Quiz -->
+          <div class="quiz-box">
+            <div class="panel-header">
+              <h3 class="subhead">情境判斷：遇到這個狀況該怎麼辦？</h3>
+              <span id="quiz-progress" class="chip" data-status="info">第 1 / 2 題</span>
+            </div>
+
+            <p id="quiz-question" style="font-weight: 700;">
+              長輩喝水突然嗆到、覺得一邊臉麻麻的，但手腳都能正常舉起與走路，還說「我休息一下就好」。這時最正確的反應是？
+            </p>
+
+            <div id="quiz-options" class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0)">A. 手腳有力就不是中風，先喝溫開水觀察明天再看</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1)">B. 可能是後循環中風警訊，應立即撥打 119 或送往急診</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2)">C. 可能是喉嚨發炎，自行到藥局買消炎藥吃</button>
+            </div>
+
+            <div id="quiz-feedback" class="callout" style="display: none;" aria-live="polite"></div>
+
+            <div class="btn-group">
+              <button type="button" id="btn-next-quiz" class="btn btn-primary" onclick="nextQuiz()" style="display: none;">
+                下一題
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- References & Clinical Transparency Footer -->
+      <footer class="section-block" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-lg);">
+        <h2 class="subhead">參考醫學文獻與衛教說明</h2>
+        <p class="figure-caption">
+          本互動衛教內容改編自去識別化真實臨床經驗，旨在協助大眾認識後循環中風之非典型警訊與三高控制的重要性，不能取代專業醫師之診斷與處置。
+        </p>
+        <ol class="ref-list">
+          <li>Dysphagia as the Predominant Symptom in Posterior Circulation Stroke: A Case Report. American Journal of Case Reports (2021). DOI: 10.12659/AJCR.930502.</li>
+          <li>Zhu Q, Zhang M, Zhu H. Isolated Dysphagia: A Rare Presentation of Lateral Medullary Infarction. European Neurology (2018). DOI: 10.1159/000499162.</li>
+          <li>Zhou J, et al. Association of Stroke Clinical Outcomes with Coexistence of Hyperglycemia and Biomarkers of Inflammation. Journal of Stroke and Cerebrovascular Diseases (2015). DOI: 10.1016/J.JSTROKECEREBROVASDIS.2015.01.028.</li>
+          <li>You S, et al. Combined utility of white blood cell count and blood glucose for predicting in-hospital outcomes in acute ischemic stroke. Journal of Neuroinflammation (2019). DOI: 10.1186/S12974-019-1422-7.</li>
+          <li>Huang DY, Eisert WG. CHANCE Trial: Early Short-Term Dual Antiplatelet Treatment for Stroke Prevention. Stroke (2013). DOI: 10.1161/STROKEAHA.113.003380.</li>
+        </ol>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const circulationData = {
+      posterior: {
+        status: `alert`,
+        label: `後循環中風特徵（老楊的真實經歷）`,
+        text: `<strong>主要表現：</strong>突然吞嚥困難或喝水嗆咳、半邊臉或身體麻木、頭暈、走路不穩、噁心或視力模糊／複視，但<strong>手腳肌力可能完全正常</strong>。`
+      },
+      anterior: {
+        status: `info`,
+        label: `前循環中風特徵（大眾常見印象）`,
+        text: `<strong>主要表現：</strong>單側手臂或腿部無力癱瘓、嘴歪眼斜、說話大舌頭或無法表達，較容易從外觀立刻察覺異狀。`
+      }
+    };
+
+    const arteryData = {
+      healthy: {
+        status: `ok`,
+        badge: `理想健康狀態`,
+        title: `雙側椎動脈暢通，備用車道充足`,
+        desc: `左右兩條椎動脈都保持寬敞暢通，穩定匯流進入基底動脈供給腦幹與小腦。即使單側短暫出現血流波動，另一側仍有足夠的代償能力。`
+      },
+      yang: {
+        status: `alert`,
+        badge: `老楊的實際檢查狀態`,
+        title: `一側完全阻塞，另一側狹窄超過一半`,
+        desc: `一側高速公路已經完全塞死，車子無法通行，導致該區域腦神經缺血受影響；另一側雖然還開著，但路寬只剩一半不到的小巷。這代表後循環的「備用車道」極少，風險不只存在於發病當下，也可能在接下來幾天再次發生。`
+      },
+      trigger: {
+        status: `alert`,
+        badge: `高風險惡化情境`,
+        title: `當僅存小巷遇到「血壓波動、血栓或血流變慢」`,
+        desc: `唯一能勉強通行的狹窄動脈若遇到血壓突然下降、微小血栓掉落或脫水導致血流變慢，整條車道就可能瞬間堵死，引發更嚴重的後循環大範圍缺血。`
+      }
+    };
+
+    const factorData = {
+      bp: {
+        title: `長期高血壓：慢慢磨損血管壁`,
+        body: `老楊平常一直有高血壓。長期偏高的血壓會不斷衝擊並磨損血管內壁，使動脈硬化斑塊更容易形成，也讓血管壁變得脆弱，是狹窄與阻塞的底層結構問題。`
+      },
+      bg: {
+        title: `急診血糖高達 260 mg/dL：血管內皮受傷與發炎`,
+        body: `高血糖會促進血管內皮細胞傷害與發炎反應，讓血管更容易形成血栓與阻塞。臨床研究指出，入院時同時存在高血糖與發炎指標升高，和中風後較差的預後表現有關。`
+      },
+      wbc: {
+        title: `白血球上升（嗜中性球為主）：身體處於發炎警訊`,
+        body: `白血球數值偏高且以嗜中性球為主，代表身體正處於發炎反應中，發炎會使血管斑塊變得不穩定。大型研究顯示，白血球與血糖同時偏高的缺血性中風患者，住院期間死亡與肺炎風險明顯增加。`
+      },
+      all: {
+        title: `三因子疊加：窄路上同時出現「路障＋塞車＋惡劣天氣」`,
+        body: `真正危險的往往不是單一數字，而是高血壓、高血糖與發炎反應在已經狹窄的椎動脈中同時引爆。因此即使平時自覺健康，也應定期量測血壓與血糖，把「沒感覺」變成「有數字」。`
+      }
+    };
+
+    const quizItems = [
+      {
+        question: `長輩喝水突然嗆到、覺得一邊臉麻麻的，但手腳都能正常舉起與走路，還說「我休息一下就好」。這時最正確的反應是？`,
+        options: [
+          `A. 手腳有力就不是中風，先喝溫開水觀察明天再看`,
+          `B. 可能是後循環中風警訊，應立即撥打 119 或送往急診`,
+          `C. 可能是喉嚨發炎，自行到藥局買消炎藥吃`
+        ],
+        correct: 1,
+        explanation: `正確答案為 B。後循環中風影響腦幹與小腦，常以「吞嚥嗆咳、麻木、頭暈」表現而四肢肌力仍正常。時間就是大腦，切勿硬撐等待。`
+      },
+      {
+        question: `老楊出院後服用雙重抗血小板藥物（阿斯匹靈＋保栓通），幾週後覺得吞嚥和手麻都改善了，此時他應該怎麼做？`,
+        options: [
+          `A. 感覺好了就可以自己停藥，免得傷胃`,
+          `B. 持續按醫囑服藥，回診時帶上血壓血糖紀錄並與醫師討論調整`,
+          `C. 自己把藥量減半，有不舒服再吃回去`
+        ],
+        correct: 1,
+        explanation: `正確答案為 B。血栓形成往往悄無聲息，沒有症狀不代表風險解除。擅自停藥或改量可能讓僅存狹窄的椎動脈再次阻塞，務必配合醫囑與藥師指示。`
+      }
+    ];
+
+    let currentQuizIdx = 0;
+
+    function setCirculationView(mode) {
+      const btnPost = document.getElementById('btn-circ-post');
+      const btnAnt = document.getElementById('btn-circ-ant');
+      const antZone = document.getElementById('svg-ant-zone');
+      const cerebellum = document.getElementById('svg-cerebellum');
+      const brainstem = document.getElementById('svg-brainstem');
+      const antArtery = document.getElementById('svg-ant-artery');
+      const postArtery = document.getElementById('svg-post-artery');
+      const labelsPost = document.getElementById('svg-labels-post');
+      const labelsAnt = document.getElementById('svg-labels-ant');
+      const detail = document.getElementById('circ-detail');
+
+      if (!btnPost || !btnAnt || !detail) return;
+
+      const isPost = mode === 'posterior';
+      btnPost.classList.toggle('active', isPost);
+      btnAnt.classList.toggle('active', !isPost);
+
+      if (antZone) antZone.setAttribute('fill', isPost ? 'var(--data-context)' : 'var(--primary)');
+      if (antZone) antZone.setAttribute('fill-opacity', isPost ? '0.18' : '0.22');
+      if (antArtery) antArtery.setAttribute('stroke', isPost ? 'var(--data-context)' : 'var(--primary)');
+      if (antArtery) antArtery.setAttribute('stroke-width', isPost ? '4' : '5.5');
+
+      if (cerebellum) {
+        cerebellum.setAttribute('fill', isPost ? 'var(--error)' : 'var(--data-context)');
+        cerebellum.setAttribute('stroke', isPost ? 'var(--error)' : 'var(--outline-variant)');
+      }
+      if (brainstem) {
+        brainstem.setAttribute('fill', isPost ? 'var(--error)' : 'var(--data-context)');
+        brainstem.setAttribute('stroke', isPost ? 'var(--error)' : 'var(--outline-variant)');
+      }
+      if (postArtery) {
+        postArtery.setAttribute('stroke', isPost ? 'var(--error)' : 'var(--data-context)');
+        postArtery.setAttribute('stroke-width', isPost ? '5' : '4');
+      }
+
+      if (labelsPost) labelsPost.style.display = isPost ? 'block' : 'none';
+      if (labelsAnt) labelsAnt.style.display = isPost ? 'none' : 'block';
+
+      const info = circulationData[mode];
+      if (info) {
+        detail.setAttribute('data-status', info.status);
+        detail.innerHTML = `<span class="figure-label">${info.label}</span><p class="figure-caption" style="color: var(--on-surface);">${info.text}</p>`;
+      }
+    }
+
+    function setArteryState(stateKey) {
+      const buttons = {
+        healthy: document.getElementById('btn-art-healthy'),
+        yang: document.getElementById('btn-art-yang'),
+        trigger: document.getElementById('btn-art-trigger')
+      };
+      Object.keys(buttons).forEach(function(k) {
+        if (buttons[k]) buttons[k].classList.toggle('active', k === stateKey);
+      });
+
+      const leftFlow = document.getElementById('svg-left-flow');
+      const leftClot = document.getElementById('svg-left-clot');
+      const rightFlow = document.getElementById('svg-right-flow');
+      const rightStenosis = document.getElementById('svg-right-stenosis');
+      const card = document.getElementById('artery-status-card');
+      const badge = document.getElementById('artery-badge');
+      const title = document.getElementById('artery-title');
+      const desc = document.getElementById('artery-desc');
+
+      if (stateKey === 'healthy') {
+        if (leftFlow) {
+          leftFlow.setAttribute('stroke', 'var(--tertiary)');
+          leftFlow.setAttribute('stroke-width', '12');
+          leftFlow.removeAttribute('stroke-dasharray');
+        }
+        if (leftClot) leftClot.style.display = 'none';
+        if (rightFlow) {
+          rightFlow.setAttribute('stroke', 'var(--tertiary)');
+          rightFlow.setAttribute('stroke-width', '12');
+          rightFlow.removeAttribute('stroke-dasharray');
+        }
+        if (rightStenosis) rightStenosis.style.display = 'none';
+      } else if (stateKey === 'yang') {
+        if (leftFlow) {
+          leftFlow.setAttribute('stroke', 'var(--error)');
+          leftFlow.setAttribute('stroke-width', '4');
+          leftFlow.setAttribute('stroke-dasharray', '6 6');
+        }
+        if (leftClot) leftClot.style.display = 'block';
+        if (rightFlow) {
+          rightFlow.setAttribute('stroke', 'var(--warning)');
+          rightFlow.setAttribute('stroke-width', '6');
+          rightFlow.removeAttribute('stroke-dasharray');
+        }
+        if (rightStenosis) rightStenosis.style.display = 'block';
+      } else {
+        if (leftFlow) {
+          leftFlow.setAttribute('stroke', 'var(--error)');
+          leftFlow.setAttribute('stroke-width', '4');
+          leftFlow.setAttribute('stroke-dasharray', '6 6');
+        }
+        if (leftClot) leftClot.style.display = 'block';
+        if (rightFlow) {
+          rightFlow.setAttribute('stroke', 'var(--error)');
+          rightFlow.setAttribute('stroke-width', '3');
+          rightFlow.setAttribute('stroke-dasharray', '4 4');
+        }
+        if (rightStenosis) rightStenosis.style.display = 'block';
+      }
+
+      const data = arteryData[stateKey];
+      if (data && card && badge && title && desc) {
+        card.setAttribute('data-status', data.status);
+        badge.textContent = data.badge;
+        title.textContent = data.title;
+        desc.textContent = data.desc;
+      }
+    }
+
+    function selectFactor(key) {
+      const btnMap = {
+        bp: document.getElementById('btn-fac-bp'),
+        bg: document.getElementById('btn-fac-bg'),
+        wbc: document.getElementById('btn-fac-wbc'),
+        all: document.getElementById('btn-fac-all')
+      };
+      Object.keys(btnMap).forEach(function(k) {
+        if (btnMap[k]) btnMap[k].classList.toggle('active', k === key);
+      });
+
+      const detail = document.getElementById('factor-detail');
+      const item = factorData[key];
+      if (detail && item) {
+        detail.innerHTML = `<strong>${item.title}</strong><p>${item.body}</p>`;
+      }
+    }
+
+    function updateTriage() {
+      const ids = ['chk-swallow', 'chk-numb', 'chk-dizzy', 'chk-vision'];
+      let checkedCount = 0;
+      ids.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el && el.checked) checkedCount += 1;
+      });
+
+      const box = document.getElementById('triage-result');
+      if (!box) return;
+
+      if (checkedCount > 0) {
+        box.setAttribute('data-status', 'alert');
+        box.innerHTML = `<span class="figure-label" style="color: var(--error);">緊急警訊提示（已勾選 ${checkedCount} 項）</span><p class="figure-caption" style="color: var(--on-surface);"><strong>請勿硬撐或等待觀察，應立即撥打 119 或前往急診。</strong>時間就是大腦，越早就醫越有機會把神經傷害降到最低。</p>`;
+      } else {
+        box.setAttribute('data-status', 'ok');
+        box.innerHTML = `<span class="figure-label">目前未勾選突發警訊</span><p class="figure-caption" style="color: var(--on-surface);">平時請定期量測血壓與血糖、保持規律運動、減少鹽分與高油飲食，讓血管少一點「施工」，多一點順暢。</p>`;
+      }
+    }
+
+    function resetTriage() {
+      const ids = ['chk-swallow', 'chk-numb', 'chk-dizzy', 'chk-vision'];
+      ids.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      updateTriage();
+    }
+
+    function renderQuiz() {
+      const item = quizItems[currentQuizIdx];
+      const progress = document.getElementById('quiz-progress');
+      const qEl = document.getElementById('quiz-question');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('btn-next-quiz');
+
+      if (!item || !progress || !qEl || !optsEl || !fbEl || !nextBtn) return;
+
+      progress.textContent = `第 ${currentQuizIdx + 1} / ${quizItems.length} 題`;
+      qEl.textContent = item.question;
+      fbEl.style.display = 'none';
+      fbEl.innerHTML = ``;
+      nextBtn.style.display = 'none';
+
+      optsEl.innerHTML = item.options.map(function(optText, idx) {
+        return `<button type="button" class="quiz-opt" onclick="answerQuiz(${idx})">${optText}</button>`;
+      }).join('');
+    }
+
+    function answerQuiz(pickedIdx) {
+      const item = quizItems[currentQuizIdx];
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('btn-next-quiz');
+      if (!item || !optsEl || !fbEl || !nextBtn) return;
+
+      const btns = optsEl.querySelectorAll('.quiz-opt');
+      btns.forEach(function(btn, idx) {
+        if (idx === item.correct) {
+          btn.setAttribute('data-picked', 'correct');
+        } else if (idx === pickedIdx) {
+          btn.setAttribute('data-picked', 'wrong');
+        } else {
+          btn.removeAttribute('data-picked');
+        }
+      });
+
+      fbEl.style.display = 'flex';
+      const isRight = pickedIdx === item.correct;
+      fbEl.innerHTML = `<strong>${isRight ? '判斷正確' : '再想一下關鍵原則'}</strong><p>${item.explanation}</p>`;
+
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = currentQuizIdx < quizItems.length - 1 ? `前往下一題` : `重新測驗第 1 題`;
+    }
+
+    function nextQuiz() {
+      currentQuizIdx = (currentQuizIdx + 1) % quizItems.length;
+      renderQuiz();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        reveals.forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
