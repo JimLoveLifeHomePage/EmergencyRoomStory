@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>肺部X光的白色陰影，真的能用抽痰機吸乾淨嗎？｜阿仁伯的肺炎居家照護指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic containers */
+      --ok-container: #e8f4ed;
+      --alert-container: #fceceb;
+      --warn-container: #fdf4e3;
+      --warn-ink: #7a4900;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Non-Latin first per foundation) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container with Vitals 6px teal top bar */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+      text-transform: none;
+      margin-bottom: var(--space-md);
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Quick section jump strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-lg);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    /* Status Accent Bar Cards (Vitals Treatment 1) */
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+
+    /* Chips (Vitals Treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--ok-container);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background-color: var(--alert-container);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background-color: var(--warn-container);
+      color: var(--warn-ink);
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Dialogue Scene Card */
+    .story-band {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+    }
+
+    .dialogue-list {
+      display: grid;
+      gap: var(--space-md);
+      margin: var(--space-md) 0 0;
+    }
+
+    .dialogue-row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      justify-content: center;
+    }
+    .speaker-tag[data-role="patient"] {
+      background-color: var(--warn-container);
+      color: var(--warn-ink);
+    }
+    .speaker-tag[data-role="doctor"] {
+      background-color: var(--ok-container);
+      color: var(--secondary);
+    }
+
+    .callout {
+      background-color: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      margin-top: var(--space-md);
+    }
+    .callout strong { color: var(--on-surface); }
+
+    /* Interactive Section Container */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Two-column narrative + visual split using container queries */
+    .interactive-split-wrap {
+      container-type: inline-size;
+    }
+    .interactive-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (min-width: 760px) {
+      .interactive-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      }
+    }
+
+    /* Anatomical Simulator Panel */
+    .sim-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background-color: var(--background);
+      color: var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container);
+    }
+    .btn[aria-pressed="true"],
+    .btn.btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-danger-armed {
+      border-color: var(--error);
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .diagram-frame {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .sim-readout {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .sim-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Alveoli component list */
+    .factor-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .factor-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    /* Suction depth warning panel */
+    .depth-box {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--data-3);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 1rem;
+    }
+    .check-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .icon-ok { color: var(--tertiary); flex-shrink: 0; margin-top: var(--space-xs); }
+    .icon-alert { color: var(--error); flex-shrink: 0; margin-top: var(--space-xs); }
+    .icon-info { color: var(--primary); flex-shrink: 0; margin-top: var(--space-xs); }
+
+    /* Interactive Myth-Check Cards */
+    .myth-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .myth-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .myth-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .myth-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+      flex: 1 1 280px;
+    }
+
+    .myth-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .myth-feedback {
+      background-color: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.96875rem;
+      display: none;
+    }
+    .myth-feedback.is-visible { display: block; }
+    .myth-feedback[data-verdict="correct"] {
+      background-color: var(--ok-container);
+      border-left-color: var(--tertiary);
+    }
+    .myth-feedback[data-verdict="clarify"] {
+      background-color: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+
+    /* Treatment Pillars */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pillar-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .pillar-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Discharge Readiness Tool */
+    .readiness-shell {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .readiness-top {
+      display: grid;
+      gap: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .readiness-top[data-status="ok"] { border-left-color: var(--tertiary); }
+    .readiness-top[data-status="warn"] { border-left-color: var(--data-3); }
+
+    .readiness-score-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .big-figure {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Target reference-range band meter (Vitals Treatment 5) */
+    .range-meter-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .range-svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-row:hover {
+      background-color: var(--surface-container);
+    }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-row-text {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .check-row-title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .check-row-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .suction-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .suction-training-panel {
+      display: grid;
+      gap: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--data-3);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .suction-training-panel.is-hidden { display: none; }
+
+    .readiness-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .save-status-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-left: auto;
+    }
+
+    /* Red Flag Emergency Section */
+    .redflag-band {
+      background-color: var(--alert-container);
+      border: 1px solid var(--error);
+      border-left: var(--status-bar-width) solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .redflag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .redflag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .action-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Takeaway list */
+    .takeaway-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .takeaway-item {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .takeaway-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible references */
+    details.ref-drawer {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.ref-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .ref-list {
+      margin: var(--space-md) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .disclaimer-box {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .dialogue-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .speaker-tag {
+        justify-self: start;
+      }
+      .save-status-note {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Opening Header & Hook -->
+      <header class="reveal-item">
+        <div class="kicker">
+          <i data-lucide="stethoscope" width="16" height="16" aria-hidden="true"></i>
+          <span>高齡肺炎照護與出院準備衛教指南</span>
+        </div>
+        <h1 class="title">肺部X光的白色陰影，真的能用抽痰機吸乾淨嗎？</h1>
+        <p class="lede">從阿仁伯肺炎住院的家屬疑問出發，一次釐清「肺部浸潤」與「呼吸道痰液」的構造差異、抽痰機的真實作用界線，以及帶長輩安心返家照護的關鍵判斷條件。</p>
+
+        <nav class="toc-strip" aria-label="章節快速導覽">
+          <a class="toc-link" href="#sec-infiltrates">一、肺浸潤是什麼</a>
+          <a class="toc-link" href="#sec-suction-limits">二、抽痰機吸到哪裡</a>
+          <a class="toc-link" href="#sec-treatment">三、肺炎真正治療</a>
+          <a class="toc-link" href="#sec-readiness">四、出院與居家檢核</a>
+          <a class="toc-link" href="#sec-redflags">五、返家五大警訊</a>
+        </nav>
+      </header>
+
+      <!-- Key Takeaways Summary Row -->
+      <section class="summary-grid reveal-item" aria-label="核心衛教結論">
+        <article class="status-card" data-status="info">
+          <div class="stat-label">核心觀念一</div>
+          <div class="stat-value">肺浸潤不等於痰液堆積</div>
+          <div class="stat-caption">X光白影主要是肺泡發炎滲出液與免疫細胞，並非全是等待吸除的痰塊。</div>
+        </article>
+        <article class="status-card" data-status="info">
+          <div class="stat-label">核心觀念二</div>
+          <div class="stat-value">抽痰僅達氣道，不到肺泡</div>
+          <div class="stat-caption">抽痰機協助清除口咽與氣管分泌物，無法直接吸出肺泡內的發炎液體。</div>
+        </article>
+        <article class="status-card" data-status="ok">
+          <div class="stat-label">核心觀念三</div>
+          <div class="stat-value">出院取決於病情穩定度</div>
+          <div class="stat-caption">能否回家看呼吸、血氧與居家照護能力，而不是家裡有沒有抽痰機。</div>
+        </article>
+      </section>
+
+      <!-- Opening Story Scene -->
+      <section class="story-band reveal-item" aria-labelledby="story-heading">
+        <h2 class="section-title" id="story-heading">病房裡的焦急提問：阿仁伯的肺部大掃除計畫</h2>
+        <p class="section-lede">許多家屬看著胸部X光片上的白色陰影，直覺以為只要把肺裡的痰抽乾淨，肺炎就會立刻痊癒。</p>
+
+        <div class="dialogue-list">
+          <div class="dialogue-row">
+            <span class="speaker-tag" data-role="family">阿仁伯兒子</span>
+            <p>「醫師啊！我們阿爸住院好幾天了，怎麼肺部X光還是白白的？不是說肺裡面有痰嗎？那就把痰吸乾淨啊！」</p>
+          </div>
+          <div class="dialogue-row">
+            <span class="speaker-tag" data-role="family">阿仁伯女兒</span>
+            <p>「我們想帶爸爸回家照顧，可以買一台抽痰機，自己把肺裡的東西吸出來嗎？」</p>
+          </div>
+          <div class="dialogue-row">
+            <span class="speaker-tag" data-role="patient">阿仁伯</span>
+            <p>「蛤？你們是要幫我吸痰，還是把我當成吸塵器的集塵袋？」</p>
+          </div>
+          <div class="dialogue-row">
+            <span class="speaker-tag" data-role="doctor">主治醫師</span>
+            <p>「阿仁伯放心，我們不是要做吸塵器大掃除。抽痰就像清理水管裡的阻塞物；但肺炎的浸潤，比較像房間裡面正在淹水、發炎。清理水管，不代表房間裡的水就會全部消失。」</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Infiltrates & Interactive Anatomy Simulator -->
+      <section class="section-block reveal-item" id="sec-infiltrates">
+        <div>
+          <span class="chip" data-status="info">觀念一 · 認識肺炎影像</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">肺部浸潤不是水管阻塞，而是「肺泡房間在淹水發炎」</h2>
+          <p class="section-lede">我們的肺就像一棟擁有許多小房間的大樓，這些小房間叫做「肺泡」。正常情況下，肺泡充滿空氣，負責讓氧氣進入血液並排出二氧化碳。</p>
+        </div>
+
+        <div class="interactive-split-wrap">
+          <div class="interactive-split">
+            <div>
+              <p>當病原體引發肺部發炎時，肺泡房間內會出現四類物質，影響氣體交換並讓胸部X光呈現白色陰影，醫學上常稱為<strong>「肺部浸潤」（pulmonary infiltrates）</strong>：</p>
+
+              <ul class="factor-list">
+                <li class="factor-item"><i data-lucide="droplets" width="18" height="18" class="icon-info" aria-hidden="true"></i><span>發炎滲出液</span></li>
+                <li class="factor-item"><i data-lucide="shield-alert" width="18" height="18" class="icon-info" aria-hidden="true"></i><span>免疫細胞與病原體</span></li>
+                <li class="factor-item"><i data-lucide="layers" width="18" height="18" class="icon-info" aria-hidden="true"></i><span>細胞碎屑</span></li>
+                <li class="factor-item"><i data-lucide="activity" width="18" height="18" class="icon-info" aria-hidden="true"></i><span>其他發炎物質</span></li>
+              </ul>
+
+              <div class="callout">
+                <strong>臨床提醒（ATS 肺炎指引觀點）：</strong>X光上的白色陰影不一定全部都是痰，也不能單憑白色陰影就判斷一定是肺炎。肺水腫、肺塌陷等問題也可能產生類似影像，需要醫師結合臨床表現與病情綜合判斷。
+              </div>
+
+              <div class="depth-box" style="margin-top: var(--space-md);">
+                <h3 class="subhead">不是吸越大力、插越深就越好</h3>
+                <p>美國呼吸治療學會（AARC）2022 年臨床實務指引指出，針對氣管內管或氣切等人工氣道患者，抽痰應依臨床需要進行，常規以<strong>淺層抽痰</strong>為優先，並須警覺缺氧、心律變化與氣道損傷等風險。</p>
+              </div>
+            </div>
+
+            <!-- Interactive Anatomical Schematic -->
+            <div class="sim-panel">
+              <div>
+                <div class="stat-label">互動解剖示意模型</div>
+                <h3 class="subhead">切換狀態，觀察抽痰管的實際到達範圍</h3>
+              </div>
+
+              <div class="sim-controls" role="group" aria-label="肺部與抽痰狀態選擇">
+                <button type="button" class="btn" id="btn-sim-normal" aria-pressed="false" onclick="setLungSim('normal')">正常肺泡</button>
+                <button type="button" class="btn" id="btn-sim-pneumonia" aria-pressed="true" onclick="setLungSim('pneumonia')">肺炎浸潤（未抽痰）</button>
+                <button type="button" class="btn" id="btn-sim-suction" aria-pressed="false" onclick="setLungSim('suction')">抽痰機介入後</button>
+              </div>
+
+              <div class="diagram-frame">
+                <svg class="diagram-svg" viewBox="0 0 480 310" role="img" aria-label="呼吸道與肺泡構造示意圖：顯示抽痰管僅能抵達口腔、咽喉與主氣管，無法進入肺泡清除發炎浸潤">
+                  <!-- Background wash -->
+                  <rect x="0" y="0" width="480" height="310" rx="10" fill="var(--surface-container-low)"></rect>
+
+                  <!-- Zone 1: Upper Airway & Trachea ("Water pipe") -->
+                  <rect x="20" y="18" width="210" height="274" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                  <text x="34" y="42" font-size="13" font-weight="700" fill="var(--on-surface)">一、呼吸道管路（水管）</text>
+                  <text x="34" y="60" font-size="11" fill="var(--on-surface-variant)">口腔、咽喉與主氣管／氣切管</text>
+
+                  <!-- Trachea tube illustration -->
+                  <path d="M 98 80 L 98 188 L 62 246 M 152 80 L 152 188 L 188 246" fill="none" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"></path>
+                  <path d="M 110 82 L 110 184 L 82 232 M 140 82 L 140 184 L 168 232" fill="none" stroke="var(--outline-variant)" stroke-width="2"></path>
+
+                  <!-- Secretions in trachea (visible in pneumonia, cleared in normal/suction) -->
+                  <g id="svg-trachea-mucus">
+                    <circle cx="122" cy="128" r="7" fill="var(--data-3)" opacity="0.85"></circle>
+                    <circle cx="132" cy="146" r="9" fill="var(--data-3)" opacity="0.85"></circle>
+                    <circle cx="118" cy="164" r="6" fill="var(--data-3)" opacity="0.85"></circle>
+                  </g>
+
+                  <!-- Suction catheter overlay (visible in suction mode) -->
+                  <g id="svg-suction-tube" opacity="0">
+                    <line x1="125" y1="68" x2="125" y2="176" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"></line>
+                    <circle cx="125" cy="176" r="8" fill="var(--primary)" opacity="0.25"></circle>
+                    <rect x="44" y="182" width="162" height="24" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"></rect>
+                    <text x="125" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">抽痰管可達極限深度</text>
+                  </g>
+
+                  <!-- Barrier line between airway and alveoli -->
+                  <line x1="242" y1="40" x2="242" y2="270" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+
+                  <!-- Zone 2: Alveoli ("Flooded rooms") -->
+                  <rect x="254" y="18" width="206" height="274" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                  <text x="268" y="42" font-size="13" font-weight="700" fill="var(--on-surface)">二、肺泡小房間（肺實質）</text>
+                  <text x="268" y="60" font-size="11" fill="var(--on-surface-variant)">氣體交換區｜抽痰管無法進入</text>
+
+                  <!-- Alveoli cluster -->
+                  <g id="svg-alveoli-cluster">
+                    <circle cx="322" cy="134" r="30" fill="var(--ok-container)" stroke="var(--tertiary)" stroke-width="2" id="alv-1"></circle>
+                    <circle cx="388" cy="130" r="28" fill="var(--ok-container)" stroke="var(--tertiary)" stroke-width="2" id="alv-2"></circle>
+                    <circle cx="316" cy="196" r="29" fill="var(--ok-container)" stroke="var(--tertiary)" stroke-width="2" id="alv-3"></circle>
+                    <circle cx="382" cy="194" r="32" fill="var(--ok-container)" stroke="var(--tertiary)" stroke-width="2" id="alv-4"></circle>
+                  </g>
+
+                  <!-- Inflammatory exudate inside alveoli (visible in pneumonia & suction) -->
+                  <g id="svg-alveoli-infiltrate">
+                    <path d="M 296 142 Q 322 132 348 142 A 28 28 0 0 1 296 142 Z" fill="var(--error)" opacity="0.28"></path>
+                    <path d="M 364 136 Q 388 128 412 136 A 26 26 0 0 1 364 136 Z" fill="var(--error)" opacity="0.28"></path>
+                    <path d="M 290 202 Q 316 190 342 202 A 28 28 0 0 1 290 202 Z" fill="var(--error)" opacity="0.34"></path>
+                    <path d="M 353 200 Q 382 188 411 200 A 30 30 0 0 1 353 200 Z" fill="var(--error)" opacity="0.34"></path>
+                    <circle cx="315" cy="148" r="3" fill="var(--error)"></circle>
+                    <circle cx="388" cy="144" r="3" fill="var(--error)"></circle>
+                    <circle cx="322" cy="208" r="3.5" fill="var(--error)"></circle>
+                    <circle cx="378" cy="206" r="3.5" fill="var(--error)"></circle>
+                  </g>
+
+                  <!-- X-ray badge -->
+                  <rect x="272" y="242" width="170" height="36" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                  <text x="357" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)" id="svg-xray-label">X光表現：肺部白色浸潤陰影</text>
+                </svg>
+              </div>
+
+              <div class="sim-readout" id="sim-readout">
+                <div class="sim-metrics">
+                  <span class="chip" id="sim-chip-airway" data-status="warn">氣道分泌物：堆積需評估</span>
+                  <span class="chip" id="sim-chip-alveoli" data-status="alert">肺泡發炎滲出液：存在浸潤</span>
+                </div>
+                <p id="sim-desc" style="margin: 0; font-size: 0.96875rem;">肺泡內正充滿發炎滲出液、免疫細胞與細胞碎屑，因此X光呈現白色陰影；同時氣管內也可能有分泌物。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Suction Limits Comparison + Interactive Myth Check -->
+      <section class="section-block reveal-item" id="sec-suction-limits">
+        <div>
+          <span class="chip" data-status="info">觀念二 · 認識抽痰能力界線</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">抽痰機到底可以吸到哪裡？</h2>
+          <p class="section-lede">一般抽痰機是協助清除患者無法自行排出的呼吸道分泌物，而不是用來抽乾肺泡發炎液或讓X光白影立即消失。</p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="status-card" data-status="ok">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <h3 class="subhead" style="margin: 0;">抽痰機可以協助清除</h3>
+              <span class="chip">可達範圍</span>
+            </div>
+            <ul class="check-list">
+              <li><i data-lucide="check-circle-2" width="18" height="18" class="icon-ok" aria-hidden="true"></i><span>口腔及咽喉的部分分泌物</span></li>
+              <li><i data-lucide="check-circle-2" width="18" height="18" class="icon-ok" aria-hidden="true"></i><span>氣管內無法自行排出的痰液</span></li>
+              <li><i data-lucide="check-circle-2" width="18" height="18" class="icon-ok" aria-hidden="true"></i><span>氣切管內的分泌物</span></li>
+              <li><i data-lucide="check-circle-2" width="18" height="18" class="icon-ok" aria-hidden="true"></i><span>經醫療評估需要清除的部分呼吸道分泌物</span></li>
+            </ul>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <h3 class="subhead" style="margin: 0;">抽痰機無法做到</h3>
+              <span class="chip" data-status="alert">能力極限</span>
+            </div>
+            <ul class="check-list">
+              <li><i data-lucide="x-circle" width="18" height="18" class="icon-alert" aria-hidden="true"></i><span>直接吸出肺泡內的發炎液體</span></li>
+              <li><i data-lucide="x-circle" width="18" height="18" class="icon-alert" aria-hidden="true"></i><span>把肺炎病灶全部吸乾淨</span></li>
+              <li><i data-lucide="x-circle" width="18" height="18" class="icon-alert" aria-hidden="true"></i><span>讓胸部X光上的肺部浸潤立即消失</span></li>
+              <li><i data-lucide="x-circle" width="18" height="18" class="icon-alert" aria-hidden="true"></i><span>取代肺炎的藥物及支持性治療</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Myth Check -->
+        <div class="story-band">
+          <div style="margin-bottom: var(--space-md);">
+            <div class="stat-label">家屬觀念快篩</div>
+            <h3 class="subhead">遇到這三個常見疑問，你的直覺判斷對嗎？</h3>
+          </div>
+
+          <div class="myth-grid">
+            <article class="myth-card">
+              <div class="myth-header">
+                <p class="myth-question">1. 「X光還有白色陰影，代表痰還沒吸乾淨，絕對不能回家？」</p>
+                <div class="myth-actions" id="myth-actions-1">
+                  <button type="button" class="btn" data-choice="agree" aria-pressed="false" onclick="answerMyth(1, 'agree')">贊成，白影消了才能出院</button>
+                  <button type="button" class="btn" data-choice="disagree" aria-pressed="false" onclick="answerMyth(1, 'disagree')">不一定，看整體穩定度</button>
+                </div>
+              </div>
+              <div class="myth-feedback" id="myth-fb-1"></div>
+            </article>
+
+            <article class="myth-card">
+              <div class="myth-header">
+                <p class="myth-question">2. 「只要買一台吸力強一點的抽痰機，管子插深一點就能把肺洗乾淨？」</p>
+                <div class="myth-actions" id="myth-actions-2">
+                  <button type="button" class="btn" data-choice="agree" aria-pressed="false" onclick="answerMyth(2, 'agree')">贊成，越深越有效</button>
+                  <button type="button" class="btn" data-choice="disagree" aria-pressed="false" onclick="answerMyth(2, 'disagree')">錯，過深反而傷氣道</button>
+                </div>
+              </div>
+              <div class="myth-feedback" id="myth-fb-2"></div>
+            </article>
+
+            <article class="myth-card">
+              <div class="myth-header">
+                <p class="myth-question">3. 「每位肺炎住院的長輩，出院前都需要先學會居家抽痰？」</p>
+                <div class="myth-actions" id="myth-actions-3">
+                  <button type="button" class="btn" data-choice="agree" aria-pressed="false" onclick="answerMyth(3, 'agree')">是的，居家必備</button>
+                  <button type="button" class="btn" data-choice="disagree" aria-pressed="false" onclick="answerMyth(3, 'disagree')">不是，依個人狀況評估</button>
+                </div>
+              </div>
+              <div class="myth-feedback" id="myth-fb-3"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: What Pneumonia Truly Needs -->
+      <section class="section-block reveal-item" id="sec-treatment">
+        <div>
+          <span class="chip" data-status="info">觀念三 · 對症治療與支持</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">肺炎不是把痰吸出來就會好：真正需要的五項核心照護</h2>
+          <p class="section-lede">肺炎治療應依病因、疾病嚴重程度與個別健康狀況調整，核心在於控制感染、維持呼吸功能並支持身體逐漸恢復。</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01 · 藥物控制</span>
+            <h3 class="subhead">適當藥物治療</h3>
+            <p>細菌性肺炎可能需要抗生素治療，但並非所有肺炎都需要抗生素，須由醫師依病因判斷。</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02 · 氧合維持</span>
+            <h3 class="subhead">呼吸支持</h3>
+            <p>若患者出現血氧不足或呼吸費力，醫療團隊會視情況提供氧氣治療或其他呼吸支持。</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03 · 體液平衡</span>
+            <h3 class="subhead">適當水分與營養</h3>
+            <p>依患者吞嚥安全、心臟及腎臟功能進行個別調整，提供恢復體力所需的水分與營養。</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">04 · 氣道清除</span>
+            <h3 class="subhead">協助有效排痰</h3>
+            <p>對能自行咳痰的患者，鼓勵依身體狀況有效咳嗽；必要時由專業人員評估合適的氣道清除措施。</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">05 · 動態評估</span>
+            <h3 class="subhead">持續監測與追蹤</h3>
+            <p>密切觀察呼吸頻率、血氧數值、精神狀態與治療反應，確保病情朝穩定方向前進。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: Interactive Discharge & Home Suction Readiness Tool -->
+      <section class="section-block reveal-item" id="sec-readiness">
+        <div>
+          <span class="chip">觀念四 · 出院與居家照護準備</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">想帶阿仁伯回家？先分清「能不能出院」與「需不需要抽痰」</h2>
+          <p class="section-lede">這是兩個不同的醫療問題。勾選目前長輩與家庭的實際狀況，系統會即時整理評估結果並自動儲存紀錄，方便您與醫療團隊討論出院計畫。</p>
+        </div>
+
+        <div class="readiness-shell">
+          <!-- Readiness Summary & Target Range Meter -->
+          <div class="readiness-top" id="readiness-summary-card" data-status="warn">
+            <div class="readiness-score-row">
+              <div>
+                <div class="stat-label">出院準備條件達成度</div>
+                <div class="big-figure"><span id="readiness-count">0</span> / 7 項</div>
+              </div>
+              <span class="chip" id="readiness-status-chip" data-status="warn">尚未開始檢核</span>
+            </div>
+
+            <!-- Vitals Treatment 5: Target / reference-range band -->
+            <div class="range-meter-wrap">
+              <div style="display: flex; justify-content: space-between; font-size: var(--label-size); color: var(--on-surface-variant);">
+                <span>評估進度條</span>
+                <span>綠色區間：建議全數確認後與醫療團隊討論出院</span>
+              </div>
+              <svg class="range-svg" viewBox="0 0 600 36" role="img" aria-label="出院準備檢核進度與目標區間指示條">
+                <rect x="0" y="10" width="600" height="16" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <!-- Target reference-range band (6/7 to 7/7) -->
+                <rect x="514" y="6" width="86" height="24" rx="4" fill="var(--tertiary)" fill-opacity="0.16"></rect>
+                <line x1="514" y1="4" x2="514" y2="32" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                <!-- Progress bar -->
+                <rect id="readiness-bar-fill" x="0" y="10" width="0" height="16" rx="8" fill="var(--primary)"></rect>
+              </svg>
+            </div>
+
+            <p id="readiness-guidance" style="margin: 0; font-size: 0.96875rem; color: var(--on-surface-variant);">請依長輩實際病況逐項勾選下方條件。若尚未確認，可於查房時直接向醫師或護理師詢問。</p>
+          </div>
+
+          <!-- Part 1: 7 Discharge Conditions -->
+          <div>
+            <h3 class="subhead">問題一：肺炎目前適合與醫療團隊討論出院嗎？</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">需結合疾病嚴重度、臨床判斷與居家支持條件，而非只看胸部X光是否完全恢復。</p>
+
+            <div class="checklist-grid" id="discharge-checklist">
+              <label class="check-row" for="chk-d1">
+                <input type="checkbox" id="chk-d1" onchange="toggleReadinessCheck('d1', this.checked)">
+                <span class="check-row-text">
+                  <span class="check-row-title">1. 呼吸狀況穩定</span>
+                  <span class="check-row-desc">呼吸費力情形緩解，無明顯急促或喘鳴惡化。</span>
+                </span>
+              </label>
+              <label class="check-row" for="chk-d2">
+                <input type="checkbox" id="chk-d2" onchange="toggleReadinessCheck('d2', this.checked)">
+                <span class="check-row-text">
+                  <span class="check-row-title">2. 血氧狀況符合醫師設定的安全目標</span>
+                  <span class="check-row-desc">在室內空氣或預定居家用氧條件下，血氧維持在目標範圍內。</span>
+                </span>
+              </label>
+              <label class="check-row" for="chk-d3">
+                <input type="checkbox" id="chk-d3" onchange="toggleReadinessCheck('d3', this.checked)">
+                <span class="check-row-text">
+                  <span class="check-row-title">3. 感染情況改善</span>
+                  <span class="check-row-desc">發燒與發炎徵象逐漸好轉，整體臨床表現穩定。</span>
+                </span>
+              </label>
+              <label class="check-row" for="chk-d4">
+                <input type="checkbox" id="chk-d4" onchange="toggleReadinessCheck('d4', this.checked)">
+                <span class="check-row-text">
+                  <span class="check-row-title">4. 能依照醫囑接受後續治療</span>
+                  <span class="check-row-desc">可配合口服藥物或既定療程，按時服藥不中斷。</span>
+                </span>
+              </label>
+              <label class="check-row" for="chk-d5">
+                <input type="checkbox" id="chk-d5" onchange="toggleReadinessCheck('d5', this.checked)">
+                <span class="check-row-text">
+                  <span class="check-row-title">5. 飲食、吞嚥及水分攝取狀況可接受</span>
+                  <span class="check-row-desc">經評估進食嗆咳風險低，能攝取足夠水分與營養。</span>
+                </span>
+              </label>
+              <label class="check-row" for="chk-d6">
+                <input type="checkbox" id="chk-d6" onchange="toggleReadinessCheck('d6', this.checked)">
+                <span class="check-row-text">
+                  <span class="check-row-title">6. 家屬有能力提供必要照護</span>
+                  <span class="check-row-desc">主要照顧者清楚照護步驟，或已銜接居家照護資源。</span>
+                </span>
+              </label>
+              <label class="check-row" for="chk-d7">
+                <input type="checkbox" id="chk-d7" onchange="toggleReadinessCheck('d7', this.checked)">
+                <span class="check-row-text">
+                  <span class="check-row-title">7. 已安排適當的門診追蹤及緊急就醫計畫</span>
+                  <span class="check-row-desc">知道何時回診複查，以及出現惡化徵兆時該如何立即就醫。</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Part 2: Home Suctioning Requirement -->
+          <div style="padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <h3 class="subhead">問題二：長輩回家後真的需要「居家抽痰」嗎？</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">並非每位肺炎患者都需要抽痰。請選擇醫療團隊目前的評估方向：</p>
+
+            <div class="suction-mode-bar" role="group" aria-label="居家抽痰需求狀態">
+              <button type="button" class="btn" id="btn-suction-no" aria-pressed="true" onclick="setSuctionNeed('no')">能自行咳痰，不需要居家抽痰</button>
+              <button type="button" class="btn" id="btn-suction-yes" aria-pressed="false" onclick="setSuctionNeed('yes')">醫療團隊評估可能需要居家抽痰</button>
+            </div>
+
+            <div class="suction-training-panel is-hidden" id="suction-training-panel" style="margin-top: var(--space-md);">
+              <div>
+                <span class="chip" data-status="warn">安全操作前必備評估（已確認 <span id="suction-count">0</span> / 5 項）</span>
+                <p style="margin: var(--space-sm) 0 0; font-size: 0.96875rem;"><strong>重要原則：</strong>未經專業評估與實際操作訓練，家屬不應自行將抽痰管深入鼻腔、氣管或嘗試吸取肺部深處分泌物。不當抽痰可能造成血氧下降、心律變化與呼吸道損傷。</p>
+              </div>
+
+              <div class="checklist-grid">
+                <label class="check-row" for="chk-s1">
+                  <input type="checkbox" id="chk-s1" onchange="toggleSuctionCheck('s1', this.checked)">
+                  <span class="check-row-text">
+                    <span class="check-row-title">確認是否真的需要抽痰</span>
+                    <span class="check-row-desc">已由醫師、護理師或呼吸治療師評估無力自行排痰之適應症。</span>
+                  </span>
+                </label>
+                <label class="check-row" for="chk-s2">
+                  <input type="checkbox" id="chk-s2" onchange="toggleSuctionCheck('s2', this.checked)">
+                  <span class="check-row-text">
+                    <span class="check-row-title">明確區分處置方式</span>
+                    <span class="check-row-desc">確認是口腔抽吸、氣切抽痰，或是其他替代性排痰處置。</span>
+                  </span>
+                </label>
+                <label class="check-row" for="chk-s3">
+                  <input type="checkbox" id="chk-s3" onchange="toggleSuctionCheck('s3', this.checked)">
+                  <span class="check-row-text">
+                    <span class="check-row-title">家屬具備安全操作能力</span>
+                    <span class="check-row-desc">已完成實際操作指導，了解無菌原則、抽吸壓力與停留時間限制。</span>
+                  </span>
+                </label>
+                <label class="check-row" for="chk-s4">
+                  <input type="checkbox" id="chk-s4" onchange="toggleSuctionCheck('s4', this.checked)">
+                  <span class="check-row-text">
+                    <span class="check-row-title">評估是否需要居家護理服務</span>
+                    <span class="check-row-desc">已討論是否申請居家護理師定期訪視與技術支援。</span>
+                  </span>
+                </label>
+                <label class="check-row" for="chk-s5">
+                  <input type="checkbox" id="chk-s5" onchange="toggleSuctionCheck('s5', this.checked)">
+                  <span class="check-row-text">
+                    <span class="check-row-title">熟知異常狀況應變流程</span>
+                    <span class="check-row-desc">發生缺氧、氣道出血或呼吸困難時，知道如何立即處置與求助。</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="readiness-actions">
+            <button type="button" class="btn btn-primary" onclick="exportReadinessSummary()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              <span>匯出檢核紀錄（純文字）</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-checklist" onclick="resetReadinessChecklist(this)">重設檢核紀錄</button>
+            <span class="save-status-note" id="save-status-note">檢核進度將自動保存</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Red Flag Warning Signs -->
+      <section class="section-block reveal-item" id="sec-redflags">
+        <div class="redflag-band">
+          <div>
+            <span class="chip" data-status="alert">觀念五 · 居家緊急警訊</span>
+            <h2 class="section-title" style="margin-top: var(--space-sm); color: var(--error);">回家後出現這五種狀況，不能只想著「再抽一次痰看看」</h2>
+            <p style="margin-bottom: 0; color: var(--on-surface);">當身體發出缺氧或惡化訊號時，反覆抽痰不僅無法解決肺泡問題，更可能延誤黃金就醫時間。</p>
+          </div>
+
+          <div class="redflag-grid">
+            <div class="redflag-item">
+              <i data-lucide="alert-triangle" width="20" height="20" class="icon-alert" aria-hidden="true"></i>
+              <span>呼吸明顯困難或越來越喘</span>
+            </div>
+            <div class="redflag-item">
+              <i data-lucide="alert-triangle" width="20" height="20" class="icon-alert" aria-hidden="true"></i>
+              <span>嘴唇發紫（發紺現象）</span>
+            </div>
+            <div class="redflag-item">
+              <i data-lucide="alert-triangle" width="20" height="20" class="icon-alert" aria-hidden="true"></i>
+              <span>意識不清、突然混亂或難以喚醒</span>
+            </div>
+            <div class="redflag-item">
+              <i data-lucide="alert-triangle" width="20" height="20" class="icon-alert" aria-hidden="true"></i>
+              <span>血氧明顯下降或低於醫師設定目標</span>
+            </div>
+            <div class="redflag-item">
+              <i data-lucide="alert-triangle" width="20" height="20" class="icon-alert" aria-hidden="true"></i>
+              <span>胸痛或整體病情快速惡化</span>
+            </div>
+          </div>
+
+          <div class="action-split">
+            <article class="status-card" data-status="alert">
+              <div class="stat-label">緊急處置行動</div>
+              <div class="stat-value" style="color: var(--error);">立即撥打 119 求助</div>
+              <div class="stat-caption">若長輩出現嚴重呼吸困難、嘴唇發紺或意識異常，請勿猶豫，應立即撥打 119 尋求緊急醫療協助。</div>
+            </article>
+            <article class="status-card" data-status="warn">
+              <div class="stat-label">醫療追蹤行動</div>
+              <div class="stat-value">儘速聯絡醫療團隊評估</div>
+              <div class="stat-caption">若出現發燒再現、咳嗽加劇或其他症狀持續惡化，應儘速聯絡原醫療團隊或回診重新評估。</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Closing Story & 5 Key Takeaways -->
+      <section class="section-block reveal-item">
+        <div class="story-band">
+          <h2 class="section-title">想回家，不代表家屬不重視治療</h2>
+          <p>故事最後，阿仁伯的女兒小聲說出心聲：「醫師，其實我們不是不想讓爸爸住院……只是爸爸一直說想回家，家裡也比較熟悉，我們想學會照顧他。」</p>
+          <p>醫師溫和地點點頭：「想帶爸爸回家是一份心意，但我們更希望阿仁伯回家之後，能夠安全、舒服地接受照顧。所以要先確認病情穩定，再一起討論居家照護計畫。」</p>
+          <div class="dialogue-list">
+            <div class="dialogue-row">
+              <span class="speaker-tag" data-role="patient">阿仁伯</span>
+              <p>「醫師，我可以不要抽痰，但回家一定要吃滷肉飯嗎？」</p>
+            </div>
+            <div class="dialogue-row">
+              <span class="speaker-tag" data-role="doctor">主治醫師</span>
+              <p>「阿仁伯，先確認您吞嚥安全、飲食適合，我們再來討論滷肉飯！」</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>給所有照顧肺炎長輩的家屬：</strong>照顧不是把肺裡的痰全部吸乾淨，而是讓長輩安全地呼吸、安心地康復。真正好的居家照護，不是什麼醫療技術都自己做，而是清楚知道哪些事情可以做、哪些事情需要專業協助。
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">今天最重要的五個衛教觀念</h2>
+          <ol class="takeaway-list">
+            <li class="takeaway-item">
+              <span class="takeaway-num">1</span>
+              <span><strong>肺炎浸潤不等於痰液堆積：</strong>X光白色陰影主要是肺泡發炎滲出液與發炎物質。</span>
+            </li>
+            <li class="takeaway-item">
+              <span class="takeaway-num">2</span>
+              <span><strong>抽痰有物理極限：</strong>只能清除可到達的呼吸道分泌物，不能直接吸掉肺泡內的發炎滲出液。</span>
+            </li>
+            <li class="takeaway-item">
+              <span class="takeaway-num">3</span>
+              <span><strong>並非每位患者都需要抽痰：</strong>能有效自行咳痰者，過度深層抽痰反而增加缺氧與氣道損傷風險。</span>
+            </li>
+            <li class="takeaway-item">
+              <span class="takeaway-num">4</span>
+              <span><strong>居家抽痰需經專業評估與訓練：</strong>不可未經訓練自行將抽痰管深入鼻腔或氣管。</span>
+            </li>
+            <li class="takeaway-item">
+              <span class="takeaway-num">5</span>
+              <span><strong>出院關鍵在病情穩定與照護支持：</strong>取決於呼吸、血氧與居家照護能力，而不是家裡有沒有抽痰機。</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Evidence References (Collapsible) -->
+        <details class="ref-drawer">
+          <summary>
+            <i data-lucide="book-open" width="18" height="18" class="icon-info" aria-hidden="true"></i>
+            <span>專業醫學文獻與實證參考資料（點擊展開）</span>
+          </summary>
+          <ol class="ref-list">
+            <li><strong>American Association for Respiratory Care (AARC), 2022</strong> — Blakeman TC, et al. AARC Clinical Practice Guidelines: Artificial Airway Suctioning. Respiratory Care. 2022;67(2):258–271. DOI: 10.4187/respcare.09548（重點：人工氣道抽痰之適應症、操作安全、併發症及淺層抽痰原則）。</li>
+            <li><strong>American Thoracic Society (ATS), 2025</strong> — Jones BE, et al. Diagnosis and Management of Community-acquired Pneumonia: An Official American Thoracic Society Clinical Practice Guideline（重點：成人社區型肺炎的診斷、影像判讀與治療建議）。</li>
+            <li><strong>NICE Guideline NG250, 2025</strong> — Pneumonia: Diagnosis and Management. 英國國家健康與照護卓越研究院（重點：肺炎嚴重度評估、抗生素治療、臨床追蹤及照護場所選擇）。</li>
+            <li><strong>MedlinePlus, U.S. National Library of Medicine</strong> — Pneumonia in Adults: Discharge（重點：成人肺炎出院後的居家照護、藥物使用、症狀觀察及預防措施）。</li>
+          </ol>
+        </details>
+
+        <footer class="disclaimer-box">
+          <p><strong>衛教提醒：</strong>本互動指南之故事為虛構衛教情境，用於一般民眾健康教育，不能取代醫師診斷與個別醫療建議。實際出院條件、抽痰需求及居家照護方式，應由醫療團隊依患者個別病況決定。</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const MYTH_FEEDBACK = {
+      1: {
+        agree: {
+          verdict: `clarify`,
+          text: `<strong>需要釐清：</strong>肺炎患者的胸部X光陰影消退通常比臨床症狀慢許多。能否出院取決於呼吸、血氧、感染改善程度與居家照護能力，而不是等X光完全變黑才回家。`
+        },
+        disagree: {
+          verdict: `correct`,
+          text: `<strong>觀念正確！</strong>出院與否須結合疾病嚴重程度、呼吸血氧穩定度及居家照護條件綜合判斷，不能只看胸部X光是否恢復正常。`
+        }
+      },
+      2: {
+        agree: {
+          verdict: `clarify`,
+          text: `<strong>危險誤解：</strong>抽痰不是比誰的吸力強！抽痰管無法進入肺泡吸除發炎滲出液；過度用力或過深抽痰，反而會造成缺氧、心律變化與呼吸道黏膜損傷。`
+        },
+        disagree: {
+          verdict: `correct`,
+          text: `<strong>觀念正確！</strong>依 AARC 2022 指引，人工氣道抽痰常規以淺層抽痰為優先，須依臨床需要謹慎執行，並防範缺氧與氣道損傷。`
+        }
+      },
+      3: {
+        agree: {
+          verdict: `clarify`,
+          text: `<strong>需要釐清：</strong>不是每位肺炎患者都需要抽痰。對能自行咳痰的長輩，重點是藥物治療、水分營養與協助有效咳嗽；僅有經評估無法自排分泌物者，才需專業指導抽痰。`
+        },
+        disagree: {
+          verdict: `correct`,
+          text: `<strong>觀念正確！</strong>居家是否需要抽痰必須經過醫師、護理師或呼吸治療師評估，並完成安全操作訓練，絕非居家照顧肺炎的標準配備。`
+        }
+      }
+    };
+
+    const LUNG_SIM_STATES = {
+      normal: {
+        showMucus: false,
+        showSuction: false,
+        showInfiltrate: false,
+        xrayText: `X光表現：肺野清晰，無白色浸潤`,
+        airwayChipStatus: `ok`,
+        airwayChipText: `氣道分泌物：少量且可自行清除`,
+        alveoliChipStatus: `ok`,
+        alveoliChipText: `肺泡空間：充滿空氣，氣體交換正常`,
+        desc: `正常狀態下，肺泡就像通風良好的小房間，充滿空氣讓氧氣順利進入血液；呼吸道也保持暢通。`
+      },
+      pneumonia: {
+        showMucus: true,
+        showSuction: false,
+        showInfiltrate: true,
+        xrayText: `X光表現：肺部白色浸潤陰影`,
+        airwayChipStatus: `warn`,
+        airwayChipText: `氣道分泌物：可能有痰液堆積`,
+        alveoliChipStatus: `alert`,
+        alveoliChipText: `肺泡發炎滲出液：形成肺浸潤`,
+        desc: `肺炎發生時，肺泡房間內充滿發炎滲出液、免疫細胞與細胞碎屑，造成X光上的白色浸潤；上呼吸道與氣管內也可能出現痰液。`
+      },
+      suction: {
+        showMucus: false,
+        showSuction: true,
+        showInfiltrate: true,
+        xrayText: `X光表現：白色浸潤陰影依然存在`,
+        airwayChipStatus: `ok`,
+        airwayChipText: `氣道分泌物：可協助清除（口咽／氣管）`,
+        alveoliChipStatus: `alert`,
+        alveoliChipText: `肺泡發炎浸潤：抽痰管無法進入吸除`,
+        desc: `抽痰機就像清理水管，能移除氣管內無法自行排出的痰液，減輕阻塞；但肺泡深處的發炎淹水依然無法被吸掉，仍需靠藥物與時間讓身體吸收修復。`
+      }
+    };
+
+    let appState = {
+      simMode: `pneumonia`,
+      dischargeChecks: {
+        d1: false, d2: false, d3: false, d4: false, d5: false, d6: false, d7: false
+      },
+      suctionNeed: `no`,
+      suctionChecks: {
+        s1: false, s2: false, s3: false, s4: false, s5: false
+      }
+    };
+
+    function setLungSim(mode) {
+      const config = LUNG_SIM_STATES[mode];
+      if (!config) return;
+      appState.simMode = mode;
+
+      const btnMap = {
+        normal: document.getElementById('btn-sim-normal'),
+        pneumonia: document.getElementById('btn-sim-pneumonia'),
+        suction: document.getElementById('btn-sim-suction')
+      };
+      Object.keys(btnMap).forEach(function (k) {
+        if (btnMap[k]) {
+          btnMap[k].setAttribute('aria-pressed', k === mode ? 'true' : 'false');
+        }
+      });
+
+      const mucusEl = document.getElementById('svg-trachea-mucus');
+      const tubeEl = document.getElementById('svg-suction-tube');
+      const infEl = document.getElementById('svg-alveoli-infiltrate');
+      const xrayEl = document.getElementById('svg-xray-label');
+
+      if (mucusEl) mucusEl.setAttribute('opacity', config.showMucus ? '1' : '0');
+      if (tubeEl) tubeEl.setAttribute('opacity', config.showSuction ? '1' : '0');
+      if (infEl) infEl.setAttribute('opacity', config.showInfiltrate ? '1' : '0');
+      if (xrayEl) xrayEl.textContent = config.xrayText;
+
+      const alvIds = ['alv-1', 'alv-2', 'alv-3', 'alv-4'];
+      alvIds.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (config.showInfiltrate) {
+          el.setAttribute('fill', 'var(--alert-container)');
+          el.setAttribute('stroke', 'var(--error)');
+        } else {
+          el.setAttribute('fill', 'var(--ok-container)');
+          el.setAttribute('stroke', 'var(--tertiary)');
+        }
+      });
+
+      const airwayChip = document.getElementById('sim-chip-airway');
+      const alveoliChip = document.getElementById('sim-chip-alveoli');
+      const descEl = document.getElementById('sim-desc');
+
+      if (airwayChip) {
+        airwayChip.setAttribute('data-status', config.airwayChipStatus);
+        airwayChip.textContent = config.airwayChipText;
+      }
+      if (alveoliChip) {
+        alveoliChip.setAttribute('data-status', config.alveoliChipStatus);
+        alveoliChip.textContent = config.alveoliChipText;
+      }
+      if (descEl) {
+        descEl.textContent = config.desc;
+      }
+
+      persistAppState();
+    }
+
+    function answerMyth(qNum, choice) {
+      const fb = document.getElementById('myth-fb-' + qNum);
+      if (!fb || !MYTH_FEEDBACK[qNum] || !MYTH_FEEDBACK[qNum][choice]) return;
+      const group = document.getElementById('myth-actions-' + qNum);
+      if (group) {
+        const btns = group.querySelectorAll('button');
+        btns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.choice === choice ? 'true' : 'false');
+        });
+      }
+      const item = MYTH_FEEDBACK[qNum][choice];
+      fb.setAttribute('data-verdict', item.verdict);
+      fb.innerHTML = item.text;
+      fb.classList.add('is-visible');
+    }
+
+    function toggleReadinessCheck(key, checked) {
+      appState.dischargeChecks[key] = Boolean(checked);
+      updateReadinessUI();
+      persistAppState();
+    }
+
+    function setSuctionNeed(need) {
+      appState.suctionNeed = need === 'yes' ? 'yes' : 'no';
+      const btnNo = document.getElementById('btn-suction-no');
+      const btnYes = document.getElementById('btn-suction-yes');
+      const panel = document.getElementById('suction-training-panel');
+
+      if (btnNo) btnNo.setAttribute('aria-pressed', appState.suctionNeed === 'no' ? 'true' : 'false');
+      if (btnYes) btnYes.setAttribute('aria-pressed', appState.suctionNeed === 'yes' ? 'true' : 'false');
+      if (panel) {
+        if (appState.suctionNeed === 'yes') {
+          panel.classList.remove('is-hidden');
+        } else {
+          panel.classList.add('is-hidden');
+        }
+      }
+      updateReadinessUI();
+      persistAppState();
+    }
+
+    function toggleSuctionCheck(key, checked) {
+      appState.suctionChecks[key] = Boolean(checked);
+      updateReadinessUI();
+      persistAppState();
+    }
+
+    function updateReadinessUI() {
+      const dKeys = Object.keys(appState.dischargeChecks);
+      let dCount = 0;
+      dKeys.forEach(function (k) {
+        if (appState.dischargeChecks[k]) dCount += 1;
+        const el = document.getElementById('chk-' + k);
+        if (el) el.checked = Boolean(appState.dischargeChecks[k]);
+      });
+
+      const sKeys = Object.keys(appState.suctionChecks);
+      let sCount = 0;
+      sKeys.forEach(function (k) {
+        if (appState.suctionChecks[k]) sCount += 1;
+        const el = document.getElementById('chk-' + k);
+        if (el) el.checked = Boolean(appState.suctionChecks[k]);
+      });
+
+      const countEl = document.getElementById('readiness-count');
+      const suctionCountEl = document.getElementById('suction-count');
+      const barFill = document.getElementById('readiness-bar-fill');
+      const card = document.getElementById('readiness-summary-card');
+      const chip = document.getElementById('readiness-status-chip');
+      const guidance = document.getElementById('readiness-guidance');
+
+      if (countEl) countEl.textContent = String(dCount);
+      if (suctionCountEl) suctionCountEl.textContent = String(sCount);
+      if (barFill) {
+        const barWidth = Math.round((dCount / 7) * 600);
+        barFill.setAttribute('width', String(barWidth));
+        barFill.setAttribute('fill', dCount === 7 ? 'var(--tertiary)' : 'var(--primary)');
+      }
+
+      const suctionReady = appState.suctionNeed === 'no' || sCount === 5;
+
+      if (card && chip && guidance) {
+        if (dCount === 0 && appState.suctionNeed === 'no') {
+          card.setAttribute('data-status', 'warn');
+          chip.setAttribute('data-status', 'warn');
+          chip.textContent = `尚未開始檢核`;
+          guidance.textContent = `請依長輩實際病況逐項勾選下方條件。若尚未確認，可於查房時直接向醫師或護理師詢問。`;
+        } else if (dCount === 7 && suctionReady) {
+          card.setAttribute('data-status', 'ok');
+          chip.setAttribute('data-status', 'ok');
+          chip.textContent = `條件齊備，可討論出院`;
+          guidance.textContent = `七項出院穩定條件皆已確認${appState.suctionNeed === 'yes' ? '，且居家抽痰評估與操作訓練項目均已完成' : ''}。建議將這份檢核結果帶給主治醫師與護理團隊共同確認返家時程。`;
+        } else if (dCount === 7 && !suctionReady) {
+          card.setAttribute('data-status', 'warn');
+          chip.setAttribute('data-status', 'warn');
+          chip.textContent = `尚缺居家抽痰安全確認`;
+          guidance.textContent = `出院穩定條件已達 7 項，但因評估可能需要居家抽痰，請務必與醫療團隊完成剩餘 ${5 - sCount} 項專業評估與實作訓練，再安排返家。`;
+        } else {
+          card.setAttribute('data-status', 'info');
+          chip.setAttribute('data-status', 'info');
+          chip.textContent = `尚有 ${7 - dCount} 項出院條件待確認`;
+          guidance.textContent = `目前已確認 ${dCount} / 7 項出院穩定條件。建議將未勾選項目列為查房提問重點，確認長輩安全後再安排出院。`;
+        }
+      }
+    }
+
+    function resetReadinessChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = `重設檢核紀錄`;
+
+      Object.keys(appState.dischargeChecks).forEach(function (k) {
+        appState.dischargeChecks[k] = false;
+      });
+      Object.keys(appState.suctionChecks).forEach(function (k) {
+        appState.suctionChecks[k] = false;
+      });
+      setSuctionNeed('no');
+      updateReadinessUI();
+      persistAppState();
+    }
+
+    function exportReadinessSummary() {
+      const dischargeLabels = {
+        d1: `1. 呼吸狀況穩定`,
+        d2: `2. 血氧狀況符合醫師設定的安全目標`,
+        d3: `3. 感染情況改善`,
+        d4: `4. 能依照醫囑接受後續治療`,
+        d5: `5. 飲食、吞嚥及水分攝取狀況可接受`,
+        d6: `6. 家屬有能力提供必要照護`,
+        d7: `7. 已安排適當的門診追蹤及緊急就醫計畫`
+      };
+      const suctionLabels = {
+        s1: `確認是否真的需要抽痰`,
+        s2: `明確區分處置方式（口腔／氣切等）`,
+        s3: `家屬具備安全操作能力與實作訓練`,
+        s4: `評估是否需要居家護理服務`,
+        s5: `熟知缺氧、出血或呼吸困難應變流程`
+      };
+
+      const lines = [
+        `【肺炎出院與居家照護準備度檢核紀錄】`,
+        `----------------------------------------`,
+        `一、出院討論七項條件：`
+      ];
+
+      Object.keys(dischargeLabels).forEach(function (k) {
+        const mark = appState.dischargeChecks[k] ? `[已完成]` : `[待確認]`;
+        lines.push(`${mark} ${dischargeLabels[k]}`);
+      });
+
+      lines.push(``);
+      lines.push(`二、居家抽痰需求評估：${appState.suctionNeed === 'yes' ? '醫療團隊評估可能需要居家抽痰' : '能自行咳痰，目前不需居家抽痰'}`);
+
+      if (appState.suctionNeed === 'yes') {
+        Object.keys(suctionLabels).forEach(function (k) {
+          const mark = appState.suctionChecks[k] ? `[已完成]` : `[待確認]`;
+          lines.push(`${mark} ${suctionLabels[k]}`);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`提醒：若返家後出現呼吸明顯困難、嘴唇發紫、意識不清、血氧驟降或胸痛惡化，請立即撥打 119 就醫。`);
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `pneumonia_home_care_checklist.txt`
+        });
+      }
+      const note = document.getElementById('save-status-note');
+      if (note) note.textContent = `已產生檢核紀錄檔案`;
+    }
+
+    async function persistAppState() {
+      const note = document.getElementById('save-status-note');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (note) note.textContent = `檢核進度已自動保存`;
+        } catch (err) {
+          if (note) note.textContent = `目前為預覽模式`;
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.simMode && LUNG_SIM_STATES[saved.simMode]) {
+        appState.simMode = saved.simMode;
+      }
+      if (saved.dischargeChecks && typeof saved.dischargeChecks === 'object') {
+        Object.keys(appState.dischargeChecks).forEach(function (k) {
+          appState.dischargeChecks[k] = Boolean(saved.dischargeChecks[k]);
+        });
+      }
+      if (saved.suctionNeed === 'yes' || saved.suctionNeed === 'no') {
+        appState.suctionNeed = saved.suctionNeed;
+      }
+      if (saved.suctionChecks && typeof saved.suctionChecks === 'object') {
+        Object.keys(appState.suctionChecks).forEach(function (k) {
+          appState.suctionChecks[k] = Boolean(saved.suctionChecks[k]);
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        } catch (err) {
+          // Graceful fallback to default state
+        }
+      }
+
+      setLungSim(appState.simMode);
+      setSuctionNeed(appState.suctionNeed);
+      updateReadinessUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
