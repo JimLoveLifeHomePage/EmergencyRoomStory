@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>腦袋大塞車，別再盲目派拖吊車了｜動態腦部電腦斷層血管攝影 Dynamic CTA 衛教圖解</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Non-Latin Traditional Chinese first) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --tab-underline: 3px solid var(--primary);
+      --focus-ring: 3px solid var(--focus);
+
+      /* Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Vitals Top Bar */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .prose {
+      max-width: 64ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section pacing */
+    .band-wash {
+      background-color: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .band-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Status cards & chips (Vitals Treatments 1 & 4) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+
+    .callout {
+      background: var(--primary-container);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: color-mix(in srgb, var(--data-3) 14%, var(--background));
+      color: var(--on-surface);
+    }
+
+    /* Pillar summary grid */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pillar-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .pillar-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Story Opening Grid */
+    .story-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .timeline-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .step-badge {
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-badge[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--error);
+    }
+    .step-badge[data-status="ok"] {
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-toggle {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-toggle:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-toggle[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Simulator Workspace */
+    .sim-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+    }
+
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--card-border);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .sim-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      align-items: start;
+    }
+
+    .viz-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .time-readout {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .vessel-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 290px;
+    }
+
+    .scrubber-bar {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .phase-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .curve-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .curve-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 150px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-teal { background: var(--data-1); }
+    .swatch-green { background: var(--data-2); }
+    .swatch-amber { background: var(--data-3); }
+    .swatch-red { background: var(--error); }
+
+    /* Section 3: Penumbra & Workflow Comparison */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .penumbra-diagram-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .penumbra-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 220px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .compare-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 4: FAST & Interactive Triage Scenarios */
+    .fast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .fast-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .fast-card:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .fast-card[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .fast-letter {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .quiz-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .option-btn.is-correct {
+      background: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .option-btn.is-wrong {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Hashtags & Footer */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .hashtag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .inline-feedback {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* SVG token classes */
+    .svg-bg-wash { fill: var(--surface-container-low); }
+    .svg-card-fill { fill: var(--background); }
+    .svg-vessel-wall { fill: none; stroke: var(--outline-variant); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-vessel-lumen { fill: none; stroke: var(--background); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-collateral-wall { fill: none; stroke: var(--outline-variant); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 6; }
+    .svg-flow-main { fill: none; stroke: var(--data-1); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-flow-collateral { fill: none; stroke: var(--data-2); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-flow-delayed { fill: none; stroke: var(--data-3); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-clot { fill: var(--error); }
+    .svg-text-main { fill: var(--on-surface); font-family: var(--font-label); font-size: 12px; font-weight: 700; }
+    .svg-text-sub { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+    .svg-text-alert { fill: var(--error); font-family: var(--font-label); font-size: 12px; font-weight: 700; }
+    .svg-text-ok { fill: var(--secondary); font-family: var(--font-label); font-size: 12px; font-weight: 700; }
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-range-band { fill: var(--tertiary); fill-opacity: 0.12; stroke: none; }
+    .svg-marker-line { stroke: var(--on-surface); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries & mobile breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .sim-toolbar { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 820px) {
+      .story-split,
+      .sim-body,
+      .evidence-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-lg);
+      }
+      .band-wash {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .scrubber-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- SECTION 1: Hero & Opening Story -->
+    <div class="page-grid">
+      <header class="section-block">
+        <p class="kicker">
+          <i data-lucide="activity" aria-hidden="true" width="16" height="16"></i>
+          急性缺血性腦中風衛教圖解 · 動態腦部血管攝影
+        </p>
+        <h1 class="title">腦袋大塞車，別再盲目派拖吊車了</h1>
+        <p class="lede">
+          從公園棋局的突發中風出發，帶你直擊急診室裡的「即時路況 Google Maps」——動態腦部電腦斷層血管攝影（Dynamic CTA / 4D CTA），看懂醫療團隊如何精準評估側枝循環並搶救大腦黃金時間。
+        </p>
+      </header>
+
+      <!-- 3 Key Clinical Takeaways -->
+      <section aria-label="核心衛教重點總覽" class="card-grid-3">
+        <article class="status-card" data-status="info">
+          <div class="pillar-label">掃描技術革新</div>
+          <div class="pillar-value">4D 動態多相位</div>
+          <p class="muted-note">不只是拍一張靜態照片，而是連續捕捉顯影劑從動脈期到靜脈期的「流動電影」。</p>
+        </article>
+        <article class="status-card" data-status="ok">
+          <div class="pillar-label">關鍵決策指標</div>
+          <div class="pillar-value">側枝循環繞道</div>
+          <p class="muted-note">準確判讀替代道路的快慢與豐富度，幫醫師選出最有機會從動脈取栓獲益的病人。</p>
+        </article>
+        <article class="status-card" data-status="alert">
+          <div class="pillar-label">民眾行動口訣</div>
+          <div class="pillar-value">FAST ＋ 119</div>
+          <p class="muted-note">時間就是大腦（Time is Brain）。記住「微笑、舉手、說你好」，異常立刻撥打 119。</p>
+        </article>
+      </section>
+
+      <!-- Opening Story & Clinical Metaphor -->
+      <section class="story-split reveal" aria-labelledby="story-heading">
+        <div class="status-card" data-status="warn">
+          <span class="chip" data-status="warn">急診現場故事</span>
+          <h2 id="story-heading" class="sub-heading" style="margin-top: var(--space-sm);">棋局中途的突發警報：手中的「車」掉進茶杯</h2>
+          <p class="prose">
+            阿伯那天在公園下象棋，下到一半突然眼神放空，右手一軟，手中的「車」直接掉進旁邊的茶杯裡。旁邊的阿嬤嚇到急喊：「快叫救護車！阿伯中風了！」
+          </p>
+          <p class="prose">
+            救護車一路鳴笛飆進急診室。腦中風搶救是一場<strong>「時間就是大腦（Time is Brain）」</strong>的馬拉松。以前遇到大血管塞住的急性缺血性中風，醫療團隊就像在沒有導航的深夜裡派拖吊車（動脈內取栓／溶栓術 IA thrombolysis / thrombectomy）去救人——只知道前面塞車了，卻看不清塞多長、有沒有替代道路，或血流到底有沒有繞過去。
+          </p>
+        </div>
+
+        <div class="status-card" data-status="info">
+          <span class="chip" data-status="info">血管裡的即時導航</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">從「盲目拖吊」到「即時路況圖」</h3>
+          <ol class="timeline-list" style="margin-top: var(--space-md);">
+            <li class="timeline-item">
+              <span class="step-badge" data-status="alert">1</span>
+              <div>
+                <strong>塞車發生（LVO 大血管阻塞）</strong>
+                <p class="muted-note">左邊大腦中動脈被血栓堵住，主幹道交通中斷。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="step-badge">2</span>
+              <div>
+                <strong>啟動 4D CTA（高畫質行車紀錄器）</strong>
+                <p class="muted-note">短短數十秒內，顯影劑如裝上 GPS 的跑車跑遍大腦血管。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="step-badge" data-status="ok">3</span>
+              <div>
+                <strong>精準救援（神經介入科取栓）</strong>
+                <p class="muted-note">確認旁邊「小巷子（側枝循環）」血流有繞道、腦細胞還有救，拖吊車團隊立刻出發通血管。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 2: Interactive Dynamic CTA Simulator -->
+    <section class="band-wash" aria-labelledby="sim-heading">
+      <div class="band-inner section-block">
+        <div>
+          <p class="kicker">
+            <i data-lucide="scan-line" aria-hidden="true" width="16" height="16"></i>
+            互動模擬比較 · 單相靜態 CTA vs. 動態 4D CTA
+          </p>
+          <h2 id="sim-heading" class="section-heading">不只是拍照，而是看「電影」：為什麼動態 CTA 能看穿替代道路？</h2>
+          <p class="prose">
+            傳統的單相 CTA 就像只拍一張靜態照片。如果拍照的瞬間顯影劑還沒透過「側枝循環」繞到阻塞點後方，影像上會是一片空白，可能讓人誤判「血管完全死掉、沒有側枝循環」。切換下方模式並拖動時間軸，親自比較兩種檢查看到的腦血管路況差異。
+          </p>
+        </div>
+
+        <div class="sim-panel card-wrapper">
+          <div class="sim-toolbar">
+            <div class="control-group" role="group" aria-label="掃描模式選擇">
+              <span class="control-label">檢查模式：</span>
+              <button type="button" class="btn btn-toggle" id="btn-mode-single" aria-pressed="false" onclick="setScanMode('single')">
+                傳統單相 CTA（靜態照片）
+              </button>
+              <button type="button" class="btn btn-toggle" id="btn-mode-dynamic" aria-pressed="true" onclick="setScanMode('dynamic')">
+                動態 4D CTA（即時路況電影）
+              </button>
+            </div>
+            <div class="control-group" role="group" aria-label="側枝循環情境">
+              <span class="control-label">個案路況：</span>
+              <button type="button" class="btn btn-toggle" id="btn-case-good" aria-pressed="true" onclick="setCollateralCase('good')">
+                小巷子給力（良好側枝）
+              </button>
+              <button type="button" class="btn btn-toggle" id="btn-case-poor" aria-pressed="false" onclick="setCollateralCase('poor')">
+                替代道受阻（側枝稀疏）
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <!-- Left: Interactive Vessel Schematic & Scrubber -->
+            <div class="viz-stage">
+              <div class="viz-header">
+                <span class="chip" id="phase-chip" data-status="info">動脈早期 · 顯影劑進入主幹</span>
+                <span class="time-readout" id="time-readout">掃描時間：10 秒</span>
+              </div>
+
+              <svg class="vessel-svg" viewBox="0 0 600 330" role="img" aria-label="左大腦中動脈阻塞與側枝循環血流動態示意圖">
+                <!-- Background brain silhouette -->
+                <path d="M 110 275 C 70 250, 55 180, 80 120 C 105 60, 185 30, 285 35 C 395 40, 495 85, 515 160 C 530 225, 480 280, 390 285 C 310 290, 240 270, 195 278 Z" class="svg-card-fill" stroke="var(--outline-variant)" stroke-width="2" />
+
+                <!-- Reference labels -->
+                <text x="86" y="308" class="svg-text-sub">內頸動脈入口 (ICA)</text>
+                <text x="235" y="138" class="svg-text-alert">左大腦中動脈阻塞點 (M1 Clot)</text>
+                <text x="230" y="64" class="svg-text-ok">側枝循環替代小巷 (Collaterals)</text>
+                <text x="410" y="218" class="svg-text-main">遠端大腦灌流區</text>
+
+                <!-- Vessel Walls (Base Anatomy) -->
+                <!-- Main ICA to MCA -->
+                <path d="M 120 285 L 145 190 L 250 175 L 330 175 L 445 165 L 485 130" class="svg-vessel-wall" />
+                <path d="M 445 165 L 490 198" class="svg-vessel-wall" />
+                <path d="M 120 285 L 145 190 L 250 175 L 330 175 L 445 165 L 485 130" class="svg-vessel-lumen" />
+                <path d="M 445 165 L 490 198" class="svg-vessel-lumen" />
+
+                <!-- ACA + Collateral loop ("小巷子") -->
+                <path d="M 145 190 C 155 110, 220 78, 305 80 C 385 82, 435 110, 445 165" class="svg-collateral-wall" />
+                <!-- Secondary lower collateral -->
+                <path d="M 145 190 C 165 245, 255 255, 345 245 C 405 238, 430 205, 445 165" class="svg-collateral-wall" />
+
+                <!-- Dynamic Flow Layers controlled by JS -->
+                <!-- 1. Proximal main trunk flow (up to clot) -->
+                <path id="flow-proximal" d="M 120 285 L 145 190 L 246 175" class="svg-flow-main" stroke-dasharray="260" stroke-dashoffset="0" />
+
+                <!-- 2. Collateral top loop -->
+                <path id="flow-coll-top" d="M 145 190 C 155 110, 220 78, 305 80 C 385 82, 435 110, 445 165" class="svg-flow-collateral" stroke-dasharray="380" stroke-dashoffset="380" />
+
+                <!-- 3. Collateral bottom loop -->
+                <path id="flow-coll-bot" d="M 145 190 C 165 245, 255 255, 345 245 C 405 238, 430 205, 445 165" class="svg-flow-collateral" stroke-dasharray="360" stroke-dashoffset="360" />
+
+                <!-- 4. Distal retrograde/delayed filling beyond clot -->
+                <path id="flow-distal-a" d="M 445 165 L 485 130" class="svg-flow-collateral" stroke-dasharray="60" stroke-dashoffset="60" />
+                <path id="flow-distal-b" d="M 445 165 L 490 198" class="svg-flow-collateral" stroke-dasharray="60" stroke-dashoffset="60" />
+                <path id="flow-distal-back" d="M 445 165 L 335 175" class="svg-flow-delayed" stroke-dasharray="120" stroke-dashoffset="120" />
+
+                <!-- Clot Marker -->
+                <rect x="252" y="164" width="38" height="22" rx="8" class="svg-clot" />
+                <line x1="271" y1="156" x2="271" y2="144" class="svg-marker-line" />
+
+                <!-- Snapshot camera overlay indicator for Single-Phase mode -->
+                <g id="snapshot-badge" opacity="0">
+                  <rect x="18" y="16" width="212" height="32" rx="6" fill="var(--error)" />
+                  <text x="30" y="36" fill="var(--on-error)" font-family="var(--font-label)" font-size="12" font-weight="700">單相靜態快照：畫面凍結於第 10 秒</text>
+                </g>
+              </svg>
+
+              <div class="scrubber-bar">
+                <button type="button" class="btn btn-primary" id="btn-play-sim" onclick="togglePlayback()">
+                  <i data-lucide="play" aria-hidden="true" width="16" height="16"></i>
+                  <span id="play-btn-text">播放動態影像</span>
+                </button>
+
+                <div class="slider-field">
+                  <label for="time-slider">
+                    <span>顯影劑掃描時間軸（拖動觀察各相位變化）</span>
+                    <span id="slider-sec-label">10 秒</span>
+                  </label>
+                  <input type="range" id="time-slider" min="0" max="32" step="1" value="10" oninput="onSliderInput(this.value)">
+                  <div class="phase-ticks" aria-hidden="true">
+                    <span>0s 注入</span>
+                    <span>10s 動脈期（單相拍照點）</span>
+                    <span>20s 側枝繞道抵達</span>
+                    <span>32s 靜脈排空</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Time-Attenuation Curve & Clinical Verdict -->
+            <div class="sim-sidebar">
+              <div class="status-card" id="verdict-card" data-status="info">
+                <div class="pillar-label">螢幕即時判讀結果</div>
+                <h3 class="sub-heading" id="verdict-title">單相 CTA 警告：阻塞點後方幾乎全暗</h3>
+                <p class="muted-note" id="verdict-desc">
+                  第 10 秒拍照瞬間，顯影劑才剛卡在左大腦中動脈阻塞點，尚未繞過側枝循環小巷。若只憑這張靜態照片，極可能誤判「遠端完全無血流、沒有側枝循環」。
+                </p>
+              </div>
+
+              <div class="curve-card">
+                <h3 class="sub-heading" style="font-size: 1rem;">顯影劑濃度時間曲線（Time-Attenuation Curve）</h3>
+                <p class="muted-note" style="font-size: 0.8125rem; margin-bottom: var(--space-sm);">
+                  比較「主幹動脈」與「側枝繞道遠端」在不同秒數的顯影亮度
+                </p>
+
+                <svg class="curve-svg" viewBox="0 0 360 175" role="img" aria-label="顯影劑時間濃度曲線圖">
+                  <!-- Target arrival window band (Vitals Treatment 5) -->
+                  <rect x="145" y="15" width="110" height="125" class="svg-range-band" />
+                  <text x="150" y="29" class="svg-text-ok">側枝繞道黃金偵測窗</text>
+
+                  <!-- Gridlines -->
+                  <line x1="35" y1="45" x2="345" y2="45" class="svg-gridline" />
+                  <line x1="35" y1="92" x2="345" y2="92" class="svg-gridline" />
+                  <line x1="35" y1="140" x2="345" y2="140" stroke="var(--on-surface)" stroke-width="1" />
+
+                  <!-- Y/X labels -->
+                  <text x="6" y="49" class="svg-text-sub">高</text>
+                  <text x="6" y="96" class="svg-text-sub">中</text>
+                  <text x="6" y="143" class="svg-text-sub">0</text>
+                  <text x="35" y="160" class="svg-text-sub">0s</text>
+                  <text x="122" y="160" class="svg-text-sub">10s</text>
+                  <text x="218" y="160" class="svg-text-sub">20s</text>
+                  <text x="318" y="160" class="svg-text-sub">32s</text>
+
+                  <!-- Main arterial curve (peaks early around 10s) -->
+                  <path d="M 35 138 C 75 138, 100 32, 132 32 C 165 32, 200 112, 340 135" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" />
+
+                  <!-- Collateral curve (changes with good vs poor) -->
+                  <path id="curve-collateral" d="M 35 139 C 110 139, 155 128, 205 56 C 245 48, 285 95, 340 132" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linecap="round" />
+
+                  <!-- Current scan time vertical cursor -->
+                  <line id="curve-cursor" x1="132" y1="15" x2="132" y2="140" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 3" />
+                  <circle id="curve-dot-main" cx="132" cy="32" r="4.5" fill="var(--data-1)" />
+                  <circle id="curve-dot-coll" cx="132" cy="130" r="4.5" fill="var(--data-2)" />
+                </svg>
+
+                <div class="legend-row">
+                  <span class="legend-item"><span class="legend-swatch swatch-teal"></span>正常主幹動脈峰期</span>
+                  <span class="legend-item"><span class="legend-swatch swatch-green"></span>側枝循環延遲峰期</span>
+                  <span class="legend-item"><span class="legend-swatch swatch-red"></span>目前掃描時間點</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Evidence-Based Medicine (Collaterals, Penumbra & Workflow) -->
+    <section class="page-grid" aria-labelledby="evidence-heading">
+      <div class="section-block reveal">
+        <div>
+          <p class="kicker">
+            <i data-lucide="microscope" aria-hidden="true" width="16" height="16"></i>
+            衛教小教室 · 實證醫學三大價值
+          </p>
+          <h2 id="evidence-heading" class="section-heading">一次掃描取得雙重情報，縮短急診到打通血管的每分每秒</h2>
+          <p class="prose">
+            在醫學實證上，急性缺血性腦中風（AIS）若屬於大血管阻塞（LVO），進行<strong>動脈內血栓溶解／取栓術（IA thrombolysis / mechanical thrombectomy）</strong>是目前恢復血流、降低失能率最關鍵的治療。參考 <em>Radiology</em> 與 <em>Stroke</em> 等權威期刊及 AHA/ASA 臨床指引，Dynamic CTA 帶來三項決定性的臨床優勢：
+          </p>
+        </div>
+
+        <div class="evidence-grid">
+          <!-- Interactive Penumbra vs Collateral Explorer -->
+          <div class="penumbra-diagram-wrap">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <h3 class="sub-heading" style="margin: 0;">大腦缺血半暗帶（Penumbra）搶救空間示意</h3>
+              <div class="control-group" role="group" aria-label="切換側枝循環狀態檢視半暗帶">
+                <button type="button" class="btn btn-toggle" id="btn-pen-good" aria-pressed="true" onclick="setPenumbraMode('good')" style="min-height: 44px; padding: var(--space-xs) var(--space-md); font-size: 0.875rem;">側枝豐富</button>
+                <button type="button" class="btn btn-toggle" id="btn-pen-poor" aria-pressed="false" onclick="setPenumbraMode('poor')" style="min-height: 44px; padding: var(--space-xs) var(--space-md); font-size: 0.875rem;">側枝不良</button>
+              </div>
+            </div>
+
+            <svg class="penumbra-svg" viewBox="0 0 460 220" role="img" aria-label="核心梗塞區與可搶救缺血半暗帶比例示意圖">
+              <!-- Outer salvageable brain territory -->
+              <ellipse cx="230" cy="110" rx="185" ry="90" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" />
+
+              <!-- Penumbra (Salvageable zone) -->
+              <ellipse id="svg-penumbra-zone" cx="230" cy="110" rx="150" ry="74" fill="color-mix(in srgb, var(--tertiary) 18%, var(--background))" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" />
+
+              <!-- Core Infarct (Already damaged) -->
+              <ellipse id="svg-core-zone" cx="195" cy="115" rx="44" ry="30" fill="color-mix(in srgb, var(--error) 22%, var(--background))" stroke="var(--error)" stroke-width="2" />
+
+              <!-- Labels -->
+              <text id="pen-core-label" x="195" y="119" text-anchor="middle" class="svg-text-alert">核心梗塞區</text>
+              <text id="pen-zone-label" x="310" y="95" text-anchor="middle" class="svg-text-ok">缺血半暗帶 (Penumbra)</text>
+              <text id="pen-sub-label" x="310" y="113" text-anchor="middle" class="svg-text-sub">側枝循環撐住的可搶救組織</text>
+            </svg>
+
+            <div class="callout" id="penumbra-callout" style="margin-top: var(--space-md);">
+              <strong id="penumbra-callout-title">側枝循環豐富：可搶救範圍大，取栓手術獲益高</strong>
+              <p id="penumbra-callout-body" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">
+                良好的側枝循環能延緩核心梗塞擴大，為神經介入科爭取足夠時間進行動脈取栓術，同時降低打通血管後發生不必要出血的風險。
+              </p>
+            </div>
+          </div>
+
+          <!-- Comparison Table: Single CTA vs Dynamic CTA + CTP -->
+          <div>
+            <table class="compare-table" aria-label="傳統評估與動態 4D CTA 評估比較表">
+              <thead>
+                <tr>
+                  <th scope="col">急診評估面向</th>
+                  <th scope="col">傳統單相 CTA</th>
+                  <th scope="col">Dynamic CTA（4D CTA）＋ CTP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>影像呈現方式</strong></td>
+                  <td>單一時間點的靜態切片照片</td>
+                  <td><span class="chip" data-status="info">連續多相位</span> 動脈期至靜脈期動態血流</td>
+                </tr>
+                <tr>
+                  <td><strong>側枝循環判讀</strong></td>
+                  <td>若延遲顯影，容易誤判無側枝循環</td>
+                  <td><span class="chip" data-status="ok">精準量化</span> 評估側枝繞道的快慢與豐富度</td>
+                </tr>
+                <tr>
+                  <td><strong>腦組織存活資訊</strong></td>
+                  <td>需另行安排檢查才能完整評估</td>
+                  <td>結合腦部灌注影像（CTP），同一次掃描定位阻塞點與缺血半暗帶</td>
+                </tr>
+                <tr>
+                  <td><strong>救援時效影響</strong></td>
+                  <td>影像判讀資訊有限，決策較耗時</td>
+                  <td>大幅縮短從進急診到打通血管的時間（Door-to-Puncture time）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FAST Recognition & Scenario Drills -->
+    <section class="band-wash" aria-labelledby="fast-heading">
+      <div class="band-inner section-block reveal">
+        <div>
+          <p class="kicker">
+            <i data-lucide="phone-call" aria-hidden="true" width="16" height="16"></i>
+            民眾救命第一步 · FAST 辨識與急診應變
+          </p>
+          <h2 id="fast-heading" class="section-heading">醫療科技再進步，第一步仍靠「微笑、舉手、說你好」＋ 119</h2>
+          <p class="prose">
+            雖然動態電腦斷層與動脈取栓越來越像科幻電影，但能否趕上黃金救援時間，最關鍵的起點永遠在你我身邊。點擊下方四張口訣卡檢查中風警訊，並試試看遇到突發狀況該怎麼做。
+          </p>
+        </div>
+
+        <!-- Interactive FAST Cards -->
+        <div class="fast-grid" role="group" aria-label="FAST 中風辨識口訣互動卡">
+          <button type="button" class="fast-card" aria-pressed="true" onclick="selectFastCard(this, 'F')">
+            <div class="fast-letter">F</div>
+            <h3 class="sub-heading">Face · 微笑</h3>
+            <p class="muted-note">請對方露齒微笑，觀察左右嘴角與臉部表情是否對稱、有無單側下垂。</p>
+          </button>
+          <button type="button" class="fast-card" aria-pressed="false" onclick="selectFastCard(this, 'A')">
+            <div class="fast-letter">A</div>
+            <h3 class="sub-heading">Arm · 舉手</h3>
+            <p class="muted-note">請對方閉眼平舉雙臂 10 秒，觀察單側手臂是否無力下垂（如拿棋子突然掉落）。</p>
+          </button>
+          <button type="button" class="fast-card" aria-pressed="false" onclick="selectFastCard(this, 'S')">
+            <div class="fast-letter">S</div>
+            <h3 class="sub-heading">Speech · 說你好</h3>
+            <p class="muted-note">請對方說一句簡單的話（例如「你好」），確認是否含糊不清、大舌頭或無法表達。</p>
+          </button>
+          <button type="button" class="fast-card" aria-pressed="false" onclick="selectFastCard(this, 'T')">
+            <div class="fast-letter">T</div>
+            <h3 class="sub-heading">Time · 搶時間</h3>
+            <p class="muted-note">只要出現任一異常，記下發作時間點，立刻撥打 <strong>119</strong> 送往具中風急救能力的醫院。</p>
+          </button>
+        </div>
+
+        <div class="status-card" id="fast-detail-card" data-status="info">
+          <strong id="fast-detail-title">F（Face 微笑觀察重點）</strong>
+          <p id="fast-detail-body" class="muted-note" style="margin-top: var(--space-xs);">
+            中風影響大腦控制臉部肌肉的區域時，患者笑起來常出現「半邊嘴角上揚、另一邊不動」的不對稱情形。即使只有臉部歪斜，也符合緊急送醫警訊。
+          </p>
+        </div>
+
+        <!-- Interactive Scenario Triage Quiz -->
+        <div class="quiz-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3 class="sub-heading" style="margin: 0;">突發狀況演練：如果是你或家人遇到，該怎麼辦？</h3>
+            <span class="chip" id="quiz-score-chip" data-status="info">已完成演練：0 / 3 題</span>
+          </div>
+
+          <div class="quiz-tabs" role="tablist" aria-label="情境題選擇">
+            <button type="button" class="tab-btn" role="tab" id="tab-q0" aria-selected="true" onclick="loadScenario(0)">情境一：公園下棋突然手軟</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-q1" aria-selected="false" onclick="loadScenario(1)">情境二：講話變慢想先睡一覺</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-q2" aria-selected="false" onclick="loadScenario(2)">情境三：親友拿出偏方藥丸</button>
+          </div>
+
+          <div id="quiz-content">
+            <p class="prose" id="quiz-prompt" style="font-weight: 700;"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="status-card" id="quiz-feedback" style="display: none; margin-top: var(--space-md);" data-status="info">
+              <strong id="quiz-feedback-title"></strong>
+              <p id="quiz-feedback-body" class="muted-note" style="margin-top: var(--space-xs);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Physician Warm Reminder, Sources & Hashtags -->
+    <footer class="page-grid" style="padding-top: var(--space-xl); padding-bottom: var(--space-2xl);">
+      <div class="section-block">
+        <div class="status-card" data-status="ok">
+          <span class="chip">醫師暖心提醒</span>
+          <h2 class="sub-heading" style="margin-top: var(--space-sm);">把黃金時間留給醫療團隊，我們一起守護你和家人的大腦健康</h2>
+          <p class="prose">
+            一旦發現疑似中風症狀，請<strong>立刻撥打 119</strong>，千萬不要先回家睡一覺觀察，也不要服用來路不明的偏方或任意吞服藥物（以免影響後續檢查或增加風險）。及早抵達急診，醫療團隊就能運用 Dynamic CTA 與神經介入取栓術，為大腦搶回最多功能。
+          </p>
+          <p class="muted-note" style="margin-top: var(--space-md);">
+            <strong>資料來源與醫學實證參考：</strong>本文衛教資訊參考自美國心臟協會／美國中風協會（AHA/ASA）急性缺血性腦中風臨床指引，以及 <em>Radiology</em>、<em>Stroke</em> 等神經放射與腦中風醫學期刊關於動態腦部電腦斷層血管攝影（Dynamic CTA / 4D CTA）與側枝循環評估之實證文獻。
+          </p>
+        </div>
+
+        <section aria-labelledby="tags-heading" class="status-card" data-status="info">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <h3 id="tags-heading" class="sub-heading" style="margin: 0;">衛教主題關鍵字（20 組專業 Hashtag 索引）</h3>
+              <p class="muted-note">整理自衛教貼文核心關鍵字，方便社群分享與衛教資料檢索。</p>
+            </div>
+            <div class="copy-row">
+              <button type="button" class="btn btn-secondary" onclick="copyAllHashtags()">
+                <i data-lucide="copy" aria-hidden="true" width="16" height="16"></i>
+                複製全部 20 個關鍵字
+              </button>
+              <span class="inline-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="tag-cloud" id="tag-cloud"></div>
+        </section>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // State
+    let scanMode = 'single'; // 'single' | 'dynamic'
+    let collateralCase = 'good'; // 'good' | 'poor'
+    let currentTime = 10; // 0..32 seconds
+    let isPlaying = false;
+    let playTimer = null;
+
+    let currentScenarioIdx = 0;
+    const completedScenarios = {};
+
+    const fastDetails = {
+      F: {
+        title: `F（Face 微笑觀察重點）`,
+        body: `中風影響大腦控制臉部肌肉的區域時，患者笑起來常出現「半邊嘴角上揚、另一邊不動」的不對稱情形。即使只有臉部歪斜，也符合緊急送醫警訊。`
+      },
+      A: {
+        title: `A（Arm 舉手觀察重點）`,
+        body: `就像故事中的阿伯下象棋時右手突然一軟、棋子掉落茶杯。請對方平舉雙手約 10 秒，若其中一隻手不自主往下墜落，代表單側肢體出現急性無力。`
+      },
+      S: {
+        title: `S（Speech 說你好觀察重點）`,
+        body: `請對方複誦一句簡單問候語。如果突然大舌頭、講話含糊不清、聽不懂別人說話或無法回答問題，都是語言中樞缺血的重要徵兆。`
+      },
+      T: {
+        title: `T（Time 搶時間與紀錄發作時刻）`,
+        body: `記下「最後一次看到正常」或症狀發作的精準時間，並立刻撥打 119 由救護車送醫。救護人員能提前通報急診室啟動中風綠色通道，縮短後續檢查與取栓時間。`
+      }
+    };
+
+    const scenarios = [
+      {
+        prompt: `情境一：長輩在公園下象棋，突然右手無力讓棋子掉進茶杯，臉部也微微歪斜，但本人說「沒事啦休息一下就好」。此時應該怎麼做？`,
+        options: [
+          {
+            label: `先扶到涼亭坐著喝熱茶，等半小時沒好再去診所`,
+            correct: false,
+            feedback: `黃金救援時間正在流失！大血管阻塞時，每延誤一分鐘都可能造成大量腦細胞受損，不應等待觀察或先去一般診所。`
+          },
+          {
+            label: `立即記下發作時間並撥打 119，請救護車送往具急性中風處置能力的醫院`,
+            correct: true,
+            feedback: `正確處置！單側手軟與嘴角歪斜符合 FAST 警訊，由 119 送醫可讓急診團隊提前準備電腦斷層（包含 Dynamic CTA）與神經介入取栓評估。`
+          },
+          {
+            label: `自己開車慢慢送去醫院，避免救護車鳴笛太張揚`,
+            correct: false,
+            feedback: `自行開車缺乏院前通報機制，且路上塞車或突發意識惡化都極具風險，撥打 119 才是最快最安全的做法。`
+          }
+        ]
+      },
+      {
+        prompt: `情境二：家人晚上看電視時突然說話大舌頭、反應變慢，但沒有喊痛。家人想說「可能是太累了，先去睡一覺明天再看」，這樣安全嗎？`,
+        options: [
+          {
+            label: `不安全！睡眠會掩蓋症狀惡化，且可能直接錯過取栓與溶栓的黃金時間，應立刻就醫`,
+            correct: true,
+            feedback: `完全正確！急性腦中風通常不會劇烈頭痛，反而容易被誤認成疲勞。「睡一覺看看」是最常見的延誤原因，務必立刻撥打 119。`
+          },
+          {
+            label: `只要量血壓沒超過 180，先睡到天亮再掛門診即可`,
+            correct: false,
+            feedback: `血壓數值不能用來排除腦中風！說話不清（S）已明確構成中風警訊，拖到隔天可能讓原本可搶救的缺血半暗帶變成不可逆梗塞。`
+          }
+        ]
+      },
+      {
+        prompt: `情境三：等待救護車期間，熱心鄰居拿出自稱「能通血路」的不明藥丸或偏方，要病人先配水吞下去，該如何回應？`,
+        options: [
+          {
+            label: `先吞一顆再說，有吃有保庇`,
+            correct: false,
+            feedback: `非常危險！中風患者常伴隨吞嚥困難，強行餵藥容易嗆咳吸入肺部；且來路不明的成分可能影響凝血功能，干擾急診後續治療。`
+          },
+          {
+            label: `婉拒所有偏方並保持病人呼吸暢通，等待 119 救護人員接手`,
+            correct: true,
+            feedback: `正確觀念！急性中風切勿自行服藥或吃偏方，維持側躺或安全姿勢、禁止進食喝水、把完整治療交給急診與神經介入團隊才是正解。`
+          }
+        ]
+      }
+    ];
+
+    const hashtags = [
+      `#腦中風`, `#急性缺血性腦中風`, `#DynamicCTA`, `#動態腦部電腦斷層血管攝影`,
+      `#4DCTA`, `#動脈內溶栓`, `#動脈取栓術`, `#IAThrombolysis`,
+      `#時間就是大腦`, `#TimeIsBrain`, `#側枝循環`, `#黃金救援時間`,
+      `#急診室日常`, `#神經放射科`, `#神經介入治療`, `#中風衛教`,
+      `#FAST口訣`, `#醫學科普`, `#大腦健康`, `#健康知識`
+    ];
+
+    function setScanMode(mode) {
+      scanMode = mode;
+      const btnSingle = document.getElementById('btn-mode-single');
+      const btnDyn = document.getElementById('btn-mode-dynamic');
+      if (btnSingle) btnSingle.setAttribute('aria-pressed', mode === 'single' ? 'true' : 'false');
+      if (btnDyn) btnDyn.setAttribute('aria-pressed', mode === 'dynamic' ? 'true' : 'false');
+
+      if (mode === 'single') {
+        stopPlayback();
+        currentTime = 10;
+        const slider = document.getElementById('time-slider');
+        if (slider) slider.value = '10';
+      }
+      renderSimulation();
+    }
+
+    function setCollateralCase(caseType) {
+      collateralCase = caseType;
+      const btnGood = document.getElementById('btn-case-good');
+      const btnPoor = document.getElementById('btn-case-poor');
+      if (btnGood) btnGood.setAttribute('aria-pressed', caseType === 'good' ? 'true' : 'false');
+      if (btnPoor) btnPoor.setAttribute('aria-pressed', caseType === 'poor' ? 'true' : 'false');
+
+      if (scanMode === 'dynamic' && currentTime < 14) {
+        currentTime = 20;
+        const slider = document.getElementById('time-slider');
+        if (slider) slider.value = '20';
+      }
+      renderSimulation();
+    }
+
+    function onSliderInput(val) {
+      const parsed = parseInt(val, 10);
+      if (isNaN(parsed)) return;
+      if (scanMode === 'single' && parsed !== 10) {
+        setScanMode('dynamic');
+      }
+      currentTime = parsed;
+      renderSimulation();
+    }
+
+    function togglePlayback() {
+      if (isPlaying) {
+        stopPlayback();
+        return;
+      }
+      if (scanMode === 'single') {
+        setScanMode('dynamic');
+      }
+      if (currentTime >= 32) {
+        currentTime = 0;
+      }
+      isPlaying = true;
+      const btnText = document.getElementById('play-btn-text');
+      if (btnText) btnText.textContent = `暫停動態播放`;
+
+      playTimer = setInterval(function () {
+        currentTime += 1;
+        if (currentTime > 32) {
+          currentTime = 0;
+        }
+        const slider = document.getElementById('time-slider');
+        if (slider) slider.value = String(currentTime);
+        renderSimulation();
+      }, 240);
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      const btnText = document.getElementById('play-btn-text');
+      if (btnText) btnText.textContent = `播放動態影像`;
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function renderSimulation() {
+      const t = scanMode === 'single' ? 10 : currentTime;
+
+      const timeReadout = document.getElementById('time-readout');
+      const secLabel = document.getElementById('slider-sec-label');
+      const phaseChip = document.getElementById('phase-chip');
+      const snapshotBadge = document.getElementById('snapshot-badge');
+
+      if (timeReadout) timeReadout.textContent = `掃描時間：${t} 秒`;
+      if (secLabel) secLabel.textContent = `${t} 秒`;
+      if (snapshotBadge) snapshotBadge.setAttribute('opacity', scanMode === 'single' ? '1' : '0');
+
+      // Phase chip update
+      if (phaseChip) {
+        if (scanMode === 'single') {
+          phaseChip.textContent = `靜態單相快照 · 固定於第 10 秒`;
+          phaseChip.setAttribute('data-status', 'alert');
+        } else if (t < 8) {
+          phaseChip.textContent = `顯影劑剛注入 · 準備進入顱內`;
+          phaseChip.setAttribute('data-status', 'info');
+        } else if (t < 15) {
+          phaseChip.textContent = `動脈早期 · 主幹遭遇血栓阻斷`;
+          phaseChip.setAttribute('data-status', 'warn');
+        } else if (t < 25) {
+          phaseChip.textContent = collateralCase === 'good' ? `動脈晚期 · 側枝小巷繞道灌流中` : `動脈晚期 · 側枝繞道極微弱`;
+          phaseChip.setAttribute('data-status', collateralCase === 'good' ? 'ok' : 'alert');
+        } else {
+          phaseChip.textContent = `靜脈排空期 · 動態循環紀錄完成`;
+          phaseChip.setAttribute('data-status', 'info');
+        }
+      }
+
+      // Compute SVG vessel dashoffsets
+      const proxProg = clamp01(t / 10);
+      const collProg = collateralCase === 'good' ? clamp01((t - 9) / 10) : clamp01((t - 12) / 14) * 0.35;
+      const distProg = collateralCase === 'good' ? clamp01((t - 16) / 6) : 0;
+      const washOutOpacity = t > 26 ? Math.max(0.28, 1 - (t - 26) / 8) : 1;
+
+      const elProx = document.getElementById('flow-proximal');
+      const elCollTop = document.getElementById('flow-coll-top');
+      const elCollBot = document.getElementById('flow-coll-bot');
+      const elDistA = document.getElementById('flow-distal-a');
+      const elDistB = document.getElementById('flow-distal-b');
+      const elDistBack = document.getElementById('flow-distal-back');
+
+      if (elProx) {
+        elProx.setAttribute('stroke-dashoffset', String(260 * (1 - proxProg)));
+        elProx.setAttribute('opacity', String(washOutOpacity));
+      }
+      if (elCollTop) {
+        elCollTop.setAttribute('stroke-dashoffset', String(380 * (1 - collProg)));
+        elCollTop.setAttribute('opacity', String(collateralCase === 'good' ? washOutOpacity : 0.45));
+      }
+      if (elCollBot) {
+        elCollBot.setAttribute('stroke-dashoffset', String(360 * (1 - collProg * 0.9)));
+        elCollBot.setAttribute('opacity', String(collateralCase === 'good' ? washOutOpacity : 0.35));
+      }
+      if (elDistA) {
+        elDistA.setAttribute('stroke-dashoffset', String(60 * (1 - distProg)));
+        elDistA.setAttribute('opacity', String(washOutOpacity));
+      }
+      if (elDistB) {
+        elDistB.setAttribute('stroke-dashoffset', String(60 * (1 - distProg)));
+        elDistB.setAttribute('opacity', String(washOutOpacity));
+      }
+      if (elDistBack) {
+        elDistBack.setAttribute('stroke-dashoffset', String(120 * (1 - distProg)));
+        elDistBack.setAttribute('opacity', String(washOutOpacity));
+      }
+
+      // Curve path & cursor update
+      const curveColl = document.getElementById('curve-collateral');
+      if (curveColl) {
+        if (collateralCase === 'good') {
+          curveColl.setAttribute('d', `M 35 139 C 110 139, 155 128, 205 56 C 245 48, 285 95, 340 132`);
+        } else {
+          curveColl.setAttribute('d', `M 35 139 C 120 139, 185 134, 235 120 C 275 118, 305 128, 340 138`);
+        }
+      }
+
+      const cursorX = 35 + (t / 32) * 305;
+      const cursorLine = document.getElementById('curve-cursor');
+      const dotMain = document.getElementById('curve-dot-main');
+      const dotColl = document.getElementById('curve-dot-coll');
+
+      // Approximate Y coordinates along curves for visual sync
+      const mainIntensity = Math.exp(-Math.pow((t - 10) / 5.5, 2));
+      const mainY = 138 - mainIntensity * 106;
+
+      let collIntensity = 0;
+      if (collateralCase === 'good') {
+        collIntensity = Math.exp(-Math.pow((t - 20) / 6.2, 2)) * 0.85;
+      } else {
+        collIntensity = Math.exp(-Math.pow((t - 22) / 6.5, 2)) * 0.18;
+      }
+      const collY = 139 - collIntensity * 106;
+
+      if (cursorLine) {
+        cursorLine.setAttribute('x1', String(cursorX));
+        cursorLine.setAttribute('x2', String(cursorX));
+      }
+      if (dotMain) {
+        dotMain.setAttribute('cx', String(cursorX));
+        dotMain.setAttribute('cy', String(mainY));
+      }
+      if (dotColl) {
+        dotColl.setAttribute('cx', String(cursorX));
+        dotColl.setAttribute('cy', String(collY));
+      }
+
+      // Verdict card text
+      const vCard = document.getElementById('verdict-card');
+      const vTitle = document.getElementById('verdict-title');
+      const vDesc = document.getElementById('verdict-desc');
+      if (vCard && vTitle && vDesc) {
+        if (scanMode === 'single') {
+          vCard.setAttribute('data-status', 'alert');
+          vTitle.textContent = `單相 CTA 限制：第 10 秒畫面看不到側枝繞道`;
+          vDesc.textContent = `單張靜態照片定格在顯影劑剛抵達主幹的瞬間。即使旁邊「小巷子（側枝循環）」正準備繞道救援，螢幕上仍是一片暗，可能誤判遠端完全死掉。`;
+        } else if (collateralCase === 'good') {
+          if (t < 14) {
+            vCard.setAttribute('data-status', 'warn');
+            vTitle.textContent = `4D 動態追蹤中（第 ${t} 秒）：主幹塞住，繼續觀察後續相位`;
+            vDesc.textContent = `目前顯影劑停在左大腦中動脈阻塞處，但因為 Dynamic CTA 會持續掃描到 30 多秒，醫師能接著看側枝血流是否繞過去。`;
+          } else {
+            vCard.setAttribute('data-status', 'ok');
+            vTitle.textContent = `動態 CTA 確診：側枝循環給力，腦細胞還有救！`;
+            vDesc.textContent = `第 ${t} 秒清楚捕捉到顯影劑透過側枝「小巷子」繞道回填遠端區域！代表腦細胞仍有血流支撐，神經介入科「拖吊車團隊」可立即出發進行動脈取栓。`;
+          }
+        } else {
+          vCard.setAttribute('data-status', 'alert');
+          vTitle.textContent = `動態 CTA 評估（第 ${t} 秒）：側枝繞道稀疏微弱`;
+          vDesc.textContent = `即使連續掃描至動脈晚期與靜脈期，遠端仍缺乏足夠替代道路血流。這份精準情報能協助醫師審慎評估取栓效益，避免不必要的出血風險。`;
+        }
+      }
+    }
+
+    function setPenumbraMode(mode) {
+      const btnGood = document.getElementById('btn-pen-good');
+      const btnPoor = document.getElementById('btn-pen-poor');
+      if (btnGood) btnGood.setAttribute('aria-pressed', mode === 'good' ? 'true' : 'false');
+      if (btnPoor) btnPoor.setAttribute('aria-pressed', mode === 'poor' ? 'true' : 'false');
+
+      const coreEl = document.getElementById('svg-core-zone');
+      const penEl = document.getElementById('svg-penumbra-zone');
+      const coreLabel = document.getElementById('pen-core-label');
+      const zoneLabel = document.getElementById('pen-zone-label');
+      const subLabel = document.getElementById('pen-sub-label');
+      const calloutTitle = document.getElementById('penumbra-callout-title');
+      const calloutBody = document.getElementById('penumbra-callout-body');
+
+      if (mode === 'good') {
+        if (coreEl) { coreEl.setAttribute('rx', '44'); coreEl.setAttribute('ry', '30'); }
+        if (penEl) { penEl.setAttribute('rx', '150'); penEl.setAttribute('ry', '74'); }
+        if (coreLabel) coreLabel.textContent = `核心梗塞區（小）`;
+        if (zoneLabel) zoneLabel.textContent = `缺血半暗帶 (Penumbra)`;
+        if (subLabel) subLabel.textContent = `側枝循環撐住的可搶救組織`;
+        if (calloutTitle) calloutTitle.textContent = `側枝循環豐富：可搶救範圍大，取栓手術獲益高`;
+        if (calloutBody) calloutBody.textContent = `良好的側枝循環能延緩核心梗塞擴大，為神經介入科爭取足夠時間進行動脈取栓術，同時降低打通血管後發生不必要出血的風險。`;
+      } else {
+        if (coreEl) { coreEl.setAttribute('rx', '118'); coreEl.setAttribute('ry', '58'); }
+        if (penEl) { penEl.setAttribute('rx', '142'); penEl.setAttribute('ry', '70'); }
+        if (coreLabel) coreLabel.textContent = `核心梗塞快速擴大`;
+        if (zoneLabel) zoneLabel.textContent = `剩餘半暗帶縮小`;
+        if (subLabel) subLabel.textContent = `缺乏替代道路，需更小心權衡治療風險`;
+        if (calloutTitle) calloutTitle.textContent = `側枝循環稀疏：幫助醫師評估出血風險與手術適合度`;
+        if (calloutBody) calloutBody.textContent = `當缺乏足夠側枝循環支撐時，缺血核心會更快擴大。結合 Dynamic CTA 與灌注影像（CTP），醫師能更精準判斷哪些病人最有機會從動脈內治療獲益。`;
+      }
+    }
+
+    function selectFastCard(btn, letter) {
+      const allCards = document.querySelectorAll('.fast-card');
+      allCards.forEach(function (card) {
+        card.setAttribute('aria-pressed', 'false');
+      });
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+
+      const detail = fastDetails[letter];
+      const titleEl = document.getElementById('fast-detail-title');
+      const bodyEl = document.getElementById('fast-detail-body');
+      if (detail && titleEl && bodyEl) {
+        titleEl.textContent = detail.title;
+        bodyEl.textContent = detail.body;
+      }
+    }
+
+    function loadScenario(idx) {
+      currentScenarioIdx = idx;
+      for (let i = 0; i < scenarios.length; i += 1) {
+        const tab = document.getElementById('tab-q' + i);
+        if (tab) tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      }
+
+      const sc = scenarios[idx];
+      const promptEl = document.getElementById('quiz-prompt');
+      const optsEl = document.getElementById('quiz-options');
+      const fbBox = document.getElementById('quiz-feedback');
+      if (!sc || !promptEl || !optsEl || !fbBox) return;
+
+      promptEl.textContent = sc.prompt;
+      fbBox.style.display = 'none';
+      optsEl.innerHTML = '';
+
+      sc.options.forEach(function (opt, optIdx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.textContent = opt.label;
+        btn.onclick = function () {
+          answerScenario(idx, optIdx);
+        };
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function answerScenario(scIdx, optIdx) {
+      const sc = scenarios[scIdx];
+      const optsEl = document.getElementById('quiz-options');
+      const fbBox = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbBody = document.getElementById('quiz-feedback-body');
+      if (!sc || !optsEl || !fbBox || !fbTitle || !fbBody) return;
+
+      const buttons = optsEl.querySelectorAll('.option-btn');
+      buttons.forEach(function (b, idx) {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (idx === optIdx) {
+          b.classList.add(sc.options[idx].correct ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      const chosen = sc.options[optIdx];
+      fbBox.style.display = 'block';
+      fbBox.setAttribute('data-status', chosen.correct ? 'ok' : 'alert');
+      fbTitle.textContent = chosen.correct ? `判斷正確！守住黃金救援時間` : `再想一下：這樣做可能延誤搶救`;
+      fbBody.textContent = chosen.feedback;
+
+      if (chosen.correct) {
+        completedScenarios[scIdx] = true;
+        const doneCount = Object.keys(completedScenarios).length;
+        const scoreChip = document.getElementById('quiz-score-chip');
+        if (scoreChip) {
+          scoreChip.textContent = `已完成演練：${doneCount} / ${scenarios.length} 題`;
+          if (doneCount === scenarios.length) {
+            scoreChip.setAttribute('data-status', 'ok');
+          }
+        }
+      }
+    }
+
+    function renderHashtags() {
+      const cloud = document.getElementById('tag-cloud');
+      if (!cloud) return;
+      cloud.innerHTML = '';
+      hashtags.forEach(function (tag) {
+        const span = document.createElement('span');
+        span.className = 'hashtag-chip';
+        span.textContent = tag;
+        cloud.appendChild(span);
+      });
+    }
+
+    function copyAllHashtags() {
+      const text = hashtags.join(' ');
+      const feedback = document.getElementById('copy-feedback');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (feedback) feedback.textContent = `已複製全部 20 個衛教關鍵字`;
+        }).catch(function () {
+          if (feedback) feedback.textContent = `瀏覽器限制剪貼簿存取，請直接從下方選取複製`;
+        });
+      } else {
+        if (feedback) feedback.textContent = `請直接從下方標籤列選取複製`;
+      }
+    }
+
+    function initScrollReveals() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      renderSimulation();
+      setPenumbraMode('good');
+      loadScenario(0);
+      renderHashtags();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
