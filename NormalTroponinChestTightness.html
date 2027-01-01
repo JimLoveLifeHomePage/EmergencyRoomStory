@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>媽媽的心電圖和 Troponin I 都正常，我還能放心嗎？｜急診衛教導讀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0a5f6a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-tint: #fdf2f1;
+      --ok-tint: #eaf5ee;
+      --warn-tint: #fdf6e9;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Noto Sans TC first for zh-Hant) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Type scale (Narrative, tuned for Traditional Chinese) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Quick jump nav (subtle, inline, flush-left) */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    /* Status cards & chips (Vitals Treatment 1 & 4) */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--warning); }
+
+    .status-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .status-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-tint);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background: var(--warn-tint);
+      color: var(--on-surface);
+      border: 1px solid var(--warning);
+    }
+
+    .key-figure-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .status-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Section wash bands */
+    .band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    /* Story dialogue & clues */
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .dialogue-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quote-turn {
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+    }
+    .quote-turn.doctor {
+      border-left-color: var(--primary);
+    }
+    .quote-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .quote-turn.doctor .quote-speaker {
+      color: var(--on-primary-container);
+    }
+    .quote-text {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .clue-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .clue-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .clue-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .clue-btn:hover {
+      background: var(--surface-container);
+    }
+    .clue-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .clue-detail {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    /* Callout box */
+    .callout {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .callout strong {
+      color: var(--on-surface);
+    }
+
+    /* Interactive Mechanism Explorer */
+    .explorer-shell {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .scenario-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .scenario-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .scenario-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 290px;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .explorer-readout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+
+    .readout-meta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .mini-stat {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mini-stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      display: block;
+    }
+    .mini-stat-value {
+      font-weight: 800;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+      font-size: 0.96875rem;
+    }
+
+    /* Reference range chart */
+    .chart-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      min-height: 260px;
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.14;
+      stroke: none;
+    }
+
+    .factor-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .factor-tag {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Takeaways numbered list */
+    .takeaway-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .takeaway-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .step-num {
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Red flag interactive triage */
+    .redflag-panel {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 6px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .redflag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .redflag-check {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .redflag-check:hover {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .redflag-check.checked {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .redflag-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--error);
+      flex-shrink: 0;
+    }
+
+    .urgent-banner {
+      background: var(--error-tint);
+      border: 1px solid var(--error);
+      border-left: var(--status-bar-width) solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .urgent-banner.calm {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      border-left-color: var(--primary);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Interactive Checklist & Symptom Log */
+    .companion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .todo-item:hover {
+      background: var(--surface-container-low);
+    }
+    .todo-item.done {
+      background: var(--ok-tint);
+      border-color: var(--tertiary);
+    }
+    .todo-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Form controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--surface-container);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost-danger {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--error);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost-danger:hover {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+
+    .form-feedback {
+      font-size: 0.9375rem;
+      min-height: 1.4em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .form-feedback.error {
+      color: var(--error);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .log-entry {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .log-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .log-empty {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+    }
+
+    .remove-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .remove-btn:hover {
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Closing & references */
+    .closing-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .ref-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .story-layout,
+      .explorer-grid,
+      .companion-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .form-grid,
+      .readout-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HERO -->
+      <header>
+        <p class="kicker">急診醫學衛教導讀・心臟評估與身心照護</p>
+        <h1 class="title">媽媽的心電圖和 Troponin I 都正常，我還能放心嗎？</h1>
+        <p class="lede">
+          急診醫師的「正常」，不等於「萬無一失」。了解肌鈣蛋白 Troponin I 真正偵測的範圍、心臟與非心臟胸悶的線索，以及接下來如何陪媽媽一步步確認安全。
+        </p>
+
+        <nav class="quick-nav" aria-label="段落快速導覽">
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-story')">1. 急診現場故事與線索</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-troponin')">2. Troponin I 警報器機制</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-grief')">3. 身心線索與女性胸痛提醒</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-action')">4. 警訊核對與門診準備</button>
+        </nav>
+      </header>
+
+      <!-- 3 KEY STATUS CARDS -->
+      <section aria-label="核心檢驗判讀摘要">
+        <div class="card-grid-3">
+          <article class="status-card" data-status="ok">
+            <div class="status-card-top">
+              <span class="status-label">心電圖（ECG）</span>
+              <span class="chip">未見明顯急性異常</span>
+            </div>
+            <h2 class="key-figure-title">排除當下典型急性變化</h2>
+            <p class="status-caption">代表檢查當下沒有明顯的急性心肌梗塞波形，但間歇性或未發作時的缺血不一定看得出。</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <div class="status-card-top">
+              <span class="status-label">Troponin I（肌鈣蛋白）</span>
+              <span class="chip">未見急性心肌壞死證據</span>
+            </div>
+            <h2 class="key-figure-title">受傷警報器沒有響起</h2>
+            <p class="status-caption">它偵測的是「心肌細胞受損漏出」，而非「血管有沒有狹窄或痙攣」。</p>
+          </article>
+
+          <article class="status-card">
+            <div class="status-card-top">
+              <span class="status-label">急診醫師的誠實答案</span>
+              <span class="chip" data-status="info">不一定，需綜合判讀</span>
+            </div>
+            <h2 class="key-figure-title">正常不等於萬無一失</h2>
+            <p class="status-caption">不代表一定有問題，但也無法單靠一次正常就當成全能的心臟健康證明。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 1: STORY & CLUES -->
+      <section id="sec-story" class="section-block band reveal">
+        <div>
+          <p class="kicker">真實臨床情境・采采與媽媽的第五次急診</p>
+          <h2 class="section-title">「醫師，心電圖正常、Troponin I 也正常，是不是就一定沒問題？」</h2>
+          <p class="prose">
+            采采最近成了急診室的熟面孔。半年前爸爸過世後，媽媽常常躺在床上看天花板直到天亮，最近又出現一陣一陣的胸口悶。第五次凌晨扶著媽媽走進急診時，采采苦笑著問能不能集點換贈品；但檢查結果再次顯示正常時，她的心卻越懸越高。
+          </p>
+        </div>
+
+        <div class="story-layout">
+          <div class="dialogue-box" aria-label="急診室對話摘要">
+            <h3 class="subhead">診間裡的關鍵對話</h3>
+            <div class="quote-turn">
+              <span class="quote-speaker">采采</span>
+              <p class="quote-text">「醫師，心電圖正常，Troponin I 也正常，是不是就代表我媽的心臟一定沒問題？」</p>
+            </div>
+            <div class="quote-turn doctor">
+              <span class="quote-speaker">急診醫師</span>
+              <p class="quote-text">「答案是：<strong>不一定</strong>。但也不代表一定有問題。」</p>
+            </div>
+            <div class="quote-turn">
+              <span class="quote-speaker">采采</span>
+              <p class="quote-text">「這是什麼模稜兩可的答案？」</p>
+            </div>
+            <div class="quote-turn doctor">
+              <span class="quote-speaker">急診醫師</span>
+              <p class="quote-text">「這叫誠實。」</p>
+            </div>
+          </div>
+
+          <div class="clue-panel">
+            <h3 class="subhead">點選急診醫師追問的四個細節，看線索如何判讀</h3>
+            <div class="clue-list" role="group" aria-label="問診細節線索">
+              <button type="button" class="clue-btn" aria-pressed="true" onclick="selectClue(0)">
+                <span>1. 脖子和後頸又僵又痠</span>
+                <span class="chip" data-status="info">點擊解析</span>
+              </button>
+              <button type="button" class="clue-btn" aria-pressed="false" onclick="selectClue(1)">
+                <span>2. 按壓頸部肌肉會痛</span>
+                <span class="chip" data-status="info">點擊解析</span>
+              </button>
+              <button type="button" class="clue-btn" aria-pressed="false" onclick="selectClue(2)">
+                <span>3. 請人按摩之後，胸口會舒服一些</span>
+                <span class="chip" data-status="info">點擊解析</span>
+              </button>
+              <button type="button" class="clue-btn" aria-pressed="false" onclick="selectClue(3)">
+                <span>4. 胸悶不會把她從睡夢中叫醒</span>
+                <span class="chip" data-status="info">點擊解析</span>
+              </button>
+            </div>
+            <div id="clue-detail-box" class="clue-detail" aria-live="polite">
+              <strong>頸肩僵硬痠痛：</strong> 長期失眠、情緒緊繃與姿勢壓力常讓頸肩肌群持續收縮，牽連前胸出現悶緊感。不過，這只是一個線索，不能單獨用來排除心臟血管問題。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TROPONIN MECHANISM -->
+      <section id="sec-troponin" class="section-block reveal">
+        <div>
+          <p class="kicker">檢驗原理・為什麼警報器沒響不代表管線沒事</p>
+          <h2 class="section-title">Troponin I 像是心肌的「煙霧警報器」，而不是「瓦斯檢測器」</h2>
+          <p class="prose">
+            心肌細胞受傷時，Troponin I 才會漏進血液裡讓抽血偵測到。根據第四版《心肌梗塞通用定義》，診斷心肌梗塞除了需要心肌傷害的證據，還要有缺血的臨床證據（例如症狀、心電圖變化或影像）。
+          </p>
+          <p class="prose">
+            就像家裡的煙霧警報器：要等到已經「冒煙」（心肌細胞損傷）它才會響；如果只是管線有點窄，或偶爾短暫緊縮漏氣，它可能一聲不響。切換下方五種心臟狀況，觀察血液與警報器有什麼不同反應：
+          </p>
+        </div>
+
+        <div class="explorer-shell">
+          <div class="scenario-tabs" role="tablist" aria-label="五種心臟狀況與 Troponin I 反應模擬">
+            <button type="button" class="scenario-btn" role="tab" aria-selected="true" onclick="selectScenario(0)">急性心肌梗塞</button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" onclick="selectScenario(1)">穩定型冠心病</button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" onclick="selectScenario(2)">不穩定型心絞痛</button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" onclick="selectScenario(3)">冠狀動脈痙攣</button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" onclick="selectScenario(4)">冠狀動脈微血管功能障礙</button>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="svg-stage">
+              <svg id="mechanism-svg" viewBox="0 0 460 280" role="img" aria-label="冠狀動脈與 Troponin I 釋放示意圖">
+                <!-- Background frame -->
+                <rect x="8" y="8" width="444" height="264" rx="12" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                <!-- Top label bar -->
+                <text x="24" y="34" font-size="13" font-weight="700" fill="var(--on-surface-variant)">冠狀動脈管腔與心肌細胞狀態示意</text>
+                <g id="svg-alarm-badge">
+                  <rect x="292" y="16" width="144" height="26" rx="13" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1"/>
+                  <text id="svg-alarm-text" x="364" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">警報器：明顯響起</text>
+                </g>
+
+                <!-- Coronary Artery Outer Wall -->
+                <path d="M 28 84 L 432 84" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 28 148 L 432 148" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+                <rect x="28" y="86" width="404" height="60" fill="var(--primary-container)" opacity="0.55"/>
+
+                <!-- Dynamic Plaque / Spasm / Microvessel elements -->
+                <g id="svg-vessel-plaque">
+                  <path d="M 155 86 Q 210 112 265 86 Z" fill="var(--data-3)" opacity="0.85"/>
+                  <path d="M 165 146 Q 215 120 265 146 Z" fill="var(--data-3)" opacity="0.85"/>
+                  <ellipse id="svg-thrombus" cx="215" cy="116" rx="34" ry="11" fill="var(--error)" opacity="0.9"/>
+                </g>
+
+                <g id="svg-spasm-arrows" opacity="0">
+                  <path d="M 215 62 L 215 80 M 209 74 L 215 81 L 221 74" stroke="var(--warning)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <path d="M 215 170 L 215 152 M 209 158 L 215 151 L 221 158" stroke="var(--warning)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </g>
+
+                <!-- Microvessels indicator -->
+                <g id="svg-microvessels" opacity="0.35">
+                  <path d="M 330 148 Q 332 172 315 184 M 330 148 Q 345 172 365 182 M 330 148 Q 334 166 340 190" stroke="var(--primary)" stroke-width="2" fill="none"/>
+                </g>
+
+                <!-- Blood flow line -->
+                <path id="svg-flow-line" d="M 42 116 L 418 116" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
+
+                <!-- Myocardium tissue zone -->
+                <rect x="28" y="180" width="404" height="74" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="42" y="202" font-size="12" font-weight="700" fill="var(--on-surface-variant)">下方心肌細胞區</text>
+
+                <!-- Injury highlight zone -->
+                <rect id="svg-injury-zone" x="150" y="210" width="130" height="32" rx="6" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5" opacity="0.95"/>
+                <text id="svg-injury-label" x="215" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">心肌細胞受損壞死</text>
+
+                <!-- Troponin I dots leaking into blood -->
+                <g id="svg-troponin-dots" opacity="1">
+                  <circle cx="185" cy="192" r="4" fill="var(--error)"/>
+                  <circle cx="205" cy="172" r="4" fill="var(--error)"/>
+                  <circle cx="222" cy="158" r="4" fill="var(--error)"/>
+                  <circle cx="242" cy="134" r="4" fill="var(--error)"/>
+                  <circle cx="275" cy="126" r="4" fill="var(--error)"/>
+                  <circle cx="315" cy="118" r="4" fill="var(--error)"/>
+                  <circle cx="355" cy="112" r="4" fill="var(--error)"/>
+                  <text x="295" y="172" font-size="11" font-weight="700" fill="var(--error)">Troponin I 漏入血液</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="explorer-readout" aria-live="polite">
+              <div>
+                <span id="scenario-chip" class="chip" data-status="alert">警報器通常會響</span>
+                <h3 id="scenario-title" class="section-title" style="margin-top: var(--space-sm);">急性心肌梗塞</h3>
+                <p id="scenario-desc" class="prose">
+                  冠狀動脈發生阻塞導致缺血並造成心肌細胞壞死，細胞內的 Troponin I 漏進血液中，因此抽血檢查通常會升高。但若在症狀剛發生的極早期抽血，數值可能尚未上升，仍需配合心電圖與連續追蹤。
+                </p>
+              </div>
+
+              <div class="readout-meta-grid">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">單次 Troponin I 結果</span>
+                  <span id="scenario-trop" class="mini-stat-value">通常升高（極早期可能尚未上升）</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">警報器是否容易漏看</span>
+                  <span id="scenario-miss" class="mini-stat-value">需配合時間點連續追蹤</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference-range band chart (Vitals Treatment 5) -->
+        <div class="chart-card">
+          <div>
+            <h3 class="subhead">為什麼急診看重「連續追蹤」，而不只看單次正常數值？</h3>
+            <p class="status-caption">
+              下圖示意「單次檢驗時間點」與「正常參考範圍」的關係：當尚未出現可偵測的心肌壞死（或抽血時間尚早）時，數值都可能落在綠色正常參考帶內。
+            </p>
+          </div>
+
+          <div class="chart-wrap">
+            <svg viewBox="0 0 680 250" role="img" aria-label="單次與連續 Troponin I 檢驗時間窗概念圖">
+              <!-- Axes and horizontal gridlines only (Vitals style) -->
+              <line x1="64" y1="40" x2="640" y2="40" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="64" y1="95" x2="640" y2="95" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="64" y1="150" x2="640" y2="150" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="64" y1="205" x2="640" y2="205" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Reference Range Band (Treatment 5) -->
+              <rect class="range-band" x="64" y="155" width="576" height="50"/>
+              <line x1="64" y1="155" x2="640" y2="155" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="74" y="185" font-size="12" font-weight="700" fill="var(--secondary)">正常參考範圍區間（尚未偵測到心肌壞死）</text>
+
+              <!-- Context curve: Stable angina / spasm without necrosis -->
+              <path d="M 64 186 Q 220 180 360 182 T 620 185" fill="none" stroke="var(--data-context)" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="415" y="175" font-size="12" font-weight="700" fill="var(--on-surface-variant)">未達心肌壞死之缺血（數值仍在正常帶）</text>
+
+              <!-- Focal curve: Acute myocardial injury rising over time -->
+              <path d="M 64 188 C 125 186, 155 170, 210 120 C 265 70, 325 56, 405 64 C 485 72, 555 104, 620 128" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="118" cy="182" r="5" fill="var(--data-3)"/>
+              <circle cx="245" cy="92" r="5" fill="var(--data-1)"/>
+              <circle cx="620" cy="128" r="5" fill="var(--data-1)"/>
+
+              <!-- Direct labels -->
+              <text x="90" y="143" font-size="12" font-weight="700" fill="var(--on-surface)">症狀初期單次抽血</text>
+              <text x="90" y="128" font-size="11" fill="var(--on-surface-variant)">可能尚未跨過閾值</text>
+
+              <text x="260" y="48" font-size="12" font-weight="700" fill="var(--on-primary-container)">連續追蹤後，損傷變化才完整浮現</text>
+
+              <!-- X axis labels -->
+              <text x="64" y="228" font-size="12" fill="var(--on-surface-variant)">症狀剛發生</text>
+              <text x="330" y="228" font-size="12" fill="var(--on-surface-variant)" text-anchor="middle">時間經過（連續追蹤）</text>
+              <text x="636" y="228" font-size="12" fill="var(--on-surface-variant)" text-anchor="end">後續數小時至數日</text>
+            </svg>
+          </div>
+
+          <div>
+            <p class="status-label" style="margin: 0 0 var(--space-sm) 0;">指引強調：單次數值必須與這 5 個條件一起判讀</p>
+            <div class="factor-chips">
+              <span class="factor-tag">症狀發生多久</span>
+              <span class="factor-tag">檢驗方法（如高敏感度檢驗）</span>
+              <span class="factor-tag">是否連續追蹤</span>
+              <span class="factor-tag">心電圖變化</span>
+              <span class="factor-tag">個人心血管風險</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: GRIEF VS CARDIAC + 5 TAKEAWAYS -->
+      <section id="sec-grief" class="section-block band reveal">
+        <div>
+          <p class="kicker">雙向評估・悲傷是真實的身體負擔，但不能只用心情解釋胸痛</p>
+          <h2 class="section-title">非心臟線索只是線索，不是保證</h2>
+          <p class="prose">
+            媽媽的頸部壓痛、按摩後改善，加上喪偶後的失眠與哀傷，確實比較往「非心臟」方向偏；然而，急診醫學不能只憑一個故事就下診斷，尤其面對女性胸悶更要謹慎。
+          </p>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="status-card">
+            <div class="status-card-top">
+              <span class="status-label">身心與肌肉視角</span>
+              <span class="chip" data-status="info">偏向非心臟線索</span>
+            </div>
+            <h3 class="key-figure-title">哀傷與失眠會造成真實的身體疼痛</h3>
+            <p class="prose">
+              失眠、焦慮與哀傷壓力會讓交感神經緊繃，使<strong>心跳加快、肌肉緊繃、呼吸變淺</strong>，進而引發真實的胸悶感。頸部肌肉壓痛且按摩後好轉，也符合肌肉筋膜緊繃的特徵。
+            </p>
+          </article>
+
+          <article class="status-card" data-status="watch">
+            <div class="status-card-top">
+              <span class="status-label">心臟安全邊界</span>
+              <span class="chip" data-status="watch">不可直接當作心理因素</span>
+            </div>
+            <h3 class="key-figure-title">女性不典型症狀與「心碎症候群」</h3>
+            <p class="prose">
+              極端情緒壓力與<strong>「心碎症候群」（Takotsubo 症候群）</strong>有關，需要醫師透過心臟功能與影像評估，不能單憑「最近很難過」就認定是或不是。此外，<strong>女性的心臟症狀常常不典型</strong>，不會自動等於心理因素，更值得被認真檢查。
+            </p>
+          </article>
+        </div>
+
+        <div>
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">五個重點帶回家</h3>
+          <ol class="takeaway-list">
+            <li class="takeaway-item">
+              <span class="step-num">1</span>
+              <div><strong>Troponin I 是受傷警報器，不是全能健康證明。</strong> 它確認當下有無心肌受損漏出，不能單獨證明心臟毫無問題。</div>
+            </li>
+            <li class="takeaway-item">
+              <span class="step-num">2</span>
+              <div><strong>單次正常的結果，要配合症狀時間、連續檢查和心電圖一起看。</strong> 孤立看單一次抽血容易誤判。</div>
+            </li>
+            <li class="takeaway-item">
+              <span class="step-num">3</span>
+              <div><strong>穩定型冠心病、不穩定型心絞痛、血管痙攣與微血管問題，都可能在 Troponin I 正常時存在。</strong></div>
+            </li>
+            <li class="takeaway-item">
+              <span class="step-num">4</span>
+              <div><strong>肌肉痠痛、失眠、焦慮和哀傷，都可能造成真實的胸悶。</strong> 身體的不適不是假裝的。</div>
+            </li>
+            <li class="takeaway-item">
+              <span class="step-num">5</span>
+              <div><strong>非心臟的線索只是線索，不是保證。</strong> 仍需透過門診追蹤與風險評估來雙重把關。</div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ACTION GUIDE & PERSISTENT COMPANION -->
+      <section id="sec-action" class="section-block reveal">
+        <div>
+          <p class="kicker">實用行動指南・給病人與家屬</p>
+          <h2 class="section-title">什麼時候該立刻回急診？門診前可以怎麼準備？</h2>
+        </div>
+
+        <!-- Red flag interactive panel -->
+        <div class="redflag-panel">
+          <div class="status-card-top">
+            <h3 class="subhead" style="color: var(--error);">緊急警訊核對：出現以下任一情況，請立刻就醫或叫救護車</h3>
+            <span class="chip" data-status="alert">不可等待觀察</span>
+          </div>
+          <p class="status-caption">如果不確定當下狀況是否需要馬上回急診，可點選目前出現的症狀進行檢視：</p>
+
+          <div class="redflag-grid" role="group" aria-label="緊急就醫警訊清單">
+            <label class="redflag-check">
+              <input type="checkbox" onchange="updateRedFlags()">
+              <span>胸悶持續或加重</span>
+            </label>
+            <label class="redflag-check">
+              <input type="checkbox" onchange="updateRedFlags()">
+              <span>用力時出現胸悶</span>
+            </label>
+            <label class="redflag-check">
+              <input type="checkbox" onchange="updateRedFlags()">
+              <span>呼吸困難</span>
+            </label>
+            <label class="redflag-check">
+              <input type="checkbox" onchange="updateRedFlags()">
+              <span>冒冷汗</span>
+            </label>
+            <label class="redflag-check">
+              <input type="checkbox" onchange="updateRedFlags()">
+              <span>昏厥</span>
+            </label>
+            <label class="redflag-check">
+              <input type="checkbox" onchange="updateRedFlags()">
+              <span>突然的無力、口齒不清或其他神經症狀</span>
+            </label>
+          </div>
+
+          <div id="redflag-banner" class="urgent-banner calm" aria-live="polite">
+            目前未勾選緊急警訊。若僅為間歇性輕微不適且生命徵象穩定，可利用下方工具記錄症狀並安排門診追蹤；一旦出現上述任何警訊，請立即就醫或撥打 119。
+          </div>
+        </div>
+
+        <!-- Persistent Companion: Checklist + Symptom Log -->
+        <div class="band">
+          <div style="margin-bottom: var(--space-lg);">
+            <h3 class="subhead">接下來可以做的事：門診準備與身心照護小幫手</h3>
+            <p class="status-caption">您的勾選進度與胸悶觀察紀錄會自動保存，方便陪媽媽看診前隨時補充與匯出。</p>
+          </div>
+
+          <div class="companion-grid">
+            <!-- Left: Action Checklist -->
+            <div class="panel-card">
+              <div class="status-card-top">
+                <h4 class="subhead">看診與照護行動清單</h4>
+                <span id="checklist-count" class="chip" data-status="info">已完成 0 / 6 項</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="checklist-progress" class="progress-fill"></div>
+              </div>
+
+              <div id="todo-list" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                <label class="todo-item">
+                  <input type="checkbox" data-todo="0" onchange="toggleTodo(0, this.checked)">
+                  <span><strong>檢視心血管危險因子：</strong>與醫師一起盤點高血壓、糖尿病、血脂、抽菸與家族史。</span>
+                </label>
+                <label class="todo-item">
+                  <input type="checkbox" data-todo="1" onchange="toggleTodo(1, this.checked)">
+                  <span><strong>記錄胸悶發作細節：</strong>寫下發作時間、持續多久、什麼讓它變好或變壞。</span>
+                </label>
+                <label class="todo-item">
+                  <input type="checkbox" data-todo="2" onchange="toggleTodo(2, this.checked)">
+                  <span><strong>安排心臟科門診評估：</strong>由專科醫師決定是否需要運動心電圖、影像或其他檢查。</span>
+                </label>
+                <label class="todo-item">
+                  <input type="checkbox" data-todo="3" onchange="toggleTodo(3, this.checked)">
+                  <span><strong>檢查頸肩肌肉與姿勢問題：</strong>評估是否合併肌筋膜緊繃或姿勢引起的牽連痛。</span>
+                </label>
+                <label class="todo-item">
+                  <input type="checkbox" data-todo="4" onchange="toggleTodo(4, this.checked)">
+                  <span><strong>篩檢情緒與睡眠狀況：</strong>留意憂鬱、延長性哀傷、焦慮與睡眠障礙。</span>
+                </label>
+                <label class="todo-item">
+                  <input type="checkbox" data-todo="5" onchange="toggleTodo(5, this.checked)">
+                  <span><strong>主動尋求心理支持：</strong>連結家庭醫學科、身心科、心理師或哀傷輔導資源。</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Right: Symptom Log Form & Feed -->
+            <div class="panel-card">
+              <div class="status-card-top">
+                <h4 class="subhead">給醫師看的「胸悶發生紀錄」</h4>
+                <button type="button" class="btn-secondary" onclick="loadSampleLog()">載入媽媽故事範例</button>
+              </div>
+
+              <form id="symptom-form" onsubmit="handleAddLog(event)" novalidate>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="log-when">什麼時候發生／當時在做什麼</label>
+                    <input class="field-input" id="log-when" type="text" placeholder="例如：凌晨失眠躺床時、爬樓梯用力時">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="log-duration">持續多久</label>
+                    <input class="field-input" id="log-duration" type="text" placeholder="例如：一陣一陣約 10 分鐘">
+                  </div>
+                  <div class="field-group full">
+                    <label class="field-label" for="log-modifier">什麼讓它變好或變壞</label>
+                    <input class="field-input" id="log-modifier" type="text" placeholder="例如：按壓頸部會痛，請人按摩後舒服些">
+                  </div>
+                  <div class="field-group full">
+                    <label class="field-label" for="log-notes">伴隨感受或其他備註</label>
+                    <input class="field-input" id="log-notes" type="text" placeholder="例如：後頸僵硬、最近常睡不著、胸口空空的">
+                  </div>
+                </div>
+
+                <div class="btn-row" style="margin-top: var(--space-md);">
+                  <button type="submit" class="btn-primary">新增一筆紀錄</button>
+                  <button type="button" class="btn-secondary" onclick="exportLogs()">匯出就醫筆記 (.txt)</button>
+                  <button type="button" id="clear-logs-btn" class="btn-ghost-danger" onclick="clearLogs(this)">清空紀錄</button>
+                </div>
+                <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+              </form>
+
+              <div id="log-list" class="log-list" aria-label="已保存的胸悶觀察紀錄">
+                <div class="log-empty">
+                  目前尚未新增胸悶紀錄。下次不舒服時記下發作時間、持續多久與緩解方式，或點擊右上方「載入媽媽故事範例」參考紀錄格式。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOSING & REFERENCES -->
+      <section class="section-block reveal">
+        <div class="closing-card">
+          <p class="kicker" style="margin-bottom: 0;">寫在最後</p>
+          <p class="prose">
+            那天在急診室，采采握著媽媽的手，眼眶紅了。媽媽輕聲說：「我不是故意讓你擔心的。只是他不在了，我常常覺得家裡好安靜，胸口也好空。」采采哽咽著回答：「媽，你不用說對不起，我們一起慢慢來。」
+          </p>
+          <div class="callout">
+            <strong>Troponin I 正常，不代表所有心臟疾病都被排除；但胸口不舒服，也不一定都是心臟病。</strong><br>
+            哀傷會讓身體真的痛，它值得被溫柔、認真地看待。
+          </div>
+        </div>
+
+        <footer style="padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+          <h3 class="status-label" style="margin: 0 0 var(--space-sm) 0;">臨床參考文獻與聲明</h3>
+          <ol class="ref-list">
+            <li>Gulati M, Levy PD, Mukherjee D, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain. Circulation. 2021;144(22):e368–e454.</li>
+            <li>Thygesen K, Alpert JS, Jaffe AS, et al. Fourth Universal Definition of Myocardial Infarction (2018). European Heart Journal. 2019;40(3):237–269.</li>
+            <li>Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. European Heart Journal. 2023;44(38):3720–3826.</li>
+          </ol>
+          <p class="status-caption" style="margin-top: var(--space-md);">
+            本文為衛教用途，整理自急診醫師臨床衛教筆記，不能取代個別診療。如有急性胸痛或不適，請優先就醫由醫師現場評估。
+          </p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CLUE_DETAILS = [
+      `<strong>脖子和後頸又僵又痠：</strong> 喪親後的長期失眠、焦慮與身體緊繃，常使頸肩肌群持續收縮並牽連前胸出現悶痛感。不過急診醫師提醒：這只是偏向非心臟因素的線索，不能單獨排除冠心病。`,
+      `<strong>按壓頸部肌肉會痛：</strong> 胸壁或頸肩具有明確「局部壓痛點」，通常偏向肌肉骨骼或肌筋膜來源。但臨床上仍有極少數冠心病患者同時合併肌肉痠痛，因此仍須結合心電圖、風險因子與追蹤判讀。`,
+      `<strong>請人按摩之後，胸口會舒服一些：</strong> 症狀因肌肉放鬆而緩解，支持肌肉緊繃造成的胸悶；但醫師不能只憑單一故事就斷言心臟完全沒事，女性不典型心臟症狀尤其需要仔細區分。`,
+      `<strong>胸悶不會把她從睡夢中叫醒（因為根本睡不著）：</strong> 半年前的喪偶哀傷與長期失眠，會透過自律神經讓心跳加快、呼吸變淺、胸口沉重。哀傷會讓身體真的痛，但同樣需要評估延長性哀傷、睡眠障礙與必要的心臟檢查。`
+    ];
+
+    const SCENARIOS = [
+      {
+        title: `急性心肌梗塞`,
+        chip: `警報器通常會響`,
+        chipStatus: `alert`,
+        desc: `冠狀動脈阻塞造成缺血與心肌細胞壞死，細胞內的 Troponin I 漏入血液中，因此抽血通常會升高。但若在症狀剛發作的極早期採血，數值可能尚未跨過偵測閾值，必須搭配心電圖與連續追蹤判讀。`,
+        trop: `通常升高（極早期可能尚未上升）`,
+        miss: `需配合時間窗連續採血與心電圖`,
+        alarmText: `警報器：明顯響起`,
+        alarmBg: `var(--error-tint)`,
+        alarmStroke: `var(--error)`,
+        alarmColor: `var(--error)`,
+        plaqueOp: 1,
+        thrombusOp: 0.95,
+        spasmOp: 0,
+        microOp: 0.25,
+        flowDash: `2 10`,
+        flowColor: `var(--error)`,
+        injuryOp: 0.95,
+        injuryText: `心肌細胞受損壞死`,
+        dotsOp: 1
+      },
+      {
+        title: `穩定型冠心病`,
+        chip: `Troponin I 可能正常`,
+        chipStatus: `watch`,
+        desc: `冠狀動脈已有固定狹窄（管線變窄），平常休息時血流還夠，活動、爬坡或用力時才喘、才悶。因為尚未造成持續的心肌細胞壞死，抽血檢驗 Troponin I 往往不會升高。`,
+        trop: `休息或抽血時常為正常`,
+        miss: `單靠 Troponin I 無法看見血管狹窄`,
+        alarmText: `警報器：通常安靜不響`,
+        alarmBg: `var(--warn-tint)`,
+        alarmStroke: `var(--warning)`,
+        alarmColor: `var(--on-surface)`,
+        plaqueOp: 0.9,
+        thrombusOp: 0,
+        spasmOp: 0,
+        microOp: 0.3,
+        flowDash: `6 6`,
+        flowColor: `var(--primary)`,
+        injuryOp: 0.15,
+        injuryText: `尚未造成持續心肌壞死`,
+        dotsOp: 0
+      },
+      {
+        title: `不穩定型心絞痛`,
+        chip: `Troponin I 可能正常`,
+        chipStatus: `alert`,
+        desc: `症狀表現很像急性心肌梗塞（例如休息時發作或突然惡化），但尚未進展到可偵測的心肌細胞壞死。這是高風險警訊，即使抽血當下 Troponin I 正常，仍需嚴密評估與處置。`,
+        trop: `尚未偵測到心肌壞死（可能正常）`,
+        miss: `單次正常不能當成低風險保證`,
+        alarmText: `警報器：可能尚未響起`,
+        alarmBg: `var(--error-tint)`,
+        alarmStroke: `var(--error)`,
+        alarmColor: `var(--error)`,
+        plaqueOp: 1,
+        thrombusOp: 0.55,
+        spasmOp: 0,
+        microOp: 0.3,
+        flowDash: `4 8`,
+        flowColor: `var(--warning)`,
+        injuryOp: 0.25,
+        injuryText: `高風險缺血，但壞死尚未可偵測`,
+        dotsOp: 0.15
+      },
+      {
+        title: `冠狀動脈痙攣`,
+        chip: `發作過後常恢復正常`,
+        chipStatus: `watch`,
+        desc: `冠狀動脈血管壁暫時性地抽筋縮緊，導致短暫血流減少與胸悶胸痛；當痙攣緩解、血流恢復後，若未造成細胞壞死，進急診抽 Troponin I 也可能完全正常。`,
+        trop: `多數正常（除非嚴重且持續很久）`,
+        miss: `未在發作當下檢查容易錯過`,
+        alarmText: `警報器：多半沒有響起`,
+        alarmBg: `var(--warn-tint)`,
+        alarmStroke: `var(--warning)`,
+        alarmColor: `var(--on-surface)`,
+        plaqueOp: 0.2,
+        thrombusOp: 0,
+        spasmOp: 1,
+        microOp: 0.3,
+        flowDash: `5 7`,
+        flowColor: `var(--warning)`,
+        injuryOp: 0.15,
+        injuryText: `血管暫時收縮缺血`,
+        dotsOp: 0
+      },
+      {
+        title: `冠狀動脈微血管功能障礙`,
+        chip: `Troponin I 常呈正常`,
+        chipStatus: `info`,
+        desc: `問題出在更細小的心肌微血管調節功能不良，即使大條冠狀動脈沒有嚴重阻塞、單次抽血 Troponin I 正常，患者仍會在日常活動或壓力時反覆出現真實的胸悶不適。`,
+        trop: `通常落在正常範圍`,
+        miss: `需專科醫師綜合評估微血管問題`,
+        alarmText: `警報器：經常不響`,
+        alarmBg: `var(--primary-container)`,
+        alarmStroke: `var(--primary)`,
+        alarmColor: `var(--on-primary-container)`,
+        plaqueOp: 0.15,
+        thrombusOp: 0,
+        spasmOp: 0,
+        microOp: 1,
+        flowDash: `6 5`,
+        flowColor: `var(--primary)`,
+        injuryOp: 0.15,
+        injuryText: `細小微血管血流調節異常`,
+        dotsOp: 0
+      }
+    ];
+
+    let appState = {
+      todos: [false, false, false, false, false, false],
+      logs: []
+    };
+
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectClue(index) {
+      const btns = document.querySelectorAll('.clue-btn');
+      btns.forEach((btn, idx) => {
+        btn.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
+      });
+      const box = document.getElementById('clue-detail-box');
+      if (box && CLUE_DETAILS[index]) {
+        box.innerHTML = CLUE_DETAILS[index];
+      }
+    }
+
+    function selectScenario(index) {
+      const s = SCENARIOS[index];
+      if (!s) return;
+
+      const tabs = document.querySelectorAll('.scenario-btn');
+      tabs.forEach((btn, idx) => {
+        btn.setAttribute('aria-selected', idx === index ? 'true' : 'false');
+      });
+
+      const titleEl = document.getElementById('scenario-title');
+      const chipEl = document.getElementById('scenario-chip');
+      const descEl = document.getElementById('scenario-desc');
+      const tropEl = document.getElementById('scenario-trop');
+      const missEl = document.getElementById('scenario-miss');
+
+      if (titleEl) titleEl.textContent = s.title;
+      if (chipEl) {
+        chipEl.textContent = s.chip;
+        chipEl.setAttribute('data-status', s.chipStatus);
+      }
+      if (descEl) descEl.textContent = s.desc;
+      if (tropEl) tropEl.textContent = s.trop;
+      if (missEl) missEl.textContent = s.miss;
+
+      const plaque = document.getElementById('svg-vessel-plaque');
+      const thrombus = document.getElementById('svg-thrombus');
+      const spasm = document.getElementById('svg-spasm-arrows');
+      const micro = document.getElementById('svg-microvessels');
+      const flow = document.getElementById('svg-flow-line');
+      const injuryZone = document.getElementById('svg-injury-zone');
+      const injuryLabel = document.getElementById('svg-injury-label');
+      const dots = document.getElementById('svg-troponin-dots');
+      const alarmBadge = document.getElementById('svg-alarm-badge');
+      const alarmText = document.getElementById('svg-alarm-text');
+
+      if (plaque) plaque.setAttribute('opacity', String(s.plaqueOp));
+      if (thrombus) thrombus.setAttribute('opacity', String(s.thrombusOp));
+      if (spasm) spasm.setAttribute('opacity', String(s.spasmOp));
+      if (micro) micro.setAttribute('opacity', String(s.microOp));
+      if (flow) {
+        flow.setAttribute('stroke-dasharray', s.flowDash);
+        flow.setAttribute('stroke', s.flowColor);
+      }
+      if (injuryZone) injuryZone.setAttribute('opacity', String(s.injuryOp));
+      if (injuryLabel) injuryLabel.textContent = s.injuryText;
+      if (dots) dots.setAttribute('opacity', String(s.dotsOp));
+      if (alarmBadge) {
+        const rect = alarmBadge.querySelector('rect');
+        if (rect) {
+          rect.setAttribute('fill', s.alarmBg);
+          rect.setAttribute('stroke', s.alarmStroke);
+        }
+      }
+      if (alarmText) {
+        alarmText.textContent = s.alarmText;
+        alarmText.setAttribute('fill', s.alarmColor);
+      }
+    }
+
+    function updateRedFlags() {
+      const checks = document.querySelectorAll('.redflag-check input');
+      let count = 0;
+      checks.forEach((cb) => {
+        const label = cb.closest('.redflag-check');
+        if (cb.checked) {
+          count += 1;
+          if (label) label.classList.add('checked');
+        } else if (label) {
+          label.classList.remove('checked');
+        }
+      });
+
+      const banner = document.getElementById('redflag-banner');
+      if (!banner) return;
+
+      if (count > 0) {
+        banner.classList.remove('calm');
+        banner.textContent = `已勾選 ${count} 項緊急警訊：請不要等待觀察或等門診，應立即前往急診就醫或撥打 119 救護車。`;
+      } else {
+        banner.classList.add('calm');
+        banner.textContent = `目前未勾選緊急警訊。若僅為間歇性輕微不適且生命徵象穩定，可利用下方工具記錄症狀並安排門診追蹤；一旦出現上述任何警訊，請立即就醫或撥打 119。`;
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments
+      }
+    }
+
+    function renderTodos() {
+      const inputs = document.querySelectorAll('#todo-list input[type="checkbox"]');
+      let doneCount = 0;
+      inputs.forEach((input, idx) => {
+        const checked = Boolean(appState.todos[idx]);
+        input.checked = checked;
+        const row = input.closest('.todo-item');
+        if (row) {
+          row.classList.toggle('done', checked);
+        }
+        if (checked) doneCount += 1;
+      });
+
+      const countEl = document.getElementById('checklist-count');
+      const progressEl = document.getElementById('checklist-progress');
+      if (countEl) {
+        countEl.textContent = `已完成 ${doneCount} / ${inputs.length} 項`;
+        countEl.setAttribute('data-status', doneCount === inputs.length ? 'ok' : 'info');
+      }
+      if (progressEl && inputs.length > 0) {
+        progressEl.style.width = `${Math.round((doneCount / inputs.length) * 100)}%`;
+      }
+    }
+
+    function toggleTodo(index, isChecked) {
+      appState.todos[index] = Boolean(isChecked);
+      renderTodos();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('log-list');
+      if (!container) return;
+
+      if (!appState.logs || appState.logs.length === 0) {
+        container.innerHTML = `<div class="log-empty">目前尚未新增胸悶紀錄。下次不舒服時記下發作時間、持續多久與緩解方式，或點擊右上方「載入媽媽故事範例」參考紀錄格式。</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.logs.map((item, idx) => {
+        const badgeHtml = item.isSample
+          ? `<span class="chip" data-status="info">故事範例</span>`
+          : `<span class="status-label">${escapeHtml(item.createdAt || '')}</span>`;
+        return `
+          <article class="log-entry">
+            <div class="log-entry-head">
+              <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <strong>${escapeHtml(item.when)}</strong>
+                ${badgeHtml}
+              </div>
+              <button type="button" class="remove-btn" onclick="deleteLog(${idx})">刪除</button>
+            </div>
+            <div style="font-size:0.9375rem; color:var(--on-surface);">
+              <span><strong>持續時間：</strong>${escapeHtml(item.duration || '未填寫')}</span>
+              <span> ｜ <strong>變化因素：</strong>${escapeHtml(item.modifier || '未填寫')}</span>
+            </div>
+            ${item.notes ? `<div style="font-size:0.9375rem; color:var(--on-surface-variant);">備註：${escapeHtml(item.notes)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setFeedback(msg, isError) {
+      const fb = document.getElementById('form-feedback');
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.classList.toggle('error', Boolean(isError));
+    }
+
+    function handleAddLog(event) {
+      event.preventDefault();
+      const whenEl = document.getElementById('log-when');
+      const durEl = document.getElementById('log-duration');
+      const modEl = document.getElementById('log-modifier');
+      const notesEl = document.getElementById('log-notes');
+
+      const when = whenEl ? whenEl.value.trim() : '';
+      const duration = durEl ? durEl.value.trim() : '';
+      const modifier = modEl ? modEl.value.trim() : '';
+      const notes = notesEl ? notesEl.value.trim() : '';
+
+      if (!when && !duration && !modifier) {
+        setFeedback(`請至少填寫「發生時間與情境」、「持續多久」或「變化因素」其中一項，方便門診醫師參考。`, true);
+        return;
+      }
+
+      const now = new Date();
+      const stamp = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+
+      appState.logs.unshift({
+        when: when || `未填寫情境`,
+        duration,
+        modifier,
+        notes,
+        createdAt: stamp,
+        isSample: false
+      });
+
+      if (whenEl) whenEl.value = '';
+      if (durEl) durEl.value = '';
+      if (modEl) modEl.value = '';
+      if (notesEl) notesEl.value = '';
+
+      setFeedback(`已新增並儲存這筆觀察紀錄。`, false);
+      renderLogs();
+      persistState();
+    }
+
+    function loadSampleLog() {
+      const exists = appState.logs.some((l) => l.isSample);
+      if (exists) {
+        setFeedback(`已載入過「媽媽故事範例」紀錄。`, false);
+        return;
+      }
+      appState.logs.push({
+        when: `凌晨躺床失眠看天花板時`,
+        duration: `一陣一陣，未從睡夢中痛醒`,
+        modifier: `按壓後頸肌肉會痛，請人按摩後胸口舒服一些`,
+        notes: `半年前喪偶後長期失眠，脖子和後頸又僵又痠`,
+        createdAt: `故事範例`,
+        isSample: true
+      });
+      setFeedback(`已載入媽媽故事範例，供您對照記錄格式。`, false);
+      renderLogs();
+      persistState();
+    }
+
+    function deleteLog(index) {
+      appState.logs.splice(index, 1);
+      setFeedback(`已移除該筆紀錄。`, false);
+      renderLogs();
+      persistState();
+    }
+
+    function clearLogs(btn) {
+      if (!appState.logs || appState.logs.length === 0) {
+        setFeedback(`目前沒有可清空的紀錄。`, false);
+        return;
+      }
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確認清空`;
+        setFeedback(`再次點擊「清空紀錄」將會移除全部觀察筆記。`, false);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `清空紀錄`;
+      appState.logs = [];
+      setFeedback(`已清空全部觀察紀錄。`, false);
+      renderLogs();
+      persistState();
+    }
+
+    function exportLogs() {
+      const todoTexts = [
+        `檢視心血管危險因子（高血壓、糖尿病、血脂、抽菸、家族史）`,
+        `記錄胸悶發作時間、持續多久、緩解與誘發因素`,
+        `安排心臟科門診評估（運動心電圖、影像或其他檢查）`,
+        `檢查頸肩肌肉與姿勢問題`,
+        `篩檢憂鬱、延長性哀傷、焦慮與睡眠障礙`,
+        `主動尋求心理支持（家醫科、身心科、心理師或哀傷輔導）`
+      ];
+
+      const lines = [
+        `=== 門診就醫準備與胸悶觀察筆記 ===`,
+        ``,
+        `【看診與照護行動清單】`
+      ];
+
+      todoTexts.forEach((text, i) => {
+        lines.push(`${appState.todos[i] ? '[已完成]' : '[待辦]'} ${text}`);
+      });
+
+      lines.push(``);
+      lines.push(`【胸悶發生觀察紀錄】`);
+      if (!appState.logs || appState.logs.length === 0) {
+        lines.push(`（尚未新增紀錄）`);
+      } else {
+        appState.logs.forEach((item, i) => {
+          lines.push(`${i + 1}. 情境：${item.when}｜時間：${item.duration || '未填'}｜變化：${item.modifier || '未填'}${item.notes ? `｜備註：${item.notes}` : ''}`);
+        });
+      }
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'chest-pain-clinic-notes.txt'
+        });
+        setFeedback(`已匯出就醫筆記（chest-pain-clinic-notes.txt）。`, false);
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'chest-pain-clinic-notes.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        setFeedback(`已下載就醫筆記。`, false);
+      }
+    }
+
+    function initRevealObserver() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      selectClue(0);
+      selectScenario(0);
+      updateRedFlags();
+      initRevealObserver();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.todos) && saved.todos.length === 6) {
+              appState.todos = saved.todos.map(Boolean);
+            }
+            if (Array.isArray(saved.logs)) {
+              appState.logs = saved.logs;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to initial state
+      }
+
+      renderTodos();
+      renderLogs();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
