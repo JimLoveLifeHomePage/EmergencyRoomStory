@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="vitals">
+<title>那支突然轉身的針頭：醫護人員血液與體液暴觸臨床指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Vitals style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+
+  /* 2. Non-Latin script adjustment per design_foundation.md */
+  --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+  --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+  /* 3. Shared design_foundation tokens */
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+  --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  border-top: var(--top-bar);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography & Hierarchy */
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: var(--space-md);
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  letter-spacing: 0;
+  line-height: 1.18;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.lede {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--on-surface-variant);
+  max-width: 62ch;
+  margin: var(--space-md) 0 0;
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm);
+}
+
+.section-sub {
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  max-width: 64ch;
+  margin: 0 0 var(--space-lg);
+}
+
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.35;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm);
+}
+
+.prose {
+  max-width: 65ch;
+  margin: 0;
+}
+
+.prose + .prose {
+  margin-top: var(--space-md);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section structural bands */
+.section-band {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.section-divider {
+  border-top: var(--card-border);
+  padding-top: var(--space-xl);
+}
+
+/* Status cards & key figures */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+.status-card[data-status="watch"] { border-left-color: var(--warning); }
+
+.stat-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.stat-value {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.625rem);
+  line-height: 1.1;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-caption {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+  margin: 0;
+}
+.stat-caption[data-status="ok"] { color: var(--secondary); font-weight: 500; }
+.stat-caption[data-status="alert"] { color: var(--error); font-weight: 500; }
+
+/* Reassurance chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  color: var(--secondary);
+  width: fit-content;
+}
+.chip[data-status="info"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip[data-status="alert"] {
+  background: color-mix(in srgb, var(--error) 10%, var(--background));
+  color: var(--error);
+}
+.chip[data-status="watch"] {
+  background: color-mix(in srgb, var(--warning) 14%, var(--background));
+  color: var(--on-surface);
+}
+
+/* Callout box */
+.callout {
+  background: var(--primary-container);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--on-primary-container);
+}
+.callout strong {
+  color: var(--on-surface);
+}
+
+/* Interactive buttons & pills */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: background-color var(--dur-short) var(--ease-in-out),
+              color var(--dur-short) var(--ease-in-out),
+              box-shadow var(--dur-short) var(--ease-in-out);
+}
+.btn:hover {
+  background: var(--on-primary-container);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: var(--background);
+  color: var(--primary);
+  border: 1px solid var(--outline);
+}
+.btn-outline:hover {
+  background: var(--surface-container-low);
+  color: var(--on-primary-container);
+}
+.btn-outline[aria-pressed="true"],
+.btn-tab[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Header navigation anchor bar */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+  border-top: var(--card-border);
+  border-bottom: var(--card-border);
+  margin-top: var(--space-lg);
+}
+
+.toc-btn {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-full);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-in-out),
+              border-color var(--dur-short) var(--ease-in-out);
+}
+.toc-btn:hover {
+  background: var(--surface-container);
+  border-color: var(--primary);
+}
+
+/* Vignette cards */
+.vignette-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  box-shadow: var(--card-lift);
+}
+
+.vignette-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.quote-snippet {
+  margin: var(--space-xs) 0;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+
+/* Data charts container */
+.chart-panel {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.chart-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs);
+}
+
+.chart-subtitle {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md);
+}
+
+.chart-box {
+  width: 100%;
+  min-height: 220px;
+}
+
+.chart-source {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--card-border);
+}
+
+/* Virus comparison panel */
+.virus-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.virus-detail-panel {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.factor-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.factor-list li {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.factor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--rounded-full);
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+/* 5-step protocol */
+.step-stack {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.step-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.step-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--rounded);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.do-dont-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.do-box {
+  background: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+  border-left: var(--status-bar-width) solid var(--tertiary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.dont-box {
+  background: color-mix(in srgb, var(--error) 6%, var(--background));
+  border-left: var(--status-bar-width) solid var(--error);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.clean-list {
+  margin: var(--space-xs) 0 0;
+  padding-left: var(--space-lg);
+}
+.clean-list li + li {
+  margin-top: var(--space-xs);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  background: var(--background);
+}
+
+.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+.clinical-table th {
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.clinical-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+
+.clinical-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Interactive Scenario Checker (Container query enabled) */
+.checker-wrapper {
+  container-type: inline-size;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.checker-layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@container (min-width: 720px) {
+  .checker-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.form-stack {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+
+.field-select {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.field-select:focus-visible {
+  border-color: var(--primary);
+}
+
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.result-stack {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Myths accordion / toggle cards */
+.myth-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.myth-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+
+.myth-trigger {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--background);
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: left;
+  cursor: pointer;
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  transition: background-color var(--dur-short) var(--ease-in-out);
+}
+
+.myth-trigger:hover {
+  background: var(--surface-container-low);
+}
+
+.myth-answer {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+}
+
+.myth-answer[hidden] {
+  display: none;
+}
+
+/* Prevention checklist */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.check-item {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.check-num {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+  font-size: var(--label-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reaction poll & closing */
+.poll-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.poll-btn {
+  min-height: 48px;
+  padding: var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-in-out),
+              border-color var(--dur-short) var(--ease-in-out);
+}
+.poll-btn:hover {
+  background: var(--surface-container-low);
+  border-color: var(--primary);
+}
+.poll-btn[aria-pressed="true"] {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+}
+
+.heart-quote {
+  background: var(--surface-container-low);
+  border-left: var(--status-bar-width) solid var(--tertiary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+}
+
+.heart-quote blockquote {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.5;
+  color: var(--on-surface);
+}
+
+.ref-list {
+  margin: var(--space-md) 0 0;
+  padding-left: var(--space-lg);
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+}
+.ref-list li + li {
+  margin-top: var(--space-sm);
+}
+
+/* Scroll reveal (progressive enhancement) */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-long) var(--ease-out),
+              transform var(--dur-long) var(--ease-out);
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .two-col-grid,
+  .three-col-grid,
+  .do-dont-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+  .section-band,
+  .checker-wrapper {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- HERO & OPENING THESIS -->
+  <header>
+    <div class="kicker">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>職業血液與體液暴觸・臨床實戰指南</span>
+    </div>
+    <h1 class="title">醫院最怕的不是病人不配合，而是那支突然轉身的針頭</h1>
+    <p class="lede">
+      從護理師小美的指尖針扎、導尿管沖洗時的血尿噴濺，到診所注射後的急診評估——真正決定感染風險的，不是恐慌程度，而是接觸物質、進入途徑、暴露深度與來源狀態。這份互動指南將臨床數據、三大病毒防線與黃金五步驟整理成可即時檢核的實戰架構。
+    </p>
+
+    <nav class="toc-bar" aria-label="章節快速導覽">
+      <button type="button" class="toc-btn" onclick="jumpTo('sec-cases')">三個真實現場</button>
+      <button type="button" class="toc-btn" onclick="jumpTo('sec-data')">急診與通報數據</button>
+      <button type="button" class="toc-btn" onclick="jumpTo('sec-viruses')">HIV・HBV・HCV 比較</button>
+      <button type="button" class="toc-btn" onclick="jumpTo('sec-steps')">五步驟標準處置</button>
+      <button type="button" class="toc-btn" onclick="jumpTo('sec-checker')">暴露處置檢核器</button>
+      <button type="button" class="toc-btn" onclick="jumpTo('sec-myths')">破解五大迷思</button>
+      <button type="button" class="toc-btn" onclick="jumpTo('sec-prevention')">系統防護與小語</button>
+    </nav>
+  </header>
+
+  <!-- HEADLINE METRICS -->
+  <section aria-label="核心臨床指標">
+    <div class="card-grid">
+      <article class="status-card" data-status="info">
+        <span class="stat-label">HIV 經皮穿刺平均風險（2025 USPHS 指引）</span>
+        <span class="stat-value">0.23%</span>
+        <p class="stat-caption">早年研究約 0.3%，此為特定暴露群體估計值，仍須依傷口深度、空心針與可見血液個別評估。</p>
+      </article>
+      <article class="status-card" data-status="ok">
+        <span class="stat-label">台灣空心針具扎傷具安全替代器材比例</span>
+        <span class="stat-value">29.8%</span>
+        <p class="stat-caption" data-status="ok">2011–2018 年 5,521 件通報中佔 1,644 件，顯示近三成意外有機會透過安全器材與流程預防。</p>
+      </article>
+      <article class="status-card" data-status="alert">
+        <span class="stat-label">HIV 暴露後預防用藥（PEP）黃金啟動視窗</span>
+        <span class="stat-value">≤ 72 小時</span>
+        <p class="stat-caption" data-status="alert">24 小時內啟動最佳，不應晚於 72 小時；經醫師評估需用藥時建議完整服藥 28 天。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 1: THREE CLINICAL SCENES -->
+  <section id="sec-cases" class="reveal-target">
+    <h2 class="section-heading">不只是針扎：三個臨床現場提醒我們「黏膜與體液」同樣需要評估</h2>
+    <p class="section-sub">
+      在急診與病房裡，暴露未必發生在高難度急救，往往就在日常忙碌的注射、沖洗或收整動作之間。
+    </p>
+
+    <div class="three-col-grid">
+      <article class="vignette-card">
+        <div class="vignette-meta">
+          <span class="chip" data-status="alert">案例一・經皮穿刺</span>
+          <span class="stat-label">護理站日常</span>
+        </div>
+        <h3 class="subhead">小美護理師：忙著 28 位病人時，指尖被用過針頭刺傷</h3>
+        <div class="quote-snippet">
+          「我剛剛還在想午餐要吃滷肉飯還是雞腿飯，現在腦袋只剩下三個字：HIV？HBV？HCV？」
+        </div>
+        <p class="prose">
+          當下最怕自己變成感染科病人。同事立即提醒核心處置順序：<strong>別自己嚇自己，先沖洗、通報、再就醫評估</strong>，正式進入暴露後風險評估流程。
+        </p>
+      </article>
+
+      <article class="vignette-card">
+        <div class="vignette-meta">
+          <span class="chip" data-status="watch">案例二・眼睛黏膜</span>
+          <span class="stat-label">導尿管沖洗</span>
+        </div>
+        <h3 class="subhead">病房護理師：沒被針刺到，但「帶血的尿液」噴進左眼</h3>
+        <div class="quote-snippet">
+          「沒有血液污染的尿液通常不是 HIV 傳播途徑；但帶血尿液濺到眼睛這種黏膜，就必須評估。」
+        </div>
+        <p class="prose">
+          眼睛不是防彈玻璃，而是身體的黏膜入口。暴露當下應立即以流動清水或生理食鹽水充分沖洗，再評估暴露來源。
+        </p>
+      </article>
+
+      <article class="vignette-card">
+        <div class="vignette-meta">
+          <span class="chip" data-status="info">案例三・基層診所</span>
+          <span class="stat-label">急診 PEP 評估</span>
+        </div>
+        <h3 class="subhead">診所護理師：注射針頭刺傷手指出血，跨院尋求評估</h3>
+        <div class="quote-snippet">
+          基層醫療現場同樣面臨針具穿刺風險，須由醫師評估來源狀態與是否啟動 HIV 暴露後預防用藥。
+        </div>
+        <p class="prose">
+          無論在醫學中心或診所，感染風險都取決於四件事：<strong>接觸物質、進入途徑、暴露程度、來源感染風險</strong>。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DATA VISUALIZATION -->
+  <section id="sec-data" class="section-band reveal-target">
+    <h2 class="section-heading">這不是少數人的意外：急診 22 筆就診紀錄與台灣 5,521 件通報揭露的事實</h2>
+    <p class="section-sub">
+      職業暴露不見得發生在驚天動地的手術裡，很多時候只是收整針具或操作間的一個小疏忽。
+    </p>
+
+    <div class="two-col-grid">
+      <div class="chart-panel">
+        <h3 class="chart-title">2026 年 9–11 月跨領域會議整理之急診暴觸就診分佈（共 22 筆）</h3>
+        <p class="chart-subtitle">針具穿刺佔最大宗（16 件），眼睛黏膜與非針具暴露亦佔近三成</p>
+        <div class="chart-box" id="chart-er-wrap">
+          <svg viewBox="0 0 540 250" width="100%" role="img" aria-label="2026年9至11月急診22筆針扎與暴觸就診分佈長條圖：針具穿刺16件、眼睛黏膜暴露3件、內視鏡牙齒割傷1件、公車不明尖物1件、牙科診所未載明機轉1件">
+            <!-- Horizontal gridlines -->
+            <line x1="170" y1="20" x2="170" y2="210" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="255" y1="20" x2="255" y2="210" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="340" y1="20" x2="340" y2="210" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="425" y1="20" x2="425" y2="210" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="510" y1="20" x2="510" y2="210" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- X axis ticks (0, 5, 10, 15, 20 -> 17px per unit) -->
+            <text x="170" y="230" font-size="12" fill="var(--on-surface-variant)" text-anchor="middle" font-family="var(--font-label)">0</text>
+            <text x="255" y="230" font-size="12" fill="var(--on-surface-variant)" text-anchor="middle" font-family="var(--font-label)">5</text>
+            <text x="340" y="230" font-size="12" fill="var(--on-surface-variant)" text-anchor="middle" font-family="var(--font-label)">10</text>
+            <text x="425" y="230" font-size="12" fill="var(--on-surface-variant)" text-anchor="middle" font-family="var(--font-label)">15</text>
+            <text x="510" y="230" font-size="12" fill="var(--on-surface-variant)" text-anchor="middle" font-family="var(--font-label)">20 件</text>
+
+            <!-- Bar 1: 針具穿刺 16 (16*17 = 272) -->
+            <text x="160" y="45" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="end" font-family="var(--font-label)">針具穿刺</text>
+            <text x="160" y="61" font-size="11" fill="var(--on-surface-variant)" text-anchor="end" font-family="var(--font-label)">注射/抽血/手術/收整</text>
+            <rect x="170" y="30" width="272" height="28" rx="4" fill="var(--data-1)"/>
+            <text x="450" y="49" font-size="13" font-weight="800" fill="var(--on-surface)" font-family="var(--font-label)">16 件 (72.7%)</text>
+
+            <!-- Bar 2: 眼睛黏膜暴露 3 (3*17 = 51) -->
+            <text x="160" y="88" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="end" font-family="var(--font-label)">眼睛黏膜暴露</text>
+            <text x="160" y="104" font-size="11" fill="var(--on-surface-variant)" text-anchor="end" font-family="var(--font-label)">血液/血尿/體液飛濺</text>
+            <rect x="170" y="74" width="51" height="26" rx="4" fill="var(--data-3)"/>
+            <text x="229" y="92" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">3 件 (13.6%)</text>
+
+            <!-- Bar 3: 內視鏡牙齒割傷 1 -->
+            <text x="160" y="131" font-size="13" font-weight="600" fill="var(--on-surface)" text-anchor="end" font-family="var(--font-label)">內視鏡病人牙齒割傷</text>
+            <rect x="170" y="114" width="17" height="24" rx="4" fill="var(--data-4)"/>
+            <text x="195" y="131" font-size="13" font-weight="600" fill="var(--on-surface-variant)" font-family="var(--font-label)">1 件</text>
+
+            <!-- Bar 4: 公車不明尖物 1 -->
+            <text x="160" y="165" font-size="13" font-weight="600" fill="var(--on-surface)" text-anchor="end" font-family="var(--font-label)">公車遭不明尖物刺傷</text>
+            <rect x="170" y="148" width="17" height="24" rx="4" fill="var(--data-context)"/>
+            <text x="195" y="165" font-size="13" font-weight="600" fill="var(--on-surface-variant)" font-family="var(--font-label)">1 件</text>
+
+            <!-- Bar 5: 牙科診所未載明機轉 1 -->
+            <text x="160" y="199" font-size="13" font-weight="600" fill="var(--on-surface)" text-anchor="end" font-family="var(--font-label)">牙科工作者（機轉未載）</text>
+            <rect x="170" y="182" width="17" height="24" rx="4" fill="var(--data-context)"/>
+            <text x="195" y="199" font-size="13" font-weight="600" fill="var(--on-surface-variant)" font-family="var(--font-label)">1 件</text>
+          </svg>
+        </div>
+        <p class="chart-source">註：此 22 筆為急診就診紀錄，僅反映急診端評估樣態，不代表整體醫療院所實際發生率。</p>
+      </div>
+
+      <div class="chart-panel">
+        <h3 class="chart-title">台灣 2011–2018 年一般空心針具扎傷通報（5,521 件）</h3>
+        <p class="chart-subtitle">近三成扎傷涉及已有安全替代品的器材，代表流程與器材升級的介入空間</p>
+        <div class="chart-box" id="chart-tw-wrap">
+          <svg viewBox="0 0 460 230" width="100%" role="img" aria-label="台灣2011至2018年5521件空心針扎傷比例圖：1644件（29.8%）涉及已有安全替代品器材，3877件（70.2%）為其他一般空心針具扎傷">
+            <!-- Stacked proportional bar -->
+            <text x="20" y="34" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">5,521 件一般空心針具扎傷組成</text>
+            <!-- Target reference green band behind preventable segment -->
+            <rect x="20" y="48" width="125" height="68" rx="6" fill="var(--tertiary)" fill-opacity="0.14"/>
+            <!-- Segment 1: 29.8% = 125 of 420 -->
+            <rect x="20" y="56" width="125" height="52" rx="4" fill="var(--data-2)"/>
+            <!-- Segment 2: 70.2% = 295 of 420 -->
+            <rect x="148" y="56" width="292" height="52" rx="4" fill="var(--data-context)"/>
+
+            <!-- Direct annotations -->
+            <line x1="82" y1="110" x2="82" y2="142" stroke="var(--data-2)" stroke-width="2"/>
+            <circle cx="82" cy="142" r="4" fill="var(--data-2)"/>
+            <text x="20" y="164" font-size="18" font-weight="800" fill="var(--secondary)" font-family="var(--font-headline)">1,644 件（29.8%）</text>
+            <text x="20" y="184" font-size="13" fill="var(--on-surface)" font-family="var(--font-body)">已有安全替代品的器材</text>
+            <text x="20" y="202" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">優先導入安全針具即可降低風險</text>
+
+            <line x1="295" y1="110" x2="295" y2="142" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="295" cy="142" r="4" fill="var(--outline)"/>
+            <text x="230" y="164" font-size="18" font-weight="800" fill="var(--on-surface)" font-family="var(--font-headline)">3,877 件（70.2%）</text>
+            <text x="230" y="184" font-size="13" fill="var(--on-surface-variant)" font-family="var(--font-body)">其他一般空心針具扎傷</text>
+            <text x="230" y="202" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">仍須仰賴不回套與動線管理</text>
+          </svg>
+        </div>
+        <p class="chart-source">資料來源：台灣 2011–2018 年持續通報醫院監測資料。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THREE VIRUSES COMPARISON -->
+  <section id="sec-viruses" class="reveal-target">
+    <h2 class="section-heading">三大病毒拆解：HIV、HBV 與 HCV 的威脅邏輯與防線完全不同</h2>
+    <p class="section-sub">
+      面對同一根針頭，三種病毒在傳染力、疫苗保護、暴露後預防藥物（PEP）與治療結局上有著根本差異。點選下方標籤深入比較，或直接對照總表。
+    </p>
+
+    <div class="virus-tabs" role="tablist" aria-label="病毒詳細解析切換">
+      <button type="button" role="tab" id="tab-hiv" class="btn btn-outline btn-tab" aria-selected="true" aria-controls="virus-panel" onclick="selectVirus('hiv')">
+        HIV（人類免疫缺乏病毒）
+      </button>
+      <button type="button" role="tab" id="tab-hbv" class="btn btn-outline btn-tab" aria-selected="false" aria-controls="virus-panel" onclick="selectVirus('hbv')">
+        HBV（B 型肝炎病毒）
+      </button>
+      <button type="button" role="tab" id="tab-hcv" class="btn btn-outline btn-tab" aria-selected="false" aria-controls="virus-panel" onclick="selectVirus('hcv')">
+        HCV（C 型肝炎病毒）
+      </button>
+    </div>
+
+    <div id="virus-panel" class="virus-detail-panel" role="tabpanel" aria-live="polite">
+      <!-- Populated dynamically on load & tab click -->
+    </div>
+
+    <!-- Reference-range band graphic specifically highlighting anti-HBs >= 10 mIU/mL -->
+    <div class="chart-panel" style="margin-top: var(--space-lg);">
+      <h3 class="chart-title">B 型肝炎疫苗保護力判讀尺標：anti-HBs ≥ 10 mIU/mL 參考區間</h3>
+      <p class="chart-subtitle">綠色區間代表曾證實達到保護性抗體標準，並非所有暴露者都需要重打整套疫苗或施打 HBIG</p>
+      <svg viewBox="0 0 640 110" width="100%" role="img" aria-label="B型肝炎表面抗體保護力尺標，0至10為未達保護標準區間，10 mIU/mL以上為綠色保護性抗體參考區間">
+        <!-- Low / unconfirmed band -->
+        <rect x="24" y="28" width="200" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+        <!-- Target protective band (Vitals Treatment 5) -->
+        <rect x="224" y="22" width="392" height="48" rx="6" fill="var(--tertiary)" fill-opacity="0.14" stroke="var(--tertiary)" stroke-width="1.5"/>
+        <!-- Threshold dashed line -->
+        <line x1="224" y1="14" x2="224" y2="80" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <circle cx="224" cy="46" r="5" fill="var(--tertiary)"/>
+
+        <text x="124" y="50" font-size="13" font-weight="600" fill="var(--on-surface-variant)" text-anchor="middle" font-family="var(--font-label)">&lt; 10 mIU/mL 或未曾檢驗</text>
+        <text x="420" y="51" font-size="14" font-weight="800" fill="var(--secondary)" text-anchor="middle" font-family="var(--font-headline)">anti-HBs ≥ 10 mIU/mL（具疫苗保護反應區間）</text>
+
+        <text x="224" y="98" font-size="12" font-weight="700" fill="var(--secondary)" text-anchor="middle" font-family="var(--font-label)">保護門檻：10 mIU/mL</text>
+        <text x="460" y="98" font-size="12" fill="var(--on-surface-variant)" text-anchor="middle" font-family="var(--font-label)">有完整接種紀錄且曾達此標準者，處置截然不同</text>
+      </svg>
+    </div>
+
+    <!-- Side-by-side summary matrix -->
+    <div class="table-wrap" style="margin-top: var(--space-lg);">
+      <table class="clinical-table">
+        <thead>
+          <tr>
+            <th>病原項目</th>
+            <th>主要攻擊目標</th>
+            <th>暴露前疫苗</th>
+            <th>暴露後預防藥物</th>
+            <th>臨床核心對策</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HIV</strong></td>
+            <td>CD4 T 淋巴球（免疫系統）</td>
+            <td><span class="chip" data-status="alert">無疫苗</span></td>
+            <td><span class="chip" data-status="info">有 PEP（≤ 72 小時）</span></td>
+            <td>24 小時內啟動最佳，完整療程 28 天（如 Biktarvy 等單錠或整合酶抑制劑組合）。</td>
+          </tr>
+          <tr>
+            <td><strong>HBV</strong></td>
+            <td>肝臟</td>
+            <td><span class="chip" data-status="ok">有疫苗可預防</span></td>
+            <td><span class="chip" data-status="ok">依狀態打疫苗／HBIG</span></td>
+            <td>確認完整接種與曾否達 <code>anti-HBs ≥ 10 mIU/mL</code>，搭配來源 HBsAg 狀態決定。</td>
+          </tr>
+          <tr>
+            <td><strong>HCV</strong></td>
+            <td>肝臟</td>
+            <td><span class="chip" data-status="alert">無疫苗</span></td>
+            <td><span class="chip" data-status="watch">無建議 PEP</span></td>
+            <td>急性期常無明顯症狀；重點在定期追蹤檢驗，確診後使用 DAAs 多數可治癒。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 5-STEP STANDARD PROTOCOL -->
+  <section id="sec-steps" class="section-band reveal-target">
+    <h2 class="section-heading">真的被針扎了，第一時間按順序做對這五件事</h2>
+    <p class="section-sub">
+      從現場沖洗、24 小時內通報、雙向抽血檢驗、預防性用藥決策到半年回診追蹤，每一步都有明確標準。
+    </p>
+
+    <div class="step-stack">
+      <!-- STEP 1 -->
+      <article class="step-card">
+        <div class="step-badge">01</div>
+        <div>
+          <h3 class="subhead">先清洗，不要慌張！依暴露部位選擇正確沖洗方式</h3>
+          <div class="route-toggle-group" role="group" aria-label="選擇第一步沖洗情境">
+            <button type="button" class="btn btn-outline btn-tab" id="wash-btn-skin" aria-pressed="true" onclick="setWashRoute('skin')">針扎或割傷（經皮穿刺）</button>
+            <button type="button" class="btn btn-outline btn-tab" id="wash-btn-mucosa" aria-pressed="false" onclick="setWashRoute('mucosa')">眼睛、口腔等黏膜暴露</button>
+          </div>
+          <div id="wash-detail">
+            <!-- Dynamically updated -->
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="step-card">
+        <div class="step-badge">02</div>
+        <div>
+          <h3 class="subhead">24 小時內立即通報，別因「傷口很小」而放棄紀錄</h3>
+          <p class="prose">依會議整理之院內流程，應於 <strong>24 小時內</strong> 向工作單位報告，並完整記錄以下六項評估關鍵：</p>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <span class="chip" data-status="info">1. 暴露時間</span>
+            <span class="chip" data-status="info">2. 暴露途徑</span>
+            <span class="chip" data-status="info">3. 針具種類</span>
+            <span class="chip" data-status="info">4. 傷口深度</span>
+            <span class="chip" data-status="info">5. 是否有可見血液</span>
+            <span class="chip" data-status="info">6. 來源病人資訊</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="step-card">
+        <div class="step-badge">03</div>
+        <div>
+          <h3 class="subhead">確認「來源病人」與「受暴露者」的感染及免疫基準狀態</h3>
+          <p class="prose">醫療團隊會依實際暴露情境調整抽血項目，建立起點基準線：</p>
+          <div class="do-dont-grid">
+            <div class="status-card" data-status="info">
+              <span class="stat-label">來源病人檢驗</span>
+              <ul class="clean-list">
+                <li><strong>HIV</strong>：第四代 HIV Ag/Ab</li>
+                <li><strong>HBV</strong>：HBsAg</li>
+                <li><strong>HCV</strong>：anti-HCV（陽性時進一步檢驗 HCV RNA）</li>
+              </ul>
+            </div>
+            <div class="status-card" data-status="ok">
+              <span class="stat-label">受暴露者檢驗</span>
+              <ul class="clean-list">
+                <li><strong>HIV</strong>：HIV Ag/Ab</li>
+                <li><strong>HBV</strong>：HBsAg、anti-HBs、anti-HBc</li>
+                <li><strong>HCV</strong>：anti-HCV（必要時檢查肝腎功能及其他項目）</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="step-card">
+        <div class="step-badge">04</div>
+        <div>
+          <h3 class="subhead">評估是否需要預防性治療（PEP／疫苗／HBIG）</h3>
+          <p class="prose">並非每次針扎都要吃 PEP，也並非人人都要打 HBIG；醫師會綜合來源感染狀態、暴露途徑與疫苗紀錄決策。</p>
+
+          <!-- PEP Golden Window Visual Band -->
+          <div class="chart-panel" style="margin-top: var(--space-md);">
+            <h4 class="chart-title">HIV 暴露後預防用藥（PEP）啟動時間參考帶</h4>
+            <p class="chart-subtitle">療程為期 28 天；建議方案如 Biktarvy（BIC/FTC/TAF）單錠組合或其他整合酶抑制劑組合</p>
+            <svg viewBox="0 0 600 95" width="100%" role="img" aria-label="HIV暴露後預防用藥時間參考帶：0至24小時為最佳綠色啟動區，24至72小時為可啟動上限區，超過72小時已晚於建議視窗">
+              <rect x="20" y="20" width="180" height="36" rx="4" fill="var(--tertiary)" fill-opacity="0.18" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <rect x="202" y="20" width="240" height="36" rx="4" fill="var(--warning)" fill-opacity="0.14" stroke="var(--warning)" stroke-width="1.5"/>
+              <rect x="444" y="20" width="136" height="36" rx="4" fill="var(--error)" fill-opacity="0.1" stroke="var(--error)" stroke-width="1.5"/>
+
+              <text x="110" y="43" font-size="13" font-weight="800" fill="var(--secondary)" text-anchor="middle" font-family="var(--font-label)">0–24 小時（最佳）</text>
+              <text x="322" y="43" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="middle" font-family="var(--font-label)">24–72 小時（勿晚於 72h）</text>
+              <text x="512" y="43" font-size="12" font-weight="700" fill="var(--error)" text-anchor="middle" font-family="var(--font-label)">&gt; 72 小時（逾建議窗）</text>
+
+              <text x="20" y="76" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">暴露發生</text>
+              <text x="200" y="76" font-size="12" font-weight="700" fill="var(--secondary)" text-anchor="middle" font-family="var(--font-label)">24 hr</text>
+              <text x="442" y="76" font-size="12" font-weight="700" fill="var(--error)" text-anchor="middle" font-family="var(--font-label)">72 hr 上限</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="step-card">
+        <div class="step-badge">05</div>
+        <div>
+          <h3 class="subhead">記得回診追蹤，不要吃完藥或當下沒症狀就消失！</h3>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>感染項目</th>
+                  <th>重要追蹤時間點（會議整理追蹤架構）</th>
+                  <th>臨床提醒</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>HIV</strong></td>
+                  <td class="tabular">暴露當下、4–6 週、12 週</td>
+                  <td>若出現發燒、皮疹等疑似急性感染症狀，應立即就醫，勿等預定回診日。</td>
+                </tr>
+                <tr>
+                  <td><strong>HBV</strong></td>
+                  <td class="tabular">依暴露風險約 6 個月追蹤；疫苗反應另行確認</td>
+                  <td>依來源 HBsAg 及個人接種史與 anti-HBs 紀錄調整追蹤。</td>
+                </tr>
+                <tr>
+                  <td><strong>HCV</strong></td>
+                  <td class="tabular">4–6 週可考慮 HCV RNA；3、6 個月追蹤 anti-HCV 與 ALT</td>
+                  <td>不可因當下無症狀而略過抽血；確診後及早轉介 DAAs 治療。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE EXPOSURE DECISION CHECKER -->
+  <section id="sec-checker" class="checker-wrapper reveal-target">
+    <h2 class="section-heading">實戰模擬：暴露情境與處置重點檢核器</h2>
+    <p class="section-sub">
+      選擇或載入臨床案例情境，即時檢視第一步清洗原則、HIV PEP 時間窗、B 肝抗體應對與追蹤重點（僅供衛教架構參考，不可取代醫師個別評估）。
+    </p>
+
+    <div class="preset-bar" role="group" aria-label="載入預設案例">
+      <button type="button" class="btn btn-outline" onclick="loadPreset('xiaomei')">載入：小美護理師針扎</button>
+      <button type="button" class="btn btn-outline" onclick="loadPreset('urineEye')">載入：帶血尿液濺入左眼</button>
+      <button type="button" class="btn btn-outline" onclick="loadPreset('clinicLate')">載入：診所針扎 30 小時後就醫</button>
+    </div>
+
+    <div class="checker-layout">
+      <div class="form-stack">
+        <div class="field-group">
+          <label for="inp-route" class="field-label">1. 暴露途徑與接觸物質</label>
+          <select id="inp-route" class="field-select" onchange="updateChecker()">
+            <option value="hollow_blood">使用過之空心針穿刺／有可見血液或深傷口</option>
+            <option value="superficial">一般針具或齒痕割傷（傷口較淺／需評估來源）</option>
+            <option value="mucosa_blood">眼睛／口腔黏膜遭血液或帶血體液（如血尿）噴濺</option>
+            <option value="nonintact_skin">血液接觸非完整皮膚</option>
+            <option value="urine_clean">無血液污染之一般尿液噴濺（黏膜或皮膚）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="inp-hours" class="field-label">2. 距離暴露發生的時間</label>
+          <select id="inp-hours" class="field-select" onchange="updateChecker()">
+            <option value="under24">24 小時內（黃金報告與啟動期）</option>
+            <option value="24to72">24–72 小時內（仍在 PEP 建議上限前）</option>
+            <option value="over72">已超過 72 小時</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="inp-hbv" class="field-label">3. 個人 B 型肝炎疫苗與抗體紀錄</label>
+          <select id="inp-hbv" class="field-select" onchange="updateChecker()">
+            <option value="responder">已完成疫苗系列，且曾證實 anti-HBs ≥ 10 mIU/mL</option>
+            <option value="untested">小時候或過去打過疫苗，但從未確認抗體是否達標</option>
+            <option value="unvaccinated">未完成疫苗接種／不確定接種史</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="checker-output" class="result-stack" aria-live="polite">
+        <!-- Live populated clinical guidance cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 5 MYTHS DEBUNKED -->
+  <section id="sec-myths" class="reveal-target">
+    <h2 class="section-heading">破解五個最容易讓醫護人員延誤就醫的臨床迷思</h2>
+    <p class="section-sub">
+      點選任一迷思卡片，核對正確的醫學實證與職業傷害保障規範。
+    </p>
+
+    <div class="btn-row" style="margin-bottom: var(--space-md);">
+      <button type="button" class="btn btn-outline" onclick="toggleAllMyths(true)">全部展開對照</button>
+      <button type="button" class="btn btn-outline" onclick="toggleAllMyths(false)">全部收合</button>
+    </div>
+
+    <div class="myth-grid">
+      <article class="myth-card">
+        <button type="button" class="myth-trigger" aria-expanded="true" aria-controls="myth-body-1" onclick="toggleMyth(1, this)">
+          <span>迷思 1：沒有被針刺到，就不會感染？</span>
+          <span class="chip" data-status="alert">錯・需評估黏膜</span>
+        </button>
+        <div id="myth-body-1" class="myth-answer">
+          <p class="prose"><strong>實證事實：</strong>血液、或帶血的體液（如血尿）濺入眼睛、口腔等黏膜，或接觸非完整皮膚，同樣構成需要醫療評估的暴露事件，不能只看有沒有破皮流針孔。</p>
+        </div>
+      </article>
+
+      <article class="myth-card">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-body-2" onclick="toggleMyth(2, this)">
+          <span>迷思 2：傷口只有一個小洞、甚至沒流多少血，應該不用處理？</span>
+          <span class="chip" data-status="alert">錯・不能只看流血</span>
+        </button>
+        <div id="myth-body-2" class="myth-answer" hidden>
+          <p class="prose"><strong>實證事實：</strong>傷口大小或流血量不是唯一判斷標準。感染風險受「傷口深度、是否為空心針、器械上有無可見血液、針具是否曾進入病人血管」及來源感染狀態共同影響。</p>
+        </div>
+      </article>
+
+      <article class="myth-card">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-body-3" onclick="toggleMyth(3, this)">
+          <span>迷思 3：小時候打過 B 肝疫苗，就永遠不用擔心 HBV？</span>
+          <span class="chip" data-status="watch">不完全正確</span>
+        </button>
+        <div id="myth-body-3" class="myth-answer" hidden>
+          <p class="prose"><strong>實證事實：</strong>醫療人員應確認完整疫苗接種紀錄，以及是否曾產生足夠保護性抗體（<code>anti-HBs ≥ 10 mIU/mL</code>）。曾證實具疫苗反應者與從未確認抗體者，後續是否需追加疫苗或施打 HBIG 的處置不同。</p>
+        </div>
+      </article>
+
+      <article class="myth-card">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-body-4" onclick="toggleMyth(4, this)">
+          <span>迷思 4：HCV 沒有預防藥物（PEP），萬一感染就沒救了？</span>
+          <span class="chip" data-status="ok">錯・多數可治癒</span>
+        </button>
+        <div id="myth-body-4" class="myth-answer" hidden>
+          <p class="prose"><strong>實證事實：</strong>雖然 HCV 目前無建議使用的暴露後預防用藥或疫苗，但若依時程追蹤（4–6 週 HCV RNA；3、6 個月 anti-HCV 與 ALT）早期確診，現已有直接作用抗病毒藥物（DAAs），多數適合治療患者都能獲得治癒。</p>
+        </div>
+      </article>
+
+      <article class="myth-card">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-body-5" onclick="toggleMyth(5, this)">
+          <span>迷思 5：工作中被針扎是自己不小心，請假檢查會造成同事困擾？</span>
+          <span class="chip" data-status="alert">更錯・屬職業傷害</span>
+        </button>
+        <div id="myth-body-5" class="myth-answer" hidden>
+          <p class="prose"><strong>法規與實證：</strong>依照《勞工職業災害保險職業傷病審查準則》第 3 條，因執行職務而造成的傷害符合職業傷害認定原則。醫療人員不應因擔心麻煩同事而放棄通報與就醫，應依規定辦理通報、追蹤與職災權益。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 7: PREVENTION, REACTION POLL & HEART MESSAGE -->
+  <section id="sec-prevention" class="section-divider reveal-target">
+    <h2 class="section-heading">真正聰明的防護：讓安全器材與工作流程替醫護人員擋下風險</h2>
+    <p class="section-sub">
+      不要把針扎單純歸咎於個人操作失誤；安全器材、工作流程、人力配置與機構管理，同樣是預防的核心。
+    </p>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <span class="check-num">1</span>
+        <div><strong>優先使用安全設計針具</strong><br><span class="stat-caption">台灣近三成空心針扎傷原本已有安全替代器材可導入。</span></div>
+      </div>
+      <div class="check-item">
+        <span class="check-num">2</span>
+        <div><strong>避免使用後重新套回針帽</strong><br><span class="stat-caption">嚴格避免雙手回套（recapping），降低收整刺傷機率。</span></div>
+      </div>
+      <div class="check-item">
+        <span class="check-num">3</span>
+        <div><strong>立即丟入專用防穿刺容器</strong><br><span class="stat-caption">使用後第一時間妥善棄置，不讓尖銳物留在操作路徑。</span></div>
+      </div>
+      <div class="check-item">
+        <span class="check-num">4</span>
+        <div><strong>勿隨意放置於床邊或工作檯</strong><br><span class="stat-caption">避免下一位接手人員或清潔人員在不知情下被刺傷。</span></div>
+      </div>
+      <div class="check-item">
+        <span class="check-num">5</span>
+        <div><strong>維持適當照明與操作空間</strong><br><span class="stat-caption">急忙與昏暗環境是導致操作失手的高風險條件。</span></div>
+      </div>
+      <div class="check-item">
+        <span class="check-num">6</span>
+        <div><strong>落實標準防護與護目鏡</strong><br><span class="stat-caption">執行沖洗或有體液飛濺風險處置時，保護眼睛黏膜。</span></div>
+      </div>
+      <div class="check-item">
+        <span class="check-num">7</span>
+        <div><strong>建立清楚的機構通報與追蹤流程</strong><br><span class="stat-caption">包含明確評估窗口、PEP 給藥機制與職災權益保障。</span></div>
+      </div>
+    </div>
+
+    <!-- Heartfelt message -->
+    <div class="heart-quote" style="margin-top: var(--space-xl);">
+      <span class="chip" data-status="ok" style="margin-bottom: var(--space-sm);">吉米醫師的心靈小語</span>
+      <blockquote>
+        「一根小小的針，可能只有幾公分長；但它帶來的焦慮，可能讓一個人好幾個月都睡不好。照顧別人之前，也請記得好好照顧自己。我們不需要成為超人，更不需要用自己的健康，證明自己有多敬業。」
+      </blockquote>
+      <p class="prose" style="margin-top: var(--space-md); color: var(--on-surface-variant);">
+        醫師、護理師、檢驗師、清潔人員、牙科助理——每個在醫療現場努力工作的人，都不應該被迫承擔可以預防的感染風險。請記得：不要害怕通報，不要拖延就醫，不要忽略追蹤，也不要把職業安全當成一個人的責任。
+      </p>
+    </div>
+
+    <!-- Interactive reflection -->
+    <div class="status-card" data-status="info" style="margin-top: var(--space-xl);">
+      <span class="stat-label">換你說說看・醫療現場心理反應檢視</span>
+      <h3 class="subhead" style="margin: 0;">如果你曾遇過針扎或血液噴濺，當下的第一個念頭是什麼？</h3>
+      <div class="poll-grid" role="group" aria-label="選擇現場反應">
+        <button type="button" class="poll-btn" id="poll-A" aria-pressed="false" onclick="selectReaction('A')">A. 天啊！我是不是感染 HIV 了？</button>
+        <button type="button" class="poll-btn" id="poll-B" aria-pressed="false" onclick="selectReaction('B')">B. 趕快沖洗，然後通報、就醫！</button>
+        <button type="button" class="poll-btn" id="poll-C" aria-pressed="false" onclick="selectReaction('C')">C. 傷口很小，應該沒關係吧？</button>
+        <button type="button" class="poll-btn" id="poll-D" aria-pressed="false" onclick="selectReaction('D')">D. 最怕主管問：「你怎麼這麼不小心？」</button>
+      </div>
+      <div id="poll-feedback" class="callout" style="display: none;" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- REFERENCES & DISCLAIMER -->
+  <footer class="section-divider">
+    <h2 class="subhead">科學文獻與延伸閱讀</h2>
+    <ol class="ref-list">
+      <li><strong>Kofman AD, et al. (2025).</strong> 2025 US Public Health Service Guidelines for the Management of Occupational Exposures to Human Immunodeficiency Virus and Recommendations for Post-exposure Prophylaxis in Healthcare Settings. <em>Infection Control &amp; Hospital Epidemiology</em>, 46(9), 863–873. (doi: 10.1017/ice.2025.10254)</li>
+      <li><strong>Cardo DM, et al. (1997).</strong> A Case–Control Study of HIV Seroconversion in Health Care Workers after Percutaneous Exposure. <em>New England Journal of Medicine</em>, 337(21), 1485–1490. (doi: 10.1056/NEJM199711203372101)</li>
+      <li><strong>Moorman AC, et al. (2020).</strong> Testing and Clinical Management of Health Care Personnel Potentially Exposed to Hepatitis C Virus — CDC Guidance, United States, 2020. <em>MMWR Recommendations and Reports</em>, 69(6), 1–8. (doi: 10.15585/mmwr.rr6906a1)</li>
+      <li><strong>Centers for Disease Control and Prevention (2026).</strong> Responding to HBV Exposures in Health Care Settings. (cdc.gov/hepatitis-b/hcp/infection-control)</li>
+      <li><strong>衛生福利部疾病管制署（2021）。</strong>《扎傷及血液、體液暴觸之感染控制措施指引》。（cdc.gov.tw）</li>
+    </ol>
+    <p class="stat-caption" style="margin-top: var(--space-md);">
+      免責聲明：本文與互動檢核內容為一般健康教育資訊，不能取代個別暴露事件的專業醫療評估。若發生針扎或血液體液暴露，請立即清洗、通報並接受急診或感染科專業評估。
+    </p>
+  </footer>
+
+</main>
+
+<script>
+const VIRUS_DATA = {
+  hiv: {
+    status: `alert`,
+    chip: `無疫苗・有 PEP 黃金防線`,
+    title: `HIV：攻擊 CD4 T 淋巴球，經皮穿刺平均風險約 0.23%`,
+    summary: `接觸 HIV 陽性血液後，經皮穿刺的平均感染風險早年研究約為 0.3%，2025 年美國公共衛生署（USPHS）指引更新估計約為 0.23%。這不是每一次針扎都會感染的機率，而是特定暴露情境下的群體估計值。`,
+    factorsTitle: `影響傳染風險的四大評估因子（不可只看「有沒有流血」）：`,
+    factors: [
+      `傷口深度（深部穿刺風險顯著高於表淺刮傷）`,
+      `是否為空心針（空心針具內殘留血量通常高於實心縫合針）`,
+      `器械上是否有可見血液`,
+      `針具是否曾直接進入病人的血管`
+    ],
+    action: `若經醫師評估具感染風險，應於 24 小時內（不晚於 72 小時）儘早啟動 PEP，建議療程 28 天（如 Biktarvy BIC/FTC/TAF 單錠組合或其他整合酶抑制劑組合）。`
+  },
+  hbv: {
+    status: `ok`,
+    chip: `有疫苗可預防・anti-HBs ≥ 10 mIU/mL`,
+    title: `HBV：攻擊肝臟，重點在疫苗接種紀錄與是否曾達保護性抗體`,
+    summary: `B 型肝炎有疫苗可以預防，但不能只憑「小時候打過」就掉以輕心。醫療人員必須確認完整接種紀錄，以及是否曾證實產生足夠的保護性抗體（anti-HBs ≥ 10 mIU/mL）。`,
+    factorsTitle: `暴露後處置決策依據（非人人都需重打整套疫苗或 HBIG）：`,
+    factors: [
+      `來源病人的 HBsAg 檢驗狀態（陽性或陰性）`,
+      `受暴露者是否已完成完整 B 肝疫苗系列接種`,
+      `是否曾經檢驗證實 anti-HBs ≥ 10 mIU/mL 具疫苗保護反應`,
+      `依上述三項交互判斷是否需追加疫苗或施打 B 型肝炎免疫球蛋白（HBIG）`
+    ],
+    action: `依暴露風險約 6 個月追蹤，疫苗反應未確認者另行確認抗體反應。`
+  },
+  hcv: {
+    status: `watch`,
+    chip: `無疫苗・無 PEP・DAAs 多數可治癒`,
+    title: `HCV：急性期常無症狀，關鍵是定期檢驗與及早 DAAs 治療`,
+    summary: `C 型肝炎同樣感染肝臟，最大難題是急性感染可能沒有明顯症狀，卻仍可能持續進展為慢性肝炎。目前沒有可用的預防疫苗，也沒有建議使用的暴露後預防藥物（PEP）。`,
+    factorsTitle: `面對 HCV 暴露的標準醫療對策：`,
+    factors: [
+      `來源病人測 anti-HCV，若為陽性應進一步檢驗 HCV RNA`,
+      `受暴露者暴露當下檢驗 anti-HCV 建立基準`,
+      `追蹤 4–6 週可考慮檢驗 HCV RNA；第 3、6 個月追蹤 anti-HCV 與 ALT`,
+      `一旦確認感染，及早轉介使用直接作用抗病毒藥物（DAAs），多數患者可治癒`
+    ],
+    action: `切勿因為當下沒有預防藥可吃、也沒有身體不適，就忽略第 4–6 週及 3、6 個月的抽血追蹤。`
+  }
+};
+
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function selectVirus(key) {
+  const data = VIRUS_DATA[key];
+  const panel = document.getElementById(`virus-panel`);
+  if (!data || !panel) return;
+
+  [`hiv`, `hbv`, `hcv`].forEach(function(k) {
+    const tab = document.getElementById(`tab-` + k);
+    if (tab) tab.setAttribute(`aria-selected`, k === key ? `true` : `false`);
+  });
+
+  if (data.status === `ok`) {
+    panel.style.borderLeftColor = `var(--tertiary)`;
+  } else if (data.status === `alert`) {
+    panel.style.borderLeftColor = `var(--error)`;
+  } else {
+    panel.style.borderLeftColor = `var(--warning)`;
+  }
+
+  const listItems = data.factors.map(function(f) {
+    return `<li><span class="factor-dot" aria-hidden="true"></span><span>` + f + `</span></li>`;
+  }).join(``);
+
+  panel.innerHTML =
+    `<div class="vignette-meta" style="margin-bottom: var(--space-sm);">` +
+      `<span class="chip" data-status="` + data.status + `">` + data.chip + `</span>` +
+    `</div>` +
+    `<h3 class="subhead">` + data.title + `</h3>` +
+    `<p class="prose">` + data.summary + `</p>` +
+    `<p class="prose" style="margin-top: var(--space-md); font-weight: 700;">` + data.factorsTitle + `</p>` +
+    `<ul class="factor-list">` + listItems + `</ul>` +
+    `<div class="callout" style="margin-top: var(--space-md);"><strong>處置核心：</strong>` + data.action + `</div>`;
+}
+
+function setWashRoute(route) {
+  const skinBtn = document.getElementById(`wash-btn-skin`);
+  const mucosaBtn = document.getElementById(`wash-btn-mucosa`);
+  const detail = document.getElementById(`wash-detail`);
+  if (!detail) return;
+
+  if (skinBtn) skinBtn.setAttribute(`aria-pressed`, route === `skin` ? `true` : `false`);
+  if (mucosaBtn) mucosaBtn.setAttribute(`aria-pressed`, route === `mucosa` ? `true` : `false`);
+
+  if (route === `skin`) {
+    detail.innerHTML =
+      `<div class="do-dont-grid">` +
+        `<div class="do-box">` +
+          `<strong>正確做法（立即執行）</strong>` +
+          `<ul class="clean-list">` +
+            `<li>在流動清水下持續沖洗約 <strong>5 分鐘</strong></li>` +
+            `<li>可以使用溫和肥皂清洗傷口周圍</li>` +
+          `</ul>` +
+        `</div>` +
+        `<div class="dont-box">` +
+          `<strong>絕對避免（勿造成二次傷害）</strong>` +
+          `<ul class="clean-list">` +
+            `<li>不要用力擠壓傷口企圖擠出血</li>` +
+            `<li>不要使用漂白水或其他侵蝕性藥劑消毒</li>` +
+          `</ul>` +
+        `</div>` +
+      `</div>`;
+  } else {
+    detail.innerHTML =
+      `<div class="do-dont-grid">` +
+        `<div class="do-box">` +
+          `<strong>眼睛／口腔黏膜正確沖洗</strong>` +
+          `<ul class="clean-list">` +
+            `<li>立即以大量流動清水或生理食鹽水充分沖洗眼睛或漱口</li>` +
+            `<li>若配戴隱形眼鏡，沖洗後留意移除並繼續清洗</li>` +
+          `</ul>` +
+        `</div>` +
+        `<div class="dont-box">` +
+          `<strong>常見誤區提醒</strong>` +
+          `<ul class="clean-list">` +
+            `<li>不要搓揉眼睛以免造成角膜或黏膜微破損</li>` +
+            `<li>不要用刺激性酒精或消毒水沖洗黏膜</li>` +
+          `</ul>` +
+        `</div>` +
+      `</div>`;
+  }
+}
+
+function loadPreset(presetName) {
+  const routeEl = document.getElementById(`inp-route`);
+  const hoursEl = document.getElementById(`inp-hours`);
+  const hbvEl = document.getElementById(`inp-hbv`);
+  if (!routeEl || !hoursEl || !hbvEl) return;
+
+  if (presetName === `xiaomei`) {
+    routeEl.value = `hollow_blood`;
+    hoursEl.value = `under24`;
+    hbvEl.value = `untested`;
+  } else if (presetName === `urineEye`) {
+    routeEl.value = `mucosa_blood`;
+    hoursEl.value = `under24`;
+    hbvEl.value = `responder`;
+  } else if (presetName === `clinicLate`) {
+    routeEl.value = `hollow_blood`;
+    hoursEl.value = `24to72`;
+    hbvEl.value = `unvaccinated`;
+  }
+  updateChecker();
+}
+
+function updateChecker() {
+  const routeEl = document.getElementById(`inp-route`);
+  const hoursEl = document.getElementById(`inp-hours`);
+  const hbvEl = document.getElementById(`inp-hbv`);
+  const outEl = document.getElementById(`checker-output`);
+  if (!routeEl || !hoursEl || !hbvEl || !outEl) return;
+
+  const route = routeEl.value;
+  const hours = hoursEl.value;
+  const hbv = hbvEl.value;
+
+  let washAdvice = ``;
+  let routeRiskBadge = `alert`;
+  let routeRiskLabel = `屬需評估之醫療暴露`;
+
+  if (route === `hollow_blood`) {
+    washAdvice = `立即於流動清水下沖洗約 5 分鐘（可用肥皂），切勿用力擠壓傷口或塗抹漂白水等侵蝕性藥劑。`;
+    routeRiskLabel = `高關注暴露（空心針／深傷口／可見血液）`;
+  } else if (route === `superficial`) {
+    washAdvice = `於流動清水下沖洗約 5 分鐘，可用肥皂；別因傷口小就省略通報，仍須評估器械類型與來源狀態。`;
+    routeRiskBadge = `watch`;
+    routeRiskLabel = `需評估暴露（視傷口深度與來源狀態）`;
+  } else if (route === `mucosa_blood`) {
+    washAdvice = `立即以大量流動清水或生理食鹽水充分沖洗眼睛或口腔黏膜，避免揉眼，並通報就醫。`;
+    routeRiskBadge = `watch`;
+    routeRiskLabel = `黏膜暴露（眼睛／口腔屬黏膜入口）`;
+  } else if (route === `nonintact_skin`) {
+    washAdvice = `立即以流動清水與肥皂充分清洗接觸處，確認皮膚破損程度與來源病人血液狀態。`;
+    routeRiskBadge = `watch`;
+    routeRiskLabel = `非完整皮膚血液暴露`;
+  } else {
+    washAdvice = `以流動清水或生理食鹽水沖洗即可。沒有血液污染的尿液通常不是 HIV 傳播途徑；但仍建議確認確實無可見血絲並依院內規定記錄。`;
+    routeRiskBadge = `ok`;
+    routeRiskLabel = `極低風險（無血污染尿液）`;
+  }
+
+  let pepStatus = `info`;
+  let pepText = ``;
+  if (route === `urine_clean`) {
+    pepStatus = `ok`;
+    pepText = `無血液污染之尿液通常非 HIV 傳播途徑，一般不需啟動 HIV PEP；但若不確定是否含血液，仍應由醫師確認。`;
+  } else if (hours === `under24`) {
+    pepStatus = `ok`;
+    pepText = `目前處於 <strong>24 小時內最佳評估視窗</strong>！請立即抽血檢驗來源第四代 HIV Ag/Ab 與自身基準值；若醫師評估具風險，應儘速啟動 28 天 PEP 療程（如 Biktarvy 單錠組合）。`;
+  } else if (hours === `24to72`) {
+    pepStatus = `watch`;
+    pepText = `已超過 24 小時但仍在 <strong>72 小時建議上限內</strong>！請立刻前往急診或感染科評估，若來源具風險仍應儘快啟動 28 天 PEP。`;
+  } else {
+    pepStatus = `alert`;
+    pepText = `已超過 72 小時建議 PEP 起始視窗，請仍立即向醫療單位通報並由感染科醫師評估後續基準與追蹤檢驗（當下、4–6 週、12 週）。`;
+  }
+
+  let hbvStatus = `ok`;
+  let hbvText = ``;
+  if (hbv === `responder`) {
+    hbvStatus = `ok`;
+    hbvText = `曾證實具 <code>anti-HBs ≥ 10 mIU/mL</code> 疫苗保護反應者，通常具保護力，不一定需要 HBIG 或重新接種，仍應提供紀錄供醫師核對來源 HBsAg。`;
+  } else if (hbv === `untested`) {
+    hbvStatus = `watch`;
+    hbvText = `雖曾接種但從未確認抗體達標，醫師會依來源病人 HBsAg 狀態與您此次抽血結果（HBsAg、anti-HBs、anti-HBc），判斷是否需追加疫苗或 HBIG。`;
+  } else {
+    hbvStatus = `alert`;
+    hbvText = `未完整接種或不確定史者屬易感族群，若來源病人為 HBsAg 陽性或狀態不明，需由醫師評估施打 HBIG 與補齊 B 肝疫苗系列，並追蹤約 6 個月。`;
+  }
+
+  outEl.innerHTML =
+    `<article class="status-card" data-status="` + routeRiskBadge + `">` +
+      `<div class="vignette-meta">` +
+        `<span class="stat-label">步驟 1–2・現場沖洗與通報等級</span>` +
+        `<span class="chip" data-status="` + routeRiskBadge + `">` + routeRiskLabel + `</span>` +
+      `</div>` +
+      `<p class="prose">` + washAdvice + ` 請於 24 小時內向單位報告，完整記錄時間、途徑、針具、深度、可見血液與來源病人資訊。</p>` +
+    `</article>` +
+    `<article class="status-card" data-status="` + pepStatus + `">` +
+      `<span class="stat-label">HIV 暴露後預防用藥（PEP）決策提醒</span>` +
+      `<p class="prose">` + pepText + `</p>` +
+    `</article>` +
+    `<article class="status-card" data-status="` + hbvStatus + `">` +
+      `<span class="stat-label">HBV 免疫狀態與處置方向</span>` +
+      `<p class="prose">` + hbvText + `</p>` +
+    `</article>` +
+    `<article class="status-card" data-status="info">` +
+      `<span class="stat-label">HCV 追蹤提醒（無 PEP，需按時抽血）</span>` +
+      `<p class="prose">若來源 anti-HCV 陽性或不明，請務必於 4–6 週考慮檢測 HCV RNA，並於 3 個月及 6 個月追蹤 anti-HCV 與 ALT；早期確診可使用 DAAs 治療，多數可治癒。</p>` +
+    `</article>`;
+}
+
+function toggleMyth(num, btn) {
+  const body = document.getElementById(`myth-body-` + num);
+  if (!body || !btn) return;
+  const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+  btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+  body.hidden = isExpanded;
+}
+
+function toggleAllMyths(expand) {
+  for (let i = 1; i <= 5; i++) {
+    const body = document.getElementById(`myth-body-` + i);
+    if (!body) continue;
+    const card = body.closest(`.myth-card`);
+    const btn = card ? card.querySelector(`.myth-trigger`) : null;
+    body.hidden = !expand;
+    if (btn) btn.setAttribute(`aria-expanded`, expand ? `true` : `false`);
+  }
+}
+
+const POLL_MESSAGES = {
+  A: `<strong>完全可以理解的正常反應！</strong> 就像小美護理師當下一樣，腦袋瞬間只剩三個字。但請把恐慌交給數據：HIV 經皮穿刺平均風險約 0.23%（2025 USPHS 指引），而且只要在 24 小時內通報評估，還有 PEP 黃金防線能幫你把關。`,
+  B: `<strong>教科書等級的黃金反應！</strong> 流動清水沖洗 5 分鐘（或生理食鹽水沖眼）、不擠壓傷口、24 小時內通報並接受基準抽血與後續追蹤，正是保護自己最有效的方式。`,
+  C: `<strong>千萬別用「傷口大小」賭運氣！</strong> 感染風險取決於傷口深度、是否空心針、有無可見血液與來源感染狀態，就算只有小針孔也一定要通報與評估。`,
+  D: `<strong>這正是醫院文化最需要改變的地方。</strong> 台灣近三成空心針扎原本就有安全替代器材，針扎往往與器材、動線與人力配置有關，且依《勞工職業災害保險職業傷病審查準則》第 3 條屬職業傷害，你絕對有權獲得安全防護與醫療照護。`
+};
+
+function selectReaction(choice) {
+  [`A`, `B`, `C`, `D`].forEach(function(k) {
+    const btn = document.getElementById(`poll-` + k);
+    if (btn) btn.setAttribute(`aria-pressed`, k === choice ? `true` : `false`);
+  });
+
+  const box = document.getElementById(`poll-feedback`);
+  if (!box) return;
+  box.innerHTML = POLL_MESSAGES[choice] || ``;
+  box.style.display = `block`;
+}
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll(`.reveal-target`);
+  if (!targets.length || typeof IntersectionObserver === `undefined`) return;
+
+  targets.forEach(function(el) {
+    el.classList.add(`reveal-pending`);
+  });
+
+  const observer = new IntersectionObserver(function(entries, obs) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove(`reveal-pending`);
+        entry.target.classList.add(`reveal-visible`);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  targets.forEach(function(el) {
+    observer.observe(el);
+  });
+}
+
+document.addEventListener(`DOMContentLoaded`, function() {
+  selectVirus(`hiv`);
+  setWashRoute(`skin`);
+  updateChecker();
+  initScrollReveal();
+});
+</script>
+</body>
+</html>
