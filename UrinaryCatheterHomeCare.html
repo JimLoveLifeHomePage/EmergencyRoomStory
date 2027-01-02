@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>槑喆醫師健康課｜阿仁伯的「12 小時憋尿事件」：為什麼帶著導尿管回家，反而是最穩當的選擇？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Traditional Chinese primary + Vitals Latin pair) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative, tuned for Traditional Chinese readability) */
+      --display-size: clamp(1.85rem, 1.3rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.5rem, 1.25rem + 1vw, 1.95rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Page frame with Vitals 6px teal top bar */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0;
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .subhead-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Vitals Treatment #4: Reassurance chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.2;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background: color-mix(in srgb, var(--warning) 13%, var(--background));
+      color: var(--on-surface);
+    }
+
+    /* Vitals Treatment #1: Status accent bar card */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--warning); }
+
+    /* Key figures row */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.35rem + 1vw, 2.25rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-caption {
+      font-size: 0.925rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .metric-caption[data-tone="ok"] { color: var(--secondary); }
+    .metric-caption[data-tone="alert"] { color: var(--error); }
+    .metric-caption[data-tone="info"] { color: var(--on-primary-container); }
+
+    /* Section wash band */
+    .wash-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .section-block:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Quick jump / progress strip */
+    .story-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .story-nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .story-nav-link:hover {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Story dialogue cards */
+    .dialogue-stack {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 68ch;
+    }
+
+    .dialogue-line {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .dialogue-line.is-doctor {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+
+    .speaker-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .dialogue-line:not(.is-doctor) .speaker-tag {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-primary-container);
+    }
+    .callout p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .callout-alert {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+      border-left: var(--status-bar-width) solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+    }
+    .callout-alert .callout-title {
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-outline {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-tab {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-ghost {
+      background: var(--background);
+      color: var(--error);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-danger-ghost:hover {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive Anatomy Stage Panel */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .viz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 290px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.975rem;
+    }
+    thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* FAQ grid */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .faq-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .faq-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .faq-card[data-status="watch"] { border-left-color: var(--warning); }
+    .faq-card.is-hidden { display: none; }
+
+    .faq-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 0.975rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cause tags grid */
+    .cause-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .cause-pill {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+    .cause-pill strong {
+      display: block;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+    .cause-pill span {
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    /* PVR Meter & Evidence Charts */
+    .chart-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .chart-svg-wrap {
+      min-height: 220px;
+      width: 100%;
+    }
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.14;
+      stroke: none;
+    }
+
+    /* TWOC 4-step interactive pathway */
+    .pathway-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .step-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .step-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    /* Home Care Checklist & Red Flags */
+    .care-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .checklist-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      height: 10px;
+      width: 100%;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .check-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .check-item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item-label:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item-label.is-checked {
+      background: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+      border-color: var(--tertiary);
+    }
+
+    .check-input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .check-text span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Red Flag Triage Buttons */
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .flag-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .flag-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .flag-btn[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    /* 5 Takeaways list */
+    .takeaway-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .takeaway-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+    }
+    .takeaway-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      min-width: 1.8rem;
+    }
+
+    /* References & Footer */
+    .ref-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ref-item {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ref-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-pill {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .status-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      min-height: 1.4em;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .split-panel,
+      .care-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .wash-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .dialogue-line {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HERO -->
+      <header class="section-header">
+        <div class="kicker-row">
+          <span class="chip" data-status="info">槑喆醫師健康課</span>
+          <span class="chip">急性尿滯留衛教故事與臨床指引解析</span>
+        </div>
+        <h1 class="hero-title">阿仁伯的「12 小時憋尿事件」：為什麼帶著導尿管回家，反而是最穩當的選擇？</h1>
+        <p class="lede">膀胱不是水庫，蓄太滿會「警報大響」。從 68 歲阿仁伯的週末夜急診經歷，一次看懂急性尿滯留的成因、為何急診不建議立刻拔管、門診拔管試驗（TWOC）如何評估，以及帶著導尿管回家的安全照護重點。</p>
+
+        <div class="metrics-grid">
+          <article class="status-card" data-status="alert">
+            <div class="metric-label">急診前憋尿時間</div>
+            <div class="metric-value">12 小時</div>
+            <p class="metric-caption" data-tone="alert">下腹像塞了氣球，屬緊急狀況，不能「再忍一下」</p>
+          </article>
+          <article class="status-card" data-status="info">
+            <div class="metric-label">急診 Foley 單次引流量</div>
+            <div class="metric-value">&gt; 500 mL</div>
+            <p class="metric-caption" data-tone="info">代表當時極度脹滿，不等於永久損傷或正式殘尿量</p>
+          </article>
+          <article class="status-card" data-status="ok">
+            <div class="metric-label">α1 阻斷劑輔助拔管成功率</div>
+            <div class="metric-value">60.2%</div>
+            <p class="metric-caption" data-tone="ok">Cochrane 回顧顯示顯著高於安慰劑組的 38.1%（中等證據）</p>
+          </article>
+        </div>
+      </header>
+
+      <!-- JUMP NAVIGATION -->
+      <nav class="story-nav" aria-label="章節導覽">
+        <a class="story-nav-link" href="#story">急診故事與導尿比較</a>
+        <a class="story-nav-link" href="#qa">阿仁伯的 8 個擔心</a>
+        <a class="story-nav-link" href="#science">500 mL 與 TWOC 實證</a>
+        <a class="story-nav-link" href="#homecare">居家照護清單與警訊</a>
+        <a class="story-nav-link" href="#takeaways">5 大重點與文獻</a>
+      </nav>
+
+      <!-- SECTION 1: STORY & CATHETER ANATOMY -->
+      <section id="story" class="section-block reveal-section">
+        <div class="section-header">
+          <span class="section-kicker">第一幕・週末夜的急診室</span>
+          <h2 class="section-title">第一回合「間歇性導尿」過不去，第二回合 Foley 順利引流減壓</h2>
+          <p class="prose">阿仁伯今年 68 歲，平常最愛跟鄰居說：「我這輩子沒讓任何東西難倒我。」直到那個週六晚上，他在馬桶前站了 20 分鐘，一滴都沒有。他喝了熱茶、聽了水聲、連拿手歌都哼了，結果還是排不出來。</p>
+          <p class="prose">12 小時過去，下腹部像塞了一顆越吹越大的氣球。阿仁伯太太看他坐立難安，決定不聽那句「再等一下就好」，直接帶他衝急診。</p>
+        </div>
+
+        <div class="dialogue-stack">
+          <div class="dialogue-line is-doctor">
+            <span class="speaker-tag">急診醫師</span>
+            <span>「阿伯，您的膀胱脹得很滿喔。這叫<strong>急性尿滯留</strong>，就是膀胱裡有尿，卻排不出來。我們要先試著幫您把尿引出來。」</span>
+          </div>
+          <div class="dialogue-line">
+            <span class="speaker-tag">阿仁伯</span>
+            <span>「所以第一回合細管放不進去，是我的尿道不給面子嗎？」</span>
+          </div>
+          <div class="dialogue-line is-doctor">
+            <span class="speaker-tag">急診醫師</span>
+            <span>「不是您的錯啦。常見原因是攝護腺腫大、尿道狹窄，或是組織腫脹，讓路變得又窄又彎。我們改用 <strong>Foley 留置導尿管</strong>，前端有個小水球固定在膀胱內。」</span>
+          </div>
+          <div class="dialogue-line">
+            <span class="speaker-tag">阿仁伯</span>
+            <span>「（引流超過 500 mL 後）醫生……我現在感覺自己年輕 20 歲！……什麼？要帶著它回家？那是手機充電線嗎？」</span>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Schematic -->
+        <div class="wash-band">
+          <div class="split-panel">
+            <div class="viz-card">
+              <div class="section-header">
+                <span class="section-kicker">互動圖解・點選切換臨床情境</span>
+                <h3 class="subhead-title" id="catheter-stage-title">情境 1：急性尿滯留，膀胱過度脹滿</h3>
+              </div>
+
+              <div class="button-row" role="group" aria-label="切換導尿情境">
+                <button type="button" class="btn btn-tab" id="btn-stage-aur" aria-pressed="true" onclick="setCatheterStage('aur')">1. 急性尿滯留</button>
+                <button type="button" class="btn btn-tab" id="btn-stage-icp" aria-pressed="false" onclick="setCatheterStage('icp')">2. 間歇性導尿 (ICP)</button>
+                <button type="button" class="btn btn-tab" id="btn-stage-foley" aria-pressed="false" onclick="setCatheterStage('foley')">3. Foley 留置導尿</button>
+              </div>
+
+              <div class="svg-stage" aria-live="polite">
+                <svg id="catheter-svg" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="膀胱與導尿管路徑示意圖">
+                  <!-- Pelvic / background context -->
+                  <rect x="10" y="10" width="440" height="280" rx="12" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                  <!-- Bladder shape -->
+                  <path id="svg-bladder" d="M 130 95 C 130 35, 330 35, 330 95 C 330 148, 278 168, 250 176 L 250 190 L 210 190 L 210 176 C 182 168, 130 148, 130 95 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+
+                  <!-- Urine fluid fill inside bladder -->
+                  <path id="svg-urine" d="M 135 90 C 135 45, 325 45, 325 90 C 325 144, 275 164, 248 173 L 212 173 C 185 164, 135 144, 135 90 Z" fill="var(--data-3)" fill-opacity="0.28"/>
+
+                  <!-- Prostate / narrowed urethral passage -->
+                  <ellipse cx="195" cy="196" rx="22" ry="15" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <ellipse cx="265" cy="196" rx="22" ry="15" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+
+                  <!-- Urethra channel -->
+                  <path d="M 222 176 L 222 252 Q 222 272 252 272 L 320 272" fill="none" stroke="var(--outline)" stroke-width="12" stroke-linecap="round"/>
+                  <path d="M 222 176 L 222 252 Q 222 272 252 272 L 320 272" fill="none" stroke="var(--background)" stroke-width="8" stroke-linecap="round"/>
+
+                  <!-- Stage 2: ICP Blocked Catheter -->
+                  <g id="svg-group-icp" style="display: none;">
+                    <path d="M 332 272 L 252 272 Q 222 272 222 252 L 222 206" fill="none" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="222" cy="202" r="7" fill="var(--error)" fill-opacity="0.25" stroke="var(--error)" stroke-width="2"/>
+                    <text x="292" y="210" font-size="13" font-weight="700" fill="var(--error)">通道狹窄彎曲，導管受阻</text>
+                  </g>
+
+                  <!-- Stage 3: Foley Catheter + Balloon -->
+                  <g id="svg-group-foley" style="display: none;">
+                    <path d="M 340 272 L 252 272 Q 222 272 222 252 L 222 145" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round"/>
+                    <!-- Balloon inside bladder neck -->
+                    <circle cx="222" cy="155" r="14" fill="var(--tertiary)" fill-opacity="0.25" stroke="var(--tertiary)" stroke-width="2"/>
+                    <text x="255" y="148" font-size="13" font-weight="700" fill="var(--secondary)">小水球注水固定</text>
+                    <text x="255" y="164" font-size="12" fill="var(--on-surface-variant)">（拔除前須先抽空水球）</text>
+                    <text x="348" y="276" font-size="12" font-weight="700" fill="var(--primary)">接封閉式尿袋</text>
+                  </g>
+
+                  <!-- Static anatomical labels -->
+                  <text id="svg-bladder-label" x="230" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-surface)">膀胱過度脹大（&gt; 500 mL）</text>
+                  <text id="svg-bladder-sub" x="230" y="116" text-anchor="middle" font-size="12.5" fill="var(--on-surface-variant)">有強烈尿意卻無法排出</text>
+                  <text x="165" y="200" text-anchor="end" font-size="12" fill="var(--on-surface-variant)">攝護腺／尿道周圍</text>
+                </svg>
+              </div>
+              <p class="prose" id="catheter-stage-desc">當尿道出口因為攝護腺腫大、狹窄或組織腫脹變得又窄又彎時，尿液無法排出，膀胱會在短時間內急速脹大並引發劇痛。</p>
+            </div>
+
+            <div class="viz-card">
+              <h3 class="subhead-title">間歇性導尿（ICP）vs. Foley 留置導尿管</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">比較項目</th>
+                      <th scope="col">間歇性導尿（ICP）</th>
+                      <th scope="col">Foley 留置導尿管</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>操作方式</strong></td>
+                      <td>放入細管、排空尿液後立即拔除</td>
+                      <td>放入後留在膀胱，前端以小水球固定</td>
+                    </tr>
+                    <tr>
+                      <td><strong>主要優點</strong></td>
+                      <td><span class="chip" data-status="ok">感染風險較低</span><br>無持續留置管路，CDC 指引對排空障礙病人優先考量</td>
+                      <td><span class="chip" data-status="info">持續引流減壓</span><br>較適合通道狹窄彎曲、無法順利反覆導尿的急性狀況</td>
+                    </tr>
+                    <tr>
+                      <td><strong>臨床限制</strong></td>
+                      <td>若導管受阻過不去，即無法完成引流</td>
+                      <td>留置時間越長，感染與不適風險越高，需限期評估移除</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">
+                <p class="callout-title">為什麼不一直用單次導尿就好？</p>
+                <p>間歇性導尿沒有留置管路，長期確實較安全；但在急診通道受阻或膀胱被撐太久尚未恢復收縮力時，Foley 能安全通過並持續讓膀胱休息。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 8 PATIENT WORRIES -->
+      <section id="qa" class="section-block reveal-section">
+        <div class="section-header">
+          <span class="section-kicker">第二幕・急診床邊的醫病對話</span>
+          <h2 class="section-title">阿仁伯的 8 個擔心一次問清楚：這是「復原期的小幫手」，不是終身綁約</h2>
+          <p class="prose">聽到要帶著導尿管回家，阿仁伯的擔心一口氣全冒出來。點選下方分類篩選，逐題看急診醫師如何用實證與同理心回答。</p>
+        </div>
+
+        <div class="button-row" role="group" aria-label="篩選醫病問答分類">
+          <button type="button" class="btn btn-tab" id="faq-btn-all" aria-pressed="true" onclick="filterFaq('all')">全部 8 題</button>
+          <button type="button" class="btn btn-tab" id="faq-btn-safety" aria-pressed="false" onclick="filterFaq('safety')">安全與感染（Q1–Q3）</button>
+          <button type="button" class="btn btn-tab" id="faq-btn-duration" aria-pressed="false" onclick="filterFaq('duration')">留置時間與原因（Q4–Q5）</button>
+          <button type="button" class="btn btn-tab" id="faq-btn-twoc" aria-pressed="false" onclick="filterFaq('twoc')">門診拔管（Q6–Q8）</button>
+        </div>
+
+        <div class="faq-grid" id="faq-grid">
+          <article class="faq-card" data-category="safety" data-status="watch">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="watch">Q1・尿道安全</span>
+            </div>
+            <h3 class="faq-q">導尿管會傷害尿道嗎？</h3>
+            <p class="faq-a">短期留置通常耐受度不錯，但可能有尿道刺激、輕微不適或少量血尿。若導管被拉扯或留置時間拉長，風險就會增加，因此要妥善固定並限制留置時間。</p>
+          </article>
+
+          <article class="faq-card" data-category="safety" data-status="watch">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="watch">Q2・感染風險</span>
+            </div>
+            <h3 class="faq-q">帶著管子會感染嗎？</h3>
+            <p class="faq-a">會有風險，這叫「導尿管相關泌尿道感染（CAUTI）」。留置越久風險越高，所以核心原則是盡量縮短留置天數，同時保持手部與管路清潔。</p>
+          </article>
+
+          <article class="faq-card" data-category="safety" data-status="info">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="info">Q3・膀胱機能</span>
+            </div>
+            <h3 class="faq-q">導尿管或憋太久會傷害膀胱嗎？</h3>
+            <p class="faq-a">留置可能引起膀胱痙攣（一陣陣緊縮與想尿感），長期留置也有其他併發症。但不能只因為單次引流超過 500 mL，就斷定膀胱一定永久受損。</p>
+          </article>
+
+          <article class="faq-card" data-category="duration" data-status="ok">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="ok">Q4・恢復機會</span>
+            </div>
+            <h3 class="faq-q">會不會一輩子都要導尿？</h3>
+            <p class="faq-a">不一定。許多人是因為某個誘因（例如攝護腺肥大、便秘、藥物或感染）發作，處理後有機會恢復排尿。但是否能恢復要看病因與個人狀況，無法事前保證。</p>
+          </article>
+
+          <article class="faq-card" data-category="duration" data-status="info">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="info">Q5・不急著拔</span>
+            </div>
+            <h3 class="faq-q">為什麼不在急診排空後直接拔掉？</h3>
+            <p class="faq-a">膀胱被撐太久後，收縮力通常需要時間恢復；加上發炎或腫脹未退，太早拔掉很容易再次尿不出來，結果反而得回急診再插一次管。</p>
+          </article>
+
+          <article class="faq-card" data-category="twoc" data-status="info">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="info">Q6・專科銜接</span>
+            </div>
+            <h3 class="faq-q">為什麼建議到泌尿科門診再拔？</h3>
+            <p class="faq-a">泌尿科門診能有餘裕地找出真正誘因、調整協助排尿的藥物（如 α1 阻斷劑），並在完整評估後安排安全的拔管試驗（TWOC）。</p>
+          </article>
+
+          <article class="faq-card" data-category="twoc" data-status="ok">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="ok">Q7・門診評估</span>
+            </div>
+            <h3 class="faq-q">在門診真的可以安全拔管嗎？</h3>
+            <p class="faq-a">多數合適的病人可以在門診安排拔管。但前提是先確認沒有未受控的感染、嚴重血尿、發燒、腎功能惡化或其他需要住院處理的狀況。</p>
+          </article>
+
+          <article class="faq-card" data-category="twoc" data-status="ok">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="chip" data-status="ok">Q8・備案規劃</span>
+            </div>
+            <h3 class="faq-q">萬一拔了還是尿不出來怎麼辦？</h3>
+            <p class="faq-a">醫師會重新評估，可能先再放回導尿管讓膀胱休息、調整藥物或進一步檢查。拔管無法保證一次成功，但失敗了也有後續方案，不是世界末日。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MEDICAL SCIENCE & EVIDENCE -->
+      <section id="science" class="section-block reveal-section">
+        <div class="section-header">
+          <span class="section-kicker">第三幕・醫學知識與實證解析</span>
+          <h2 class="section-title">破除三個關鍵疑問：原因不只攝護腺、500 mL 不等於殘尿量、為何用藥能幫拔管</h2>
+        </div>
+
+        <!-- Causes of AUR -->
+        <div class="viz-card">
+          <h3 class="subhead-title">急性尿滯留不是攝護腺肥大的專利：常見誘因一覽</h3>
+          <p class="prose">突然無法排尿且伴隨下腹脹痛，必須儘快引流以免傷害膀胱功能甚至影響腎臟。但臨床上不能把所有尿滯留都歸咎於攝護腺，以下誘因都可能單獨或同時發生：</p>
+          <div class="cause-grid">
+            <div class="cause-pill">
+              <strong>攝護腺肥大</strong>
+              <span>男性最常見出口阻塞原因之一</span>
+            </div>
+            <div class="cause-pill">
+              <strong>嚴重便秘</strong>
+              <span>直腸糞便壓迫尿道影響排空</span>
+            </div>
+            <div class="cause-pill">
+              <strong>特定藥物影響</strong>
+              <span>部分抗組織胺、抗膽鹼或感冒藥</span>
+            </div>
+            <div class="cause-pill">
+              <strong>泌尿道感染</strong>
+              <span>局部發炎腫脹引發急性阻塞</span>
+            </div>
+            <div class="cause-pill">
+              <strong>尿道狹窄／結石</strong>
+              <span>尿道管腔結構變窄或卡住</span>
+            </div>
+            <div class="cause-pill">
+              <strong>神經或術後狀況</strong>
+              <span>膀胱收縮訊號受阻或麻醉後暫時失調</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 500 mL vs PVR + Cochrane Data -->
+        <div class="split-panel">
+          <div class="chart-box">
+            <h3 class="chart-title">觀念釐清：急診「引流量 &gt; 500 mL」不等於「排尿後殘尿量（PVR）」</h3>
+            <div class="button-row" role="group" aria-label="切換容量概念對比">
+              <button type="button" class="btn btn-tab" id="btn-vol-er" aria-pressed="true" onclick="setVolumeView('er')">急診減壓瞬間</button>
+              <button type="button" class="btn btn-tab" id="btn-vol-pvr" aria-pressed="false" onclick="setVolumeView('pvr')">門診拔管後測 PVR</button>
+            </div>
+            <div class="chart-svg-wrap">
+              <svg id="pvr-svg" viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="急診引流量與排尿後殘尿量概念對比圖">
+                <rect x="0" y="0" width="420" height="210" fill="var(--background)"/>
+                <!-- Target reference band (Vitals Treatment #5) -->
+                <rect class="range-band" x="55" y="122" width="335" height="48" rx="4"/>
+                <text x="385" y="142" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--secondary)">門診評估可接受殘尿區間</text>
+                <text x="385" y="158" text-anchor="end" font-size="11" fill="var(--secondary)">（須由醫師依臨床狀況判讀）</text>
+
+                <!-- Horizontal gridlines -->
+                <line x1="55" y1="40" x2="390" y2="40" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="55" y1="85" x2="390" y2="85" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="55" y1="130" x2="390" y2="130" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="55" y1="170" x2="390" y2="170" stroke="var(--outline)" stroke-width="1.5"/>
+
+                <text x="48" y="44" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">600 mL</text>
+                <text x="48" y="89" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">350 mL</text>
+                <text x="48" y="134" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">100 mL</text>
+                <text x="48" y="174" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">0 mL</text>
+
+                <!-- Bar 1: ER drainage -->
+                <rect id="bar-er" x="105" y="48" width="72" height="122" rx="4" fill="var(--data-1)"/>
+                <text x="141" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">&gt; 500 mL</text>
+                <text x="141" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">急診單次引流</text>
+
+                <!-- Bar 2: PVR concept -->
+                <rect id="bar-pvr" x="245" y="142" width="72" height="28" rx="4" fill="var(--data-context)"/>
+                <text id="bar-pvr-label" x="281" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)">先自解後量測</text>
+                <text x="281" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">排尿後殘尿 PVR</text>
+              </svg>
+            </div>
+            <p class="prose" id="volume-desc">急診引流超過 500 mL，只能說明膀胱「當時蓄得非常滿」，並不等於正式測量的排尿後殘尿量（PVR），也無法作為膀胱永久受損的證據。</p>
+          </div>
+
+          <div class="chart-box">
+            <h3 class="chart-title">實證研究：成年男性在拔管前使用 α1 阻斷劑，TWOC 成功率較高</h3>
+            <div class="chart-svg-wrap">
+              <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cochrane 系統性回顧比較 α1 阻斷劑與安慰劑之 TWOC 成功率長條圖">
+                <rect x="0" y="0" width="420" height="210" fill="var(--background)"/>
+
+                <!-- Gridlines -->
+                <line x1="55" y1="35" x2="390" y2="35" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="55" y1="80" x2="390" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="55" y1="125" x2="390" y2="125" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="55" y1="170" x2="390" y2="170" stroke="var(--outline)" stroke-width="1.5"/>
+
+                <text x="48" y="39" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">80%</text>
+                <text x="48" y="84" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">50%</text>
+                <text x="48" y="129" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">25%</text>
+                <text x="48" y="174" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">0%</text>
+
+                <!-- Placebo bar: 38.1% -> height ~64px -->
+                <rect x="105" y="106" width="76" height="64" rx="4" fill="var(--data-context)"/>
+                <text x="143" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-surface-variant)">38.1%</text>
+                <text x="143" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">安慰劑組</text>
+
+                <!-- Alpha blocker bar: 60.2% -> height ~102px -->
+                <rect x="245" y="68" width="76" height="102" rx="4" fill="var(--data-1)"/>
+                <text x="283" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-primary-container)">60.2%</text>
+                <text x="283" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">使用 α 阻斷劑</text>
+              </svg>
+            </div>
+            <p class="prose">資料來源：Fisher 等人 Cochrane 系統性回顧（證據品質為中等），適用於可能由攝護腺肥大引起的男性急性尿滯留；不代表所有病人都適用或保證成功。另依 2024 年 Christensen 等人系統性回顧，目前證據對「立即拔管」或「延遲拔管」並無單一偏好，最佳時機仍須視個人病況由醫師決定。</p>
+          </div>
+        </div>
+
+        <!-- Foley risks & CDC + Outpatient 4-step TWOC -->
+        <div class="wash-band">
+          <div class="section-header">
+            <span class="section-kicker">門診拔管實務・點選查看各階段檢查重點</span>
+            <h3 class="subhead-title">去泌尿科門診怎麼拔管？四步驟確認「TWOC（拔管後自行排尿試驗）」是否通過</h3>
+          </div>
+
+          <div class="pathway-steps" role="group" aria-label="門診拔管四步驟">
+            <button type="button" class="step-btn" id="twoc-btn-1" aria-pressed="true" onclick="setTwocStep(1)">
+              <span class="step-num">STEP 01</span>
+              <span class="step-name">拔管前完整評估</span>
+            </button>
+            <button type="button" class="step-btn" id="twoc-btn-2" aria-pressed="false" onclick="setTwocStep(2)">
+              <span class="step-num">STEP 02</span>
+              <span class="step-name">執行 TWOC 拔管</span>
+            </button>
+            <button type="button" class="step-btn" id="twoc-btn-3" aria-pressed="false" onclick="setTwocStep(3)">
+              <span class="step-num">STEP 03</span>
+              <span class="step-name">自解與超音波測 PVR</span>
+            </button>
+            <button type="button" class="step-btn" id="twoc-btn-4" aria-pressed="false" onclick="setTwocStep(4)">
+              <span class="step-num">STEP 04</span>
+              <span class="step-name">失敗時的後續備案</span>
+            </button>
+          </div>
+
+          <div class="status-card" id="twoc-detail-card" data-status="info" aria-live="polite">
+            <div class="kicker-row" style="margin-bottom:var(--space-xs);">
+              <span class="chip" data-status="info" id="twoc-detail-chip">步驟一・臨床評估</span>
+            </div>
+            <h4 class="subhead-title" id="twoc-detail-title">確認病因與用藥，排除不宜立即拔管的警訊</h4>
+            <p class="prose" id="twoc-detail-body" style="margin-top:var(--space-xs);">醫師會先核對可能引發尿滯留的病因、確認是否有泌尿道感染、血尿、發燒或腎功能異常，檢視可能影響排尿的藥物，並評估是否已開始使用 α1 阻斷劑協助放鬆出口。</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">Foley 留置並非零風險，CDC 指引強調「必要、短期、妥善照護」</p>
+            <p>留置 Foley 可能帶來尿道刺激、血尿、膀胱痙攣、導管阻塞與感染（CAUTI）風險。因此美國 CDC 指引把預防重心放在：僅在真正必要時使用、盡早安全移除、維持封閉引流系統並落實正確清潔照護。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: INTERACTIVE HOME CARE & RED FLAGS -->
+      <section id="homecare" class="section-block reveal-section">
+        <div class="section-header">
+          <span class="section-kicker">第四幕・居家照護與警訊辨識工具</span>
+          <h2 class="section-title">帶著 Foley 回家的 7 項日常守則，與必須立刻就醫的 6 大警訊</h2>
+          <p class="prose">在等待泌尿科門診追蹤的這段時間，正確照顧導尿管能大幅降低拉扯受傷與感染風險。您的勾選進度會自動保留。</p>
+        </div>
+
+        <div class="care-layout">
+          <!-- Interactive Persisted Checklist -->
+          <div class="checklist-card">
+            <div class="progress-header">
+              <div>
+                <h3 class="subhead-title">居家照護自我檢核表</h3>
+                <span class="status-note" id="checklist-summary">已完成 0 / 7 項日常照護原則</span>
+              </div>
+              <button type="button" class="btn btn-danger-ghost" id="btn-reset-checklist" onclick="resetChecklist(this)">重設清單</button>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="checklist-progress-fill"></div>
+            </div>
+
+            <ul class="check-list" id="care-checklist">
+              <li>
+                <label class="check-item-label" id="lbl-care-1">
+                  <input type="checkbox" class="check-input" id="chk-care-1" onchange="toggleCareItem(1, this.checked)">
+                  <span class="check-text">
+                    <strong>尿袋永遠低於膀胱高度，且不可碰到地面</strong>
+                    <span>避免尿液逆流回膀胱引發感染，也避免尿袋在地面拖行污染。</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item-label" id="lbl-care-2">
+                  <input type="checkbox" class="check-input" id="chk-care-2" onchange="toggleCareItem(2, this.checked)">
+                  <span class="check-text">
+                    <strong>依醫護指導將導管固定在大腿上</strong>
+                    <span>預留適當活動餘裕，防止翻身或走路時拉扯尿道與膀胱內水球。</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item-label" id="lbl-care-3">
+                  <input type="checkbox" class="check-input" id="chk-care-3" onchange="toggleCareItem(3, this.checked)">
+                  <span class="check-text">
+                    <strong>管線不打折、不壓迫、不扭轉</strong>
+                    <span>保持引流順暢，尿袋本身也不可被身體或衣物壓住。</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item-label" id="lbl-care-4">
+                  <input type="checkbox" class="check-input" id="chk-care-4" onchange="toggleCareItem(4, this.checked)">
+                  <span class="check-text">
+                    <strong>接觸導管與尿袋前後皆洗手，保持尿道口清潔</strong>
+                    <span>降低細菌沿著管壁進入泌尿道的機會。</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item-label" id="lbl-care-5">
+                  <input type="checkbox" class="check-input" id="chk-care-5" onchange="toggleCareItem(5, this.checked)">
+                  <span class="check-text">
+                    <strong>維持封閉引流系統，不隨意斷開管路連接</strong>
+                    <span>依醫護指示從尿袋下方排水口倒尿與定期更換，落實 CDC 感控原則。</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item-label" id="lbl-care-6">
+                  <input type="checkbox" class="check-input" id="chk-care-6" onchange="toggleCareItem(6, this.checked)">
+                  <span class="check-text">
+                    <strong>淋浴不泡澡；睡覺與活動留意管線位置</strong>
+                    <span>依醫護指示可淋浴，睡覺時避免壓住管線，走動時保持尿袋低位固定。</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item-label" id="lbl-care-7">
+                  <input type="checkbox" class="check-input" id="chk-care-7" onchange="toggleCareItem(7, this.checked)">
+                  <span class="check-text">
+                    <strong>維持適當水分攝取</strong>
+                    <span>除非醫師因心臟、腎臟等狀況另有限水指示，適量喝水有助保持尿流順暢。</span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Red Flag Triage & Never Pull Yourself -->
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="checklist-card">
+              <div class="section-header">
+                <span class="section-kicker" style="color:var(--error);">警訊互動檢查</span>
+                <h3 class="subhead-title">出現以下任一症狀，請立刻回診或就醫</h3>
+                <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">點選目前觀察到的症狀，查看對應處置說明：</p>
+              </div>
+
+              <div class="flag-grid" role="group" aria-label="居家留置警訊選擇">
+                <button type="button" class="flag-btn" id="flag-btn-fever" aria-pressed="false" onclick="toggleRedFlag('fever')">發燒、發冷</button>
+                <button type="button" class="flag-btn" id="flag-btn-pain" aria-pressed="false" onclick="toggleRedFlag('pain')">下腹痛或腰痛</button>
+                <button type="button" class="flag-btn" id="flag-btn-cloudy" aria-pressed="false" onclick="toggleRedFlag('cloudy')">尿液混濁、惡臭或血塊</button>
+                <button type="button" class="flag-btn" id="flag-btn-blocked" aria-pressed="false" onclick="toggleRedFlag('blocked')">久無尿液卻下腹脹痛</button>
+                <button type="button" class="flag-btn" id="flag-btn-slip" aria-pressed="false" onclick="toggleRedFlag('slip')">導管滑脫、漏尿</button>
+                <button type="button" class="flag-btn" id="flag-btn-severe" aria-pressed="false" onclick="toggleRedFlag('severe')">持續劇烈疼痛</button>
+              </div>
+
+              <div class="status-card" id="triage-result" data-status="ok" aria-live="polite">
+                <div class="kicker-row" style="margin-bottom:var(--space-xs);">
+                  <span class="chip" id="triage-chip">目前未勾選警訊</span>
+                </div>
+                <p id="triage-message" style="margin:0; font-size:0.95rem; color:var(--on-surface);">若無上述警訊，請持續依循左側居家照護守則，並按時前往泌尿科門診追蹤評估拔管。</p>
+              </div>
+            </div>
+
+            <div class="callout-alert">
+              <p class="callout-title">為什麼絕對不能自己拔導尿管？</p>
+              <p>導管前端有一個注水固定的小水球，沒有先由醫護人員抽出水就硬拔，可能嚴重撕裂傷到尿道！而且未經醫師評估就拔除，極可能再度發生急性尿滯留。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: 5 KEY TAKEAWAYS, WARM CLOSING & REFERENCES -->
+      <section id="takeaways" class="section-block reveal-section">
+        <div class="section-header">
+          <span class="section-kicker">第五幕・阿仁伯今天學到的 5 件事</span>
+          <h2 class="section-title">尿不出來很痛苦，也很尷尬，但這不是丟臉的事</h2>
+        </div>
+
+        <ol class="takeaway-list">
+          <li class="takeaway-item">
+            <span class="takeaway-num">01</span>
+            <span><strong>急性尿滯留是緊急狀況</strong>，不是「再忍一忍就好」，下腹脹痛排不出尿請儘速就醫。</span>
+          </li>
+          <li class="takeaway-item">
+            <span class="takeaway-num">02</span>
+            <span><strong>引流量不等於殘尿量</strong>，單次引流超過 500 mL 也不等於膀胱永久傷害。</span>
+          </li>
+          <li class="takeaway-item">
+            <span class="takeaway-num">03</span>
+            <span><strong>Foley 有風險，但在適當情況下是保護膀胱的暫時工具</strong>，關鍵是「必要、短期、好好照護」。</span>
+          </li>
+          <li class="takeaway-item">
+            <span class="takeaway-num">04</span>
+            <span><strong>拔管需要經過評估</strong>，TWOC 不保證一次成功，但就算失敗也有藥物調整與後續處理方案。</span>
+          </li>
+          <li class="takeaway-item">
+            <span class="takeaway-num">05</span>
+            <span><strong>不要自己拔管</strong>；只要出現發燒、阻塞無尿、血塊或劇痛等警訊，就立即回診。</span>
+          </li>
+        </ol>
+
+        <div class="wash-band">
+          <h3 class="subhead-title">溫暖結語</h3>
+          <p class="prose">阿仁伯回到家，太太幫他把尿袋妥當掛好，還貼心地說：「你今天終於學會『有事就趕快看醫生』了。」正確治療、按時追蹤、照護得當，才是最安心的做法。</p>
+          <p class="prose" style="color:var(--on-primary-container); font-weight:700;">不妨把這份健康筆記分享給家中總是說「再等一下就好」的長輩，提醒他們：膀胱不是水庫，該看醫生時不要硬撐。</p>
+        </div>
+
+        <!-- References -->
+        <div class="section-header" style="margin-top:var(--space-md);">
+          <span class="section-kicker">參考文獻與證據層級說明</span>
+          <h3 class="subhead-title">臨床指引與系統性回顧來源</h3>
+        </div>
+
+        <ul class="ref-list">
+          <li class="ref-item">
+            <div class="ref-head">
+              <span class="chip" data-status="info">臨床指引</span>
+              <span>European Association of Urology (EAU) Guidelines: Management of Non-Neurogenic Male LUTS</span>
+            </div>
+            <span>來源網站：uroweb.org/guidelines（本篇僅作一般性指引參考，實際處置請依最新版本與主治醫師判斷）</span>
+          </li>
+          <li class="ref-item">
+            <div class="ref-head">
+              <span class="chip" data-status="info">臨床指引</span>
+              <span>CDC / HICPAC: Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009)</span>
+            </div>
+            <span>作者：Gould CV, Umscheid CA, Agarwal RK, Kuntz G, Pegues DA｜來源：cdc.gov/infection-control/hcp/cauti/</span>
+          </li>
+          <li class="ref-item">
+            <div class="ref-head">
+              <span class="chip" data-status="ok">系統性回顧・研究證據</span>
+              <span>The role of alpha blockers prior to removal of urethral catheter for acute urinary retention in men</span>
+            </div>
+            <span>作者：Fisher E, Subramonian K, Omar MI｜出處：Cochrane Database Syst Rev. 2014;(6):CD006744｜DOI: 10.1002/14651858.CD006744.pub3</span>
+          </li>
+          <li class="ref-item">
+            <div class="ref-head">
+              <span class="chip" data-status="ok">系統性回顧・研究證據</span>
+              <span>Immediate or delayed trial without catheter in acute urinary retention in males: A systematic review</span>
+            </div>
+            <span>作者：Christensen VS, et al.｜出處：BJUI Compass. 2024｜PubMed ID: 39157169（PMC11327489）</span>
+          </li>
+        </ul>
+
+        <p class="prose" style="font-size:0.9375rem; color:var(--on-surface-variant);">
+          <strong>證據層級說明：</strong>第 1、2 項為臨床指引；第 3、4 項為系統性回顧研究證據。文中日常照護建議與醫病對話屬於一般衛教整理，實際留置天數、拔管時機與治療細節，請以您的泌尿科醫師指示為準。本故事人物為虛構，不能取代醫師診斷；如有尿不出來或下腹脹痛，請儘速就醫。
+        </p>
+
+        <div class="tag-cloud" aria-label="相關健康主題標籤">
+          <span class="tag-pill">#槑喆醫師健康課</span>
+          <span class="tag-pill">#阿仁伯</span>
+          <span class="tag-pill">#急性尿滯留</span>
+          <span class="tag-pill">#尿不出來</span>
+          <span class="tag-pill">#導尿管</span>
+          <span class="tag-pill">#Foley導尿管</span>
+          <span class="tag-pill">#攝護腺肥大</span>
+          <span class="tag-pill">#泌尿科</span>
+          <span class="tag-pill">#TWOC</span>
+          <span class="tag-pill">#拔管試驗</span>
+          <span class="tag-pill">#膀胱健康</span>
+          <span class="tag-pill">#男性健康</span>
+          <span class="tag-pill">#中高齡健康</span>
+          <span class="tag-pill">#居家照護</span>
+          <span class="tag-pill">#導尿管照護</span>
+          <span class="tag-pill">#泌尿道感染</span>
+          <span class="tag-pill">#急診常識</span>
+          <span class="tag-pill">#衛教小知識</span>
+          <span class="tag-pill">#健康講座</span>
+          <span class="tag-pill">#家人陪伴</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const appState = {
+      catheterStage: `aur`,
+      faqFilter: `all`,
+      volumeView: `er`,
+      twocStep: 1,
+      checkedItems: [],
+      redFlags: []
+    };
+
+    const CATHETER_STAGES = {
+      aur: {
+        title: `情境 1：急性尿滯留，膀胱過度脹滿`,
+        desc: `當尿道出口因為攝護腺腫大、狹窄或組織腫脹變得又窄又彎時，尿液無法排出，膀胱會在短時間內急速脹大並引發劇痛。`,
+        bladderLabel: `膀胱過度脹大（> 500 mL）`,
+        bladderSub: `有強烈尿意卻無法排出`
+      },
+      icp: {
+        title: `情境 2：第一回合嘗試間歇性導尿（ICP）受阻`,
+        desc: `護理師先嘗試細管單次導尿（沒有留置管路、感染風險較低），但在狹窄或彎曲的尿道處無法順利通過，因此未能完成引流。`,
+        bladderLabel: `仍處於脹滿未引流狀態`,
+        bladderSub: `細導管在通道彎曲處受阻`
+      },
+      foley: {
+        title: `情境 3：第二回合改用 Foley 留置導尿管成功減壓`,
+        desc: `Foley 順利通過並持續引流超過 500 mL，前端小水球注水後安穩固定在膀胱內，讓被撐久的膀胱有機會休息恢復。`,
+        bladderLabel: `順利引流減壓，膀胱休息中`,
+        bladderSub: `尿液經封閉管路排入尿袋`
+      }
+    };
+
+    const TWOC_STEPS = {
+      1: {
+        chip: `步驟一・拔管前評估`,
+        title: `確認病因與用藥，排除不宜立即拔管的警訊`,
+        body: `醫師會先核對可能引發尿滯留的病因、確認是否有泌尿道感染、血尿、發燒或腎功能異常，檢視可能影響排尿的藥物，並評估是否已開始使用 α1 阻斷劑協助放鬆出口。`,
+        status: `info`
+      },
+      2: {
+        chip: `步驟二・執行拔管試驗`,
+        title: `在門診抽空水球拔除導管，等待自然尿意`,
+        body: `由醫護人員先將固定水球的水抽乾後輕柔拔管，接著請病人在門診區域補充適當水分，等待膀胱自然產生尿意時嘗試自行排尿。`,
+        status: `info`
+      },
+      3: {
+        chip: `步驟三・確認是否通過`,
+        title: `觀察自解尿量，並以膀胱超音波測量 PVR`,
+        body: `醫師會確認病人排尿時的順暢度與排出尿量，並立即用膀胱超音波量測排尿後殘尿量（PVR）。必須能順利排出尿且殘尿在可接受範圍內，才算通過。`,
+        status: `ok`
+      },
+      4: {
+        chip: `步驟四・未通過的備案`,
+        title: `拔管不能保證一次成功，失敗也有清楚後續方案`,
+        body: `若這次拔管後仍排不出來或殘尿過多，醫師會重新評估原因，可能先再放置導尿管讓膀胱繼續休息、調整藥物治療，或安排進一步檢查。`,
+        status: `watch`
+      }
+    };
+
+    const RED_FLAG_DETAILS = {
+      fever: `發燒或發冷可能是導尿管相關泌尿道感染（CAUTI）的徵兆，需盡快就醫檢查是否需要抗生素或更換管路。`,
+      pain: `下腹痛或腰痛可能代表膀胱強烈痙攣、尿液引流不順或上行性感染，請盡早由醫師評估。`,
+      cloudy: `尿液明顯混濁、有惡臭或出現血塊，可能提示感染或出血，且血塊容易塞住導管。`,
+      blocked: `長時間沒有尿液流出卻下腹脹痛，極可能是導管折到或阻塞，膀胱再度蓄滿會非常危險，請立即處理。`,
+      slip: `導管滑脫或持續漏尿代表固定位置跑掉或管路阻塞，切勿自行推回或硬拉，應回醫療院所處置。`,
+      severe: `持續劇烈疼痛並非正常現象，可能與阻塞、痙攣或局部組織受刺激有關，應立即就醫確認。`
+    };
+
+    function setCatheterStage(stage) {
+      if (!CATHETER_STAGES[stage]) return;
+      appState.catheterStage = stage;
+      renderCatheterStage();
+      saveAppState();
+    }
+
+    function renderCatheterStage() {
+      const stage = appState.catheterStage;
+      const data = CATHETER_STAGES[stage];
+
+      const titleEl = document.getElementById('catheter-stage-title');
+      const descEl = document.getElementById('catheter-stage-desc');
+      const bladderLabelEl = document.getElementById('svg-bladder-label');
+      const bladderSubEl = document.getElementById('svg-bladder-sub');
+      const urineEl = document.getElementById('svg-urine');
+      const icpGroup = document.getElementById('svg-group-icp');
+      const foleyGroup = document.getElementById('svg-group-foley');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (bladderLabelEl) bladderLabelEl.textContent = data.bladderLabel;
+      if (bladderSubEl) bladderSubEl.textContent = data.bladderSub;
+
+      if (urineEl) {
+        urineEl.setAttribute('fill-opacity', stage === 'foley' ? '0.09' : '0.28');
+        urineEl.setAttribute('fill', stage === 'foley' ? 'var(--primary)' : 'var(--data-3)');
+      }
+      if (icpGroup) icpGroup.style.display = stage === 'icp' ? 'inline' : 'none';
+      if (foleyGroup) foleyGroup.style.display = stage === 'foley' ? 'inline' : 'none';
+
+      const keys = ['aur', 'icp', 'foley'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById('btn-stage-' + keys[i]);
+        if (btn) btn.setAttribute('aria-pressed', keys[i] === stage ? 'true' : 'false');
+      }
+    }
+
+    function filterFaq(category) {
+      appState.faqFilter = category;
+      renderFaqFilter();
+      saveAppState();
+    }
+
+    function renderFaqFilter() {
+      const category = appState.faqFilter;
+      const cards = document.querySelectorAll('#faq-grid .faq-card');
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const match = category === 'all' || card.getAttribute('data-category') === category;
+        if (match) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      }
+
+      const cats = ['all', 'safety', 'duration', 'twoc'];
+      for (let i = 0; i < cats.length; i++) {
+        const btn = document.getElementById('faq-btn-' + cats[i]);
+        if (btn) btn.setAttribute('aria-pressed', cats[i] === category ? 'true' : 'false');
+      }
+    }
+
+    function setVolumeView(mode) {
+      appState.volumeView = mode === 'pvr' ? 'pvr' : 'er';
+      renderVolumeView();
+      saveAppState();
+    }
+
+    function renderVolumeView() {
+      const mode = appState.volumeView;
+      const btnEr = document.getElementById('btn-vol-er');
+      const btnPvr = document.getElementById('btn-vol-pvr');
+      const barEr = document.getElementById('bar-er');
+      const barPvr = document.getElementById('bar-pvr');
+      const pvrLabel = document.getElementById('bar-pvr-label');
+      const desc = document.getElementById('volume-desc');
+
+      if (btnEr) btnEr.setAttribute('aria-pressed', mode === 'er' ? 'true' : 'false');
+      if (btnPvr) btnPvr.setAttribute('aria-pressed', mode === 'pvr' ? 'true' : 'false');
+
+      if (barEr) barEr.setAttribute('fill', mode === 'er' ? 'var(--data-1)' : 'var(--data-context)');
+      if (barPvr) barPvr.setAttribute('fill', mode === 'pvr' ? 'var(--data-2)' : 'var(--data-context)');
+      if (pvrLabel) pvrLabel.setAttribute('fill', mode === 'pvr' ? 'var(--secondary)' : 'var(--on-surface-variant)');
+
+      if (desc) {
+        desc.textContent = mode === 'er'
+          ? `急診引流超過 500 mL，只能說明膀胱「當時蓄得非常滿」，並不等於正式測量的排尿後殘尿量（PVR），也無法作為膀胱永久受損的證據。`
+          : `排尿後殘尿量（PVR）是在門診拔管並自行解尿後，再用膀胱超音波或導尿測得的剩餘尿量；須在醫師判定的可接受範圍內，才算成功通過 TWOC。`;
+      }
+    }
+
+    function setTwocStep(step) {
+      if (!TWOC_STEPS[step]) return;
+      appState.twocStep = step;
+      renderTwocStep();
+      saveAppState();
+    }
+
+    function renderTwocStep() {
+      const step = appState.twocStep;
+      const data = TWOC_STEPS[step];
+
+      const card = document.getElementById('twoc-detail-card');
+      const chip = document.getElementById('twoc-detail-chip');
+      const title = document.getElementById('twoc-detail-title');
+      const body = document.getElementById('twoc-detail-body');
+
+      if (card) card.setAttribute('data-status', data.status);
+      if (chip) {
+        chip.setAttribute('data-status', data.status);
+        chip.textContent = data.chip;
+      }
+      if (title) title.textContent = data.title;
+      if (body) body.textContent = data.body;
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('twoc-btn-' + i);
+        if (btn) btn.setAttribute('aria-pressed', i === step ? 'true' : 'false');
+      }
+    }
+
+    function toggleCareItem(index, checked) {
+      const pos = appState.checkedItems.indexOf(index);
+      if (checked && pos === -1) {
+        appState.checkedItems.push(index);
+      } else if (!checked && pos !== -1) {
+        appState.checkedItems.splice(pos, 1);
+      }
+      renderChecklist();
+      saveAppState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設清單`;
+      appState.checkedItems = [];
+      renderChecklist();
+      saveAppState();
+    }
+
+    function renderChecklist() {
+      const total = 7;
+      const count = appState.checkedItems.length;
+      const summary = document.getElementById('checklist-summary');
+      const fill = document.getElementById('checklist-progress-fill');
+
+      for (let i = 1; i <= total; i++) {
+        const isChecked = appState.checkedItems.indexOf(i) !== -1;
+        const chk = document.getElementById('chk-care-' + i);
+        const lbl = document.getElementById('lbl-care-' + i);
+        if (chk) chk.checked = isChecked;
+        if (lbl) {
+          if (isChecked) lbl.classList.add('is-checked');
+          else lbl.classList.remove('is-checked');
+        }
+      }
+
+      if (summary) {
+        summary.textContent = count === total
+          ? `已完成 ${count} / ${total} 項日常照護原則，照護到位！`
+          : `已完成 ${count} / ${total} 項日常照護原則`;
+      }
+      if (fill) {
+        const pct = Math.round((count / total) * 100);
+        fill.style.width = pct + '%';
+      }
+    }
+
+    function toggleRedFlag(flagKey) {
+      if (!RED_FLAG_DETAILS[flagKey]) return;
+      const pos = appState.redFlags.indexOf(flagKey);
+      if (pos === -1) {
+        appState.redFlags.push(flagKey);
+      } else {
+        appState.redFlags.splice(pos, 1);
+      }
+      renderRedFlags();
+      saveAppState();
+    }
+
+    function renderRedFlags() {
+      const keys = ['fever', 'pain', 'cloudy', 'blocked', 'slip', 'severe'];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById('flag-btn-' + k);
+        if (btn) btn.setAttribute('aria-pressed', appState.redFlags.indexOf(k) !== -1 ? 'true' : 'false');
+      }
+
+      const card = document.getElementById('triage-result');
+      const chip = document.getElementById('triage-chip');
+      const msg = document.getElementById('triage-message');
+      if (!card || !chip || !msg) return;
+
+      if (appState.redFlags.length === 0) {
+        card.setAttribute('data-status', 'ok');
+        chip.setAttribute('data-status', 'ok');
+        chip.textContent = `目前未勾選警訊`;
+        msg.textContent = `若無上述警訊，請持續依循左側居家照護守則，並按時前往泌尿科門診追蹤評估拔管。`;
+      } else {
+        card.setAttribute('data-status', 'alert');
+        chip.setAttribute('data-status', 'alert');
+        chip.textContent = `已發現 ${appState.redFlags.length} 項需立即就醫警訊`;
+        const details = [];
+        for (let j = 0; j < appState.redFlags.length; j++) {
+          const d = RED_FLAG_DETAILS[appState.redFlags[j]];
+          if (d) details.push(d);
+        }
+        msg.textContent = `建議立刻回診或前往急診評估：` + details.join(' ');
+      }
+    }
+
+    function applyStateToUI() {
+      renderCatheterStage();
+      renderFaqFilter();
+      renderVolumeView();
+      renderTwocStep();
+      renderChecklist();
+      renderRedFlags();
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            catheterStage: appState.catheterStage,
+            faqFilter: appState.faqFilter,
+            volumeView: appState.volumeView,
+            twocStep: appState.twocStep,
+            checkedItems: appState.checkedItems.slice(),
+            redFlags: appState.redFlags.slice()
+          });
+        }
+      } catch (e) {
+        // Ignore persistence error gracefully in non-host environments
+      }
+    }
+
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            entries[i].target.classList.remove('will-animate');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          sections[i].classList.add('will-animate');
+          observer.observe(sections[i]);
+        }
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.catheterStage === 'string' && CATHETER_STAGES[saved.catheterStage]) {
+              appState.catheterStage = saved.catheterStage;
+            }
+            if (typeof saved.faqFilter === 'string') {
+              appState.faqFilter = saved.faqFilter;
+            }
+            if (typeof saved.volumeView === 'string') {
+              appState.volumeView = saved.volumeView;
+            }
+            if (typeof saved.twocStep === 'number' && TWOC_STEPS[saved.twocStep]) {
+              appState.twocStep = saved.twocStep;
+            }
+            if (Array.isArray(saved.checkedItems)) {
+              appState.checkedItems = saved.checkedItems.filter(function(n) {
+                return typeof n === 'number' && n >= 1 && n <= 7;
+              });
+            }
+            if (Array.isArray(saved.redFlags)) {
+              appState.redFlags = saved.redFlags.filter(function(k) {
+                return typeof k === 'string' && Boolean(RED_FLAG_DETAILS[k]);
+              });
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      applyStateToUI();
+      setupScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
